@@ -1,0 +1,174 @@
+<!-- <div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+
+  <div class="card shadow border-0 rounded-4 p-4" style="max-width: 420px; width:100%;">
+    
+    <div class="text-center mb-4">
+      <i class="bi bi-shield-lock fs-1 text-primary"></i>
+      <h3 class="fw-bold mt-2">Admin Login</h3>
+      <p class="text-muted mb-0">Login to manage Invoice</p>
+    </div>
+
+    
+    <div *ngIf="error" class="alert alert-danger py-2">
+      <i class="bi bi-exclamation-circle me-1"></i> {{ error }}
+    </div>
+
+  >
+    <form (ngSubmit)="login()">
+
+      
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope"></i>
+          </span>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="admin@invoice.com"
+            [(ngModel)]="email"
+            name="email"
+            required
+          />
+        </div>
+      </div>
+
+      
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+            name="password"
+            required
+          />
+        </div>
+      </div>
+
+     
+      <button
+        class="btn btn-primary w-100 py-2 fw-semibold"
+        
+      >
+        <span >
+          <i class="bi bi-box-arrow-in-right me-1"></i> Login
+        </span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+      </button>
+
+    </form>
+
+  </div>
+
+</div> -->
+
+
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center main-div" style="">
+  <div class="login-wrapper shadow rounded-4 overflow-hidden">
+
+    <div class="row g-0 h-100">
+
+      <!-- LEFT GRADIENT PANEL -->
+      <div class="col-lg-6 d-none d-lg-flex flex-column text-white p-5 login-left">
+          <h6 class="fw-semibold mb-4">
+            <i class="bi bi-receipt-cutoff me-2"></i> BTJ Alpha
+          </h6>
+        <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+
+          <div>
+
+            <h2 class="fw-bold mb-3">
+              Send and receive invoice <br /> is now super easy.
+            </h2>
+
+            <p class="opacity-75">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+
+          <!-- <div class="testimonial p-4 rounded-4">
+            <p class="mb-3 small">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Eit pellentesque dictum dolor leo augue dictum sitmi.
+            </p>
+
+            <div class="d-flex align-items-center gap-2">
+              <img src="https://i.pravatar.cc/40" class="rounded-circle" />
+              <div>
+                <div class="fw-semibold">Sam Jane</div>
+                <small class="opacity-75">Entrepreneur</small>
+              </div>
+            </div>
+          </div> -->
+
+        </div>
+      </div>
+
+      <!-- RIGHT LOGIN FORM -->
+      <div class="col-lg-6 p-5 bg-white d-flex align-items-center">
+        <div class="w-100 px-lg-4">
+
+          <h4 class="fw-bold mb-1">Login</h4>
+          <p class="text-muted mb-4">Login to Private Invoice</p>
+
+          <form>
+
+            <!-- USERNAME -->
+            <div class="mb-3">
+              <label class="form-label">Member Name</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="John Doe">
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                placeholder="••••••••">
+            </div>
+
+            <!-- REMEMBER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember">
+                <label class="form-check-label" for="remember">
+                  Remember me
+                </label>
+              </div>
+              <!-- <a href="#" class="text-primary text-decoration-none small">
+                Forgot Password?
+              </a> -->
+            </div>
+
+            <!-- LOGIN BUTTON -->
+            <button class="btn w-100 py-2 fw-semibold" >
+              Login
+            </button>
+
+            <!-- <p class="text-center mt-4 small">
+              Don’t have an account?
+              <a href="#" class="text-primary fw-semibold text-decoration-none">
+                Create Account
+              </a>
+            </p> -->
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+

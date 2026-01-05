@@ -1,0 +1,43 @@
+/* only cosmetic touch */
+// .card {
+//   background: #ffffff;
+// }
+
+
+
+
+.login-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  height: 560px;
+  background: #fff;
+}
+
+.login-left {
+  background: linear-gradient(180deg, rgb(238, 176, 83), rgb(251 156 36));
+}
+
+.testimonial {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+.form-control {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.btn{
+    background-color: rgb(251 156 36);
+    color: white;
+}
+
+// .btn:hover{
+//     background-color: white;
+//     border: none;
+// }
+
+.main-div{
+  background: RGB(251 156 36 );
+background: linear-gradient(180deg, rgba(251, 156, 36, 1) 0%, rgba(30, 58, 138, 1) 97%, rgba(30, 58, 138, 1) 69%);
+}

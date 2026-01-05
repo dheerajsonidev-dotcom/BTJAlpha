@@ -1,0 +1,6 @@
+@BTJAlpha.UI_HostAddress = http://localhost:5139
+
+GET {{BTJAlpha.UI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

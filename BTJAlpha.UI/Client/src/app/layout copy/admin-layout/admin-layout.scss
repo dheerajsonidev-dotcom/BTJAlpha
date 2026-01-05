@@ -1,0 +1,40 @@
+/* Entire admin layout */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; // 🔒 prevent body scroll
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  background-color: #212529;
+  color: #fff;
+  height: 100vh;
+  overflow-y: auto; // ✅ sidebar scrolls internally
+  overflow-x: hidden;
+}
+
+/* Main area */
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Navbar fixed height */
+.admin-navbar {
+  flex-shrink: 0;
+  background-color: #fff;
+  z-index: 10;
+}
+
+/* Main content scroll */
+.admin-content {
+  flex-grow: 1;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  overflow-y: auto; // ✅ main scrolls here
+}

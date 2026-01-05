@@ -1,0 +1,205 @@
+<!-- TOP HEADER -->
+<div class="top-header">
+  <div class="container top-header-inner">
+    <!-- LOGO -->
+    <div class="top-logo">
+      <a routerLink="/">ADMIRER</a>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="top-search mx-auto">
+      <input type="text" placeholder="Search for products" class="top-search-input" />
+      <button class="top-search-btn">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- second header -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- LOGO -->
+     <!-- <div class="top-logo">
+      <a routerLink="/">ZENVY</a>
+    </div> -->
+     <!-- <div class=" w-25">
+       <img src="./img/ZENVY logo.png" alt="" class="logo w-25 border rounded">
+     </div> -->
+    <!-- <a class="navbar-brand fw-bold" routerLink="/">ZENVI</a> -->
+
+    <!-- TOGGLER -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto my-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link me-3" href="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link me-3" href="/aboutUs">About</a>
+        </li>
+        <!-- <li class="nav-item">
+          <a class="nav-link me-3" routerLink="/about">Cart</a>
+        </li> <li class="nav-item">
+          <a class="nav-link me-3" routerLink="/about">Checkout</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link me-3" routerLink="/about">Product Details</a>
+        </li> -->
+
+        <!-- CATEGORY MEGA MENU -->
+        <li class="nav-item dropdown mega-dropdown">
+          <a
+            class="nav-link dropdown-toggle me-3"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            All Products
+          </a>
+
+          <!-- IMPORTANT FIX HERE -->
+          <div class="dropdown-menu mega-menu p-4" (click)="$event.stopPropagation()">
+            <!-- TABS -->
+            <ul class="nav nav-tabs mb-3">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#women">
+                  Women
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#men">Men</button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#kids">Kids</button>
+              </li>
+            </ul>
+
+            <!-- TAB CONTENT -->
+            <div class="tab-content">
+              <!-- WOMEN -->
+              <div class="tab-pane fade show active" id="women">
+                <div class="row">
+                  <div class="col-md-4">
+                    <h6>Women Wear</h6>
+                    <a class="dropdown-item">Kurtis</a>
+                    <a class="dropdown-item">Dresses</a>
+                    <a class="dropdown-item">Tops</a>
+                  </div>
+                  <div class="col-md-4">
+                    <h6>Accessories</h6>
+                    <a class="dropdown-item">Bags</a>
+                    <a class="dropdown-item">Scarves</a>
+                  </div>
+                  <div class="col-md-4 text-center">
+                    <img src="./img/Category women 1.png" class="img-fluid rounded w-50" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- MEN -->
+              <div class="tab-pane fade" id="men">
+                <div class="row">
+                  <div class="col-md-4">
+                    <h6>Men Wear</h6>
+                    <a class="dropdown-item">Shirts</a>
+                    <a class="dropdown-item">T-Shirts</a>
+                    <a class="dropdown-item">Jeans</a>
+                  </div>
+                  <div class="col-md-4">
+                    <h6>Accessories</h6>
+                    <a class="dropdown-item">Belts</a>
+                    <a class="dropdown-item">Wallets</a>
+                  </div>
+                  <div class="col-md-4 text-center">
+                    <img src="./img/Category men 2.png" class="w-50 img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- KIDS -->
+              <div class="tab-pane fade" id="kids">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h6>Kids Collection</h6>
+                    <a class="dropdown-item">Boys Wear</a>
+                    <a class="dropdown-item">Girls Wear</a>
+                  </div>
+                  <div class="col-md-6 text-center">
+                    <img src="./img/Category kids 3.png" class="w-25 img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link me-3" href="/blog">Blog</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link me-3" href="/contactUs">Contact</a>
+        </li>
+      </ul>
+      <!-- ICONS -->
+      <div class="top-actions">
+        <!-- USER DROPDOWN -->
+        <div class="dropdown user-dropdown">
+          <button class="icon-btn" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person"></i>
+          </button>
+
+          <div class="dropdown-menu user-menu" (click)="$event.stopPropagation()">
+            <div class="user-menu-header">
+              <h6>Welcome to eStore</h6>
+              <p>Access account & manage orders</p>
+            </div>
+
+            <a class="dropdown-item"> <i class="bi bi-person-circle"></i> My Profile </a>
+            <a class="dropdown-item"> <i class="bi bi-box"></i> My Orders </a>
+            <a class="dropdown-item"> <i class="bi bi-heart"></i> My Wishlist </a>
+            <a class="dropdown-item"> <i class="bi bi-gear"></i> Settings </a>
+
+            <div class="user-menu-footer">
+              <button routerLink="/auth/login" class="btn btn-primary w-100 mb-2">Sign In</button>
+              <button routerLink="/auth/register" class="btn btn-outline-primary w-100">
+                Register
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WISHLIST -->
+        <button class="icon-btn badge-btn">
+          <i class="bi bi-heart"></i>
+          <span class="badge">0</span>
+        </button>
+
+        <!-- CART -->
+        <button class="icon-btn badge-btn">
+          <i class="bi bi-cart"></i>
+          <span class="badge">0</span>
+        </button>
+      </div>
+
+      <!-- RIGHT -->
+      <!-- <div class="d-flex">
+        <a routerLink="/cart" class="btn btn-outline-primary me-2">Cart</a>
+        <a routerLink="/auth/login" class="btn btn-primary">Login</a>
+      </div> -->
+    </div>
+  </div>
+</nav>

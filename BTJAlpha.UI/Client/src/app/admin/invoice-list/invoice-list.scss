@@ -1,0 +1,13 @@
+:host ::ng-deep .p-datatable {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:hover {
+  background: #f5f7ff;
+}

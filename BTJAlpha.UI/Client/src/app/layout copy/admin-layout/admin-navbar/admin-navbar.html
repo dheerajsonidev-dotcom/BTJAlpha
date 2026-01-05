@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold text-primary" href="#"> BTJ Alpha Admin </a>
+
+    <!-- Right Actions -->
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <!-- Notifications -->
+      <div class="dropdown">
+        <button class="btn btn-light position-relative" data-bs-toggle="dropdown">
+          <i class="bi bi-bell"></i>
+          <span
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >
+            3
+          </span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li class="dropdown-header fw-bold">Notifications</li>
+          <li><a class="dropdown-item" href="#">🛒 New Order Received</a></li>
+          <li><a class="dropdown-item" href="#">⚠️ Low Stock Alert</a></li>
+          <li><a class="dropdown-item" href="#">👤 New Customer Registered</a></li>
+        </ul>
+      </div>
+
+      <!-- Profile -->
+      <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle"></i> Admin
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li><a class="dropdown-item" href="#">My Profile</a></li>
+          <li><a class="dropdown-item" href="#">Change Password</a></li>
+          <li><hr class="dropdown-divider" /></li>
+          <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

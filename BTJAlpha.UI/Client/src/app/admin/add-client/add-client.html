@@ -1,0 +1,73 @@
+<div class="container d-flex flex-column align-items-center justify-content-center bg-light">
+  <div class="card shadow rounded-4 border-0 w-100">
+    <div class="card-body p-4">
+
+      <h5 class="fw-bold mb-4 text-primary">
+        Client’s Details
+      </h5>
+
+      <form [formGroup]="clientForm" (ngSubmit)="saveClient()">
+
+        <!-- Company Name -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Company Name</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="companyName"
+            placeholder="Company.."
+          />
+          <small class="text-danger"
+            *ngIf="clientForm.get('companyName')?.invalid &&
+            (clientForm.get('companyName')?.touched || clientForm.get('companyName')?.dirty)">
+            Company name is required
+        </small>
+
+        </div>
+
+        <!-- Address -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Address</label>
+          <textarea
+            rows="3"
+            class="form-control"
+            formControlName="address"
+            placeholder="Street, City, Country">
+          </textarea>
+          <small class="text-danger"
+            *ngIf="clientForm.get('address')?.invalid &&
+            (clientForm.get('address')?.touched || clientForm.get('address')?.dirty)">
+            Address is required
+        </small>
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="client@email.com"
+          />
+          <small class="text-danger"
+            *ngIf="clientForm.get('email')?.invalid &&
+            (clientForm.get('email')?.touched || clientForm.get('email')?.dirty)">
+            Enter a valid email
+        </small>
+
+        </div>
+
+        <!-- Save Button -->
+        <button
+          class="btn btn-primary px-4"
+          type="button">
+          Save Client
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</div>
