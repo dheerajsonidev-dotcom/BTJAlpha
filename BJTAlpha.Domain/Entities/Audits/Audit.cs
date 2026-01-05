@@ -1,9 +1,9 @@
-﻿using Zenvy.Domain.Entities.BaseEntity;
+﻿using BTJAlpha.Domain.Entities.BaseEntity;
 using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Dynamic;
 
-namespace Zenvy.Domain.Entities.Audits
+namespace BTJAlpha.Domain.Entities.Audits
 {
     public class Audit : IEntity<int>
     {

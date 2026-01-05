@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Domain.Entities.BaseEntity
+﻿namespace BTJAlpha.Domain.Entities.BaseEntity
 {
     public interface IAuditableEntity<TId> : IAuditableEntity, IEntity<TId>
     {

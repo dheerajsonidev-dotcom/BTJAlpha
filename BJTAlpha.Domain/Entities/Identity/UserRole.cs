@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Zenvy.Domain.Entities.Identity
+namespace BTJAlpha.Domain.Entities.Identity
 {
     public class UserRole : IdentityUserRole<Guid>
     {

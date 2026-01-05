@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Zenvy.Domain.Entities.BaseEntity
+namespace BTJAlpha.Domain.Entities.BaseEntity
 {
     public class FullAuditableEntity<TId>  : IFullAuditableEntity<TId>
     {

@@ -1,7 +1,7 @@
-﻿using Zenvy.Domain.Entities.BaseEntity;
+﻿using BTJAlpha.Domain.Entities.BaseEntity;
 using Microsoft.AspNetCore.Identity;
 
-namespace Zenvy.Domain.Entities.Identity
+namespace BTJAlpha.Domain.Entities.Identity
 {
     public class Role : IdentityRole<Guid>, IAuditableEntity<Guid>
     {

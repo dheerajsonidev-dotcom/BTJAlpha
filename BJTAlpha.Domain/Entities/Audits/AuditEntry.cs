@@ -1,8 +1,8 @@
-﻿using Zenvy.Domain.Enums;
+﻿using BTJAlpha.Domain.Enums;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Newtonsoft.Json;
 
-namespace Zenvy.Domain.Entities.Audits
+namespace BTJAlpha.Domain.Entities.Audits
 {
     public class AuditEntry(EntityEntry entityEntry)
     {

@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Domain.Enums
+﻿namespace BTJAlpha.Domain.Enums
 {
     public enum AuditType : byte
     {
