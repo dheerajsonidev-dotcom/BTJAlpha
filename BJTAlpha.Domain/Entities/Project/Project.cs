@@ -14,4 +14,5 @@ public class Project : FullAuditableEntity<int>
     public string Duration { get; set; }
     public string CompletionDate { get; set; }
     public string StartDate { get; set; }
+    public bool IsActive { get; set; }
 }

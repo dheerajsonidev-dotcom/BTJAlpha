@@ -1,8 +1,5 @@
 ﻿
-
-using Zenvy.Application.Requests.Products.ProductVariants;
-
-namespace Zenvy.Application.Requests.Project;
+namespace BTJAlpha.Application.Requests.Project;
 
 public class CreateProjectRequest
 {
