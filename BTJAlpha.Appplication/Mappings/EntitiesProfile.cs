@@ -1,24 +1,13 @@
 ﻿using AutoMapper;
-using Zenvy.Application.Features.Brands.Command.Create;
-using Zenvy.Application.Features.Categories.Command.Create;
-using Zenvy.Application.Features.Colors.Command.Create;
-using Zenvy.Application.Features.Fabrics.Command.Create;
-using Zenvy.Application.Features.Products.Command.Create;
-using Zenvy.Application.Features.Products.Command.Update;
-using Zenvy.Application.Features.Sizes.Command.Create;
-using Zenvy.Application.Requests.Products.ProductVariants;
-using Zenvy.Application.Responses.Products;
-using Zenvy.Application.Responses.Products.Brands;
-using Zenvy.Application.Responses.Products.Categories;
-using Zenvy.Application.Responses.Products.Colors;
-using Zenvy.Application.Responses.Products.Fabric;
-using Zenvy.Application.Responses.Products.Size;
-using Zenvy.Application.Responses.Users;
-using Zenvy.Domain.Entities.Identity;
-using Zenvy.Domain.Entities.Products;
-using Zenvy.Shared.Wrapper;
 
-namespace Zenvy.Application.Mappings;
+using BTJAlpha.Application.Responses.Users;
+using BTJAlpha.Appplication.Features.Client.Command.Update;
+using BTJAlpha.Domain.Entities.Identity;
+using BTJAlpha.Domain.Entities.Products;
+using BTJAlpha.Shared.Wrapper;
+using System.Net;
+
+namespace BTJAlpha.Application.Mappings;
 
 public class EntitiesProfile : Profile
 {
@@ -29,54 +18,46 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<ApplicationUser>, PaginatedResult<UserResponse>>();
         #endregion
 
-        #region Brand
-        CreateMap<CreateBrandCommand, Brand>();
-        CreateMap<Brand, BrandResponse>();
-        CreateMap<PaginatedResult<Brand>, PaginatedResult<BrandResponse>>();
-        #endregion
 
-        #region Category
-        CreateMap<CreateCategoryCommand, Category>();
-        CreateMap<Category, CategoryResponse>();
-        CreateMap<PaginatedResult<Category>, PaginatedResult<CategoryResponse>>();
+        #region Project
+        CreateMap<CreateProjectCommand, Project>();
+        CreateMap<Project, ProjectResponse>();
+        CreateMap<PaginatedResult<Project>, PaginatedResult<ProjectResponse>>();
         #endregion
-        #region Color
-        CreateMap<CreateColorCommand, Color>();
-        CreateMap<Color, ColorResponse>();
-        CreateMap<PaginatedResult<Color>, PaginatedResult<ColorResponse>>();
-        #endregion
-        #region Size
-        CreateMap<CreateSizeCommand, Size>();
-        CreateMap<Size, SizeResponse>();
-        CreateMap<PaginatedResult<Size>, PaginatedResult<SizeResponse>>();
-        #endregion
-        #region Fabric
-        CreateMap<CreateFabricCommand, Fabric>();
-        CreateMap<Fabric, FabricResponse>();
-        CreateMap<PaginatedResult<Fabric>, PaginatedResult<FabricResponse>>();
-        #endregion
-        #region Products
-        CreateMap<CreateProductCommand, Product>()
-            .ForMember(d => d.Variants,
-        opt => opt.MapFrom(src => src.Variants ?? new List<CreateProductVariantRequest>()));
-        //CreateMap<CreateProductCommand, Product>()
-       //.ForMember(d => d.Product,
-       // opt => opt.MapFrom(src => (src.Category.FirstOrDefault()) != null ? (src.Category.FirstOrDefault()).Role.Name : ""));
-     CreateMap<Product, ProductResponse>()
-    .ForMember(d => d.CategoryName, o => o.MapFrom(s => s.Category.Name))
-    .ForMember(d => d.BrandName, o => o.MapFrom(s => s.Brand.Name))
-    .ForMember(d => d.FabricName, o => o.MapFrom(s => s.Fabric.Name));
+        #region Client
+        CreateMap<CreateClientCommand, Product>()
+            .ForMember(d => d.Addresses,
+        opt => opt.MapFrom(src => src.Addresses ?? new List<CreateAddressRequest>()));
 
 
-        CreateMap<UpdateProductCommand, Product>();
-        CreateMap<Product, ProductResponse>();
-        CreateMap<PaginatedResult<Product>, PaginatedResult<ProductResponse>>();
+        CreateMap<UpdateClientCommand, Product>();
+        CreateMap<Client, ClientResponse>();
+        CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
 
-        CreateMap<CreateProductVariantRequest, ProductVariant>();
-        CreateMap<UpdateProductVariantRequest, ProductVariant>();
-        CreateMap<ProductVariant, ProductVariantResponse>();
-        CreateMap<PaginatedVariantResult<ProductVariant>, PaginatedResult<ProductVariantResponse>>();
+        CreateMap<CreateAddressRequest, Address>();
+        CreateMap<UpdateAddressRequest, Address>();
+        CreateMap<Address, AddressResponse>();
+        CreateMap<PaginatedVariantResult<Address>, PaginatedResult<AddressResponse>>();
+        #endregion
+        #region Invoice
+        CreateMap<CreateInvoiceCommand, Product>()
+            .ForMember(d => d.InvoiceItems,
+        opt => opt.MapFrom(src => src.InvoiceItems ?? new List<CreateInvocieItemRequest>()));
+
+
+        CreateMap<UpdateClientCommand, Invoice>();
+        CreateMap<invoice, InvoiceResponse>();
+        CreateMap<PaginatedResult<Client>, PaginatedResult<InvoiceResponse>>();
+
+        CreateMap<CreateInvoiceItemRequest, InvoiceItem>();
+        CreateMap<UpdateInvoiceItemRequest, InvoiceItem
+        CreateMap<InvoiceItem, InvoiceItemResponse>();
+        CreateMap<PaginatedVariantResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
         #endregion
     }
 
+    private void CreateMap<T1, T2>()
+    {
+        throw new NotImplementedException();
+    }
 }

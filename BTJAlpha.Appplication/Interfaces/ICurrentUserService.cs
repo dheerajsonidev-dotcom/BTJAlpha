@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Interfaces
+﻿namespace BTJAlpha.Application.Interfaces
 {
     public interface ICurrentUserService
     {

@@ -1,8 +1,8 @@
-﻿using Zenvy.Application.Requests.Identity;
-using Zenvy.Application.Responses.Identity;
-using Zenvy.Shared.Wrapper;
+﻿using BTJAlpha.Application.Requests.Identity;
+using BTJAlpha.Application.Responses.Identity;
+using BTJAlpha.Shared.Wrapper;
 
-namespace Zenvy.Application.Interfaces.Identity
+namespace BTJAlpha.Application.Interfaces.Identity
 {
     public interface IAuthService
     {

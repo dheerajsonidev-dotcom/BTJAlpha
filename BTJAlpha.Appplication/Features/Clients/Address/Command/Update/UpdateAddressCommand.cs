@@ -1,5 +1,5 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Client.Address;
 using BTJAlpha.Domain.Entities.Client;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
@@ -42,8 +42,6 @@ public class UpdateAddressCommandHandler
             address.State = request.State;
             address.Country = request.Country;
             address.Pincode = request.Pincode;
-            address.IsActive = request.IsActive;
-
             repo.Update(address);
             await _unitOfWork.SaveAsync(ct);
 

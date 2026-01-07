@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Interfaces.Common
+﻿namespace BTJAlpha.Application.Interfaces.Common
 {
     public interface IDatabaseSeeder
     {

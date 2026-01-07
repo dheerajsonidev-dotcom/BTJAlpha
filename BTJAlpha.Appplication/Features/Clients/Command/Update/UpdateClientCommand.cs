@@ -1,5 +1,5 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Clients;
+using BTJAlpha.Application.Requests.Client;
 using BTJAlpha.Domain.Entities.Client;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
@@ -51,8 +51,6 @@ public class UpdateClientCommandHandler
             client.Company = request.Company;
             client.PhoneNo = request.PhoneNo;
             client.Email = request.Email;
-            client.IsActive = request.IsActive;
-
             repo.Update(client);
             await _unitOfWork.SaveAsync(ct);
 

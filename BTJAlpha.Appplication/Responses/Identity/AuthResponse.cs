@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Responses.Identity
+﻿namespace BTJAlpha.Application.Responses.Identity
 {
     public class AuthResponse
     {

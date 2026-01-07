@@ -1,6 +1,6 @@
-﻿using Zenvy.Application.Requests.Common;
+﻿using BTJAlpha.Application.Requests.Common;
 
-namespace Zenvy.Application.Requests.Users
+namespace BTJAlpha.Application.Requests.Users
 {
     public class UserPagingRequest : FilterPagedRequest
     {

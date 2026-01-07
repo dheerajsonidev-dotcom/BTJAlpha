@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Client.Address;
 using BTJAlpha.Domain.Entities.Client;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;

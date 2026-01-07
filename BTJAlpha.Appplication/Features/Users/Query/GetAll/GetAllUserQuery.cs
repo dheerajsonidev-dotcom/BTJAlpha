@@ -1,13 +1,13 @@
-﻿using Zenvy.Application.Extensions;
-using Zenvy.Application.Interfaces.Persistence;
-using Zenvy.Application.Requests.Users;
-using Zenvy.Application.Responses.Users;
-using Zenvy.Domain.Entities.Identity;
-using Zenvy.Shared.Wrapper;
+﻿using BTJAlpha.Application.Extensions;
+using BTJAlpha.Application.Interfaces.Persistence;
+using BTJAlpha.Application.Requests.Users;
+using BTJAlpha.Application.Responses.Users;
+using BTJAlpha.Domain.Entities.Identity;
+using BTJAlpha.Shared.Wrapper;
 using AutoMapper;
 using MediatR;
 
-namespace Zenvy.Application.Features.Users.Query.GetAll;
+namespace BTJAlpha.Application.Features.Users.Query.GetAll;
 
 
 public class GetAllUserQuery : UserPagingRequest, IRequest<Result<PaginatedResult<UserResponse>>>

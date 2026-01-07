@@ -2,7 +2,7 @@
 using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
-using BTJAlpha.Application.Responses.Clients.Address;
+using BTJAlpha.Application.Responses.Client.Address;
 using BTJAlpha.Domain.Entities.Client;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;

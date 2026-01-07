@@ -7,16 +7,16 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using Zenvy.Application.Configurations;
-using Zenvy.Application.Interfaces.Identity;
-using Zenvy.Application.Requests.Identity;
-using Zenvy.Application.Responses.Identity;
-using Zenvy.Domain.Entities.Identity;
-using Zenvy.Shared.Constants.Common;
-using Zenvy.Shared.Wrapper;
-using static Zenvy.Shared.Constants.Common.ApplicationConstants;
+using BTJAlpha.Application.Configurations;
+using BTJAlpha.Application.Interfaces.Identity;
+using BTJAlpha.Application.Requests.Identity;
+using BTJAlpha.Application.Responses.Identity;
+using BTJAlpha.Domain.Entities.Identity;
+using BTJAlpha.Shared.Constants.Common;
+using BTJAlpha.Shared.Wrapper;
+using static BTJAlpha.Shared.Constants.Common.ApplicationConstants;
 
-namespace Zenvy.Infrastructure.Services.Identity
+namespace BTJAlpha.Infrastructure.Services.Identity
 {
     public class AuthService : IAuthService
     {

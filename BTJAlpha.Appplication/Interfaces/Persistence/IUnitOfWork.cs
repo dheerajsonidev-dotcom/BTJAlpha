@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Interfaces.Persistence;
+﻿namespace BTJAlpha.Application.Interfaces.Persistence;
 
 public interface IUnitOfWork : IDisposable
 {

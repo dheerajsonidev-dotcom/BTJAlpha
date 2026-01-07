@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Zenvy.Application.Requests.Identity
+namespace BTJAlpha.Application.Requests.Identity
 {
     public class RegisterRequest
     {

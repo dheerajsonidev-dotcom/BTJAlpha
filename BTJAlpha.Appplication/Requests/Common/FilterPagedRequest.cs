@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Requests.Common
+﻿namespace BTJAlpha.Application.Requests.Common
 {
     public class FilterPagedRequest
     {

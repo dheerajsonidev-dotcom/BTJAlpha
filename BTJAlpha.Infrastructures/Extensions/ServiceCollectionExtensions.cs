@@ -1,9 +1,9 @@
-﻿using Zenvy.Application.Interfaces.Identity;
-using Zenvy.Infrastructure.Services.Identity;
+﻿using BTJAlpha.Application.Interfaces.Identity;
+using BTJAlpha.Infrastructure.Services.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
-namespace Zenvy.Infrastructure.Extensions
+namespace BTJAlpha.Infrastructure.Extensions
 {
     public static class ServiceCollectionExtensions
     {

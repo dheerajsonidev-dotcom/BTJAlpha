@@ -1,7 +1,7 @@
-﻿using Zenvy.Application.Requests.Identity;
-using Zenvy.Application.Responses.Identity;
+﻿using BTJAlpha.Application.Requests.Identity;
+using BTJAlpha.Application.Responses.Identity;
 
-namespace Zenvy.Application.Interfaces.Identity
+namespace BTJAlpha.Application.Interfaces.Identity
 {
     public interface IAccountService
     {

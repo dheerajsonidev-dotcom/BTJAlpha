@@ -1,5 +1,5 @@
 ﻿using BTJAlpha.Application.Exceptions;
-using ZBTJAlphaenvy.Domain.Entities.BaseEntity;
+using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Shared.Wrapper;
 using Microsoft.EntityFrameworkCore;
 using System.Collections;

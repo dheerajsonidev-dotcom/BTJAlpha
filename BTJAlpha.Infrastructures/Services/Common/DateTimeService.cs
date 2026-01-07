@@ -1,6 +1,6 @@
-﻿using Zenvy.Application.Interfaces.Common;
+﻿using BTJAlpha.Application.Interfaces.Common;
 
-namespace Zenvy.Infrastructure.Services.Common
+namespace BTJAlpha.Infrastructure.Services.Common
 {
     public class DateTimeService : IDateTimeService
     {

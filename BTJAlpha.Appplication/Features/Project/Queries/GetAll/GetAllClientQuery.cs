@@ -2,13 +2,13 @@
 using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
-using BTJAlpha.Application.Responses.Projects;
+using BTJAlpha.Application.Responses.Project;
 using BTJAlpha.Domain.Entities.Project;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
-using BTJAlpha.Application.Responses.Products;
+using BTJAlpha.Application.Responses.Project;
 
 namespace BTJAlpha.Application.Features.Projects.Queries.GetAll;
 

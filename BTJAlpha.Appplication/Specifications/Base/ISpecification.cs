@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace Zenvy.Application.Specifications.Base
+namespace BTJAlpha.Application.Specifications.Base
 {
     public interface ISpecification<T> where T : class
     {

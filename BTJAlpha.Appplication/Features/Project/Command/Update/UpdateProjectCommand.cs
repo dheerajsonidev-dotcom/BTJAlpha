@@ -1,11 +1,11 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Projects;
+using BTJAlpha.Application.Requests.Project;
 using BTJAlpha.Domain.Entities.Project;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Products.Products;
+using BTJAlpha.Application.Requests.Project;
 
 namespace BTJAlpha.Application.Features.Projects.Command.Update;
 
@@ -46,7 +46,6 @@ public class UpdateProjectCommandHandler
             project.Duration = request.Duration;
             project.StartDate = request.StartDate;
             project.CompletionDate = request.CompletionDate;
-            project.IsActive = request.IsActive;
 
             repo.Update(project);
             await _unitOfWork.SaveAsync(ct);

@@ -1,7 +1,7 @@
 ﻿using System.Linq.Expressions;
-using Zenvy.Domain.Entities.Products;
+using BTJAlpha.Domain.Entities.Products;
 
-namespace Zenvy.Application.Interfaces.Persistence;
+namespace BTJAlpha.Application.Interfaces.Persistence;
 
 public interface IGenericRepository<T> where T : class
 {

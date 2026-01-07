@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Zenvy.Application.Requests.Identity
+namespace BTJAlpha.Application.Requests.Identity
 {
     public class LoginRequest
     {
