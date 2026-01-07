@@ -1,8 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BTJAlpha.Domain.Entities.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using System.Reflection.Emit;
-using BTJAlpha.Domain.Entities.Identity;
-using BTJAlpha.Domain.Entities.Products;
 
 namespace BTJAlpha.Persistance.Extensions
 {
@@ -43,20 +41,6 @@ namespace BTJAlpha.Persistance.Extensions
             });
             #endregion
 
-            #region Products
-            // Category Self-Referencing
-            builder.Entity<Category>()
-                .HasOne(c => c.Parent)
-                .WithMany(c => c.SubCategories)
-                .HasForeignKey(c => c.ParentId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevent deleting "Men" if "Shirts" exists
-
-            builder.Entity<Category>().HasIndex(c => c.Slug).IsUnique();
-            builder.Entity<ProductVariant>()
-.HasIndex(v => new { v.ProductId, v.ColorId, v.SizeId })
-.IsUnique();
-
-            #endregion
 
             foreach (var entityType in builder.Model.GetEntityTypes())
             {

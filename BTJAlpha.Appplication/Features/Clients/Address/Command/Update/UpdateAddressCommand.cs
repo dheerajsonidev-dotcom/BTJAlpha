@@ -1,10 +1,8 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Client.Address;
-using BTJAlpha.Domain.Entities.Client;
+using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
-using System.Net;
-using BTJAlpha.Application.Interfaces.Persistence;
 
 namespace BTJAlpha.Application.Features.Clients.Addresses.Command.Update;
 

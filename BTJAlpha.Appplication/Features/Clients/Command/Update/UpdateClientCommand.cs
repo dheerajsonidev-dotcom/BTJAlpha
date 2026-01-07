@@ -1,12 +1,11 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Client;
-using BTJAlpha.Domain.Entities.Client;
+using BTJAlpha.Application.Requests.Clients;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using BTJAlpha.Application.Interfaces.Persistence;
 
-namespace BTJAlpha.Appplication.Features.Client.Command.Update;
+namespace BTJAlpha.Appplication.Features.Clients.Command.Update;
 
 public class UpdateClientCommand : UpdateClientRequest, IRequest<Result<int>>
 {
@@ -49,7 +48,7 @@ public class UpdateClientCommandHandler
             // 2️⃣ Update fields
             client.Name = request.Name;
             client.Company = request.Company;
-            client.PhoneNo = request.PhoneNo;
+            client.PhoneNumber = request.PhoneNumber;
             client.Email = request.Email;
             repo.Update(client);
             await _unitOfWork.SaveAsync(ct);

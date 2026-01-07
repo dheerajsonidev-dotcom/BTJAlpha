@@ -1,12 +1,11 @@
-﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Users;
+﻿using AutoMapper;
+using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Responses.Users;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Shared.Wrapper;
-using AutoMapper;
 using MediatR;
 
-namespace Zenvy.Application.Features.Users.Query.GetById;
+namespace BTJAlpha.Application.Features.Users.Query.GetById;
 
 public class GetByIdQuery: IRequest<Result<UserResponse>>
 {

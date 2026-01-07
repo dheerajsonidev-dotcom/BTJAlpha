@@ -1,9 +1,8 @@
-﻿using BTJAlpha.Domain.Entities.Invoice;
-using Zenvy.Application.Requests.Invoice.InvoiceItem;
+﻿using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 
 namespace BTJAlpha.Application.Requests.Invoice;
 
-public class UpdateInvoiceItemRequest
+public class UpdateInvoiceRequest
 {
     public int Id { get; set; }
     public Guid Uid { get; set; }

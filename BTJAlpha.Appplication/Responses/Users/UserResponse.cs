@@ -1,4 +1,4 @@
-﻿namespace Zenvy.Application.Responses.Users
+﻿namespace BTJAlpha.Application.Responses.Users
 {
     public class UserResponse
     {

@@ -1,6 +1,6 @@
 ﻿
 
-namespace Zenvy.Application.Requests.Invoice.InvoiceItem;
+namespace BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 
 
 public class CreateInvoiceItemRequest

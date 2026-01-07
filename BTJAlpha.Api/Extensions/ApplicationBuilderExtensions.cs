@@ -7,10 +7,8 @@ using BTJAlpha.Persistance.Contexts;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace BTJAlpha.Api.Extensions;
 
@@ -92,63 +90,63 @@ public static class ApplicationBuilderExtensions
                 }
             }
 
-            c.SwaggerDoc("v1", new OpenApiInfo
-            {
-                Version = "v1",
-                Title = "Connexus",
-                License = new OpenApiLicense
-                {
-                    Name = "MIT License",
-                    Url = new Uri("https://opensource.org/licenses/MIT")
-                }
-            });
+            //c.SwaggerDoc("v1", new OpenApiInfo
+            //{
+            //    Version = "v1",
+            //    Title = "Connexus",
+            //    License = new OpenApiLicense
+            //    {
+            //        Name = "MIT License",
+            //        Url = new Uri("https://opensource.org/licenses/MIT")
+            //    }
+            //});
 
             // Add custom header for Client-Time-Zone
-            c.AddSecurityDefinition("Client-Time-Zone", new OpenApiSecurityScheme
-            {
-                In = ParameterLocation.Header,
-                Name = "Client-Time-Zone",
-                Type = SecuritySchemeType.ApiKey,
-                Description = "Client Time Zone"
-            });
+            //c.AddSecurityDefinition("Client-Time-Zone", new OpenApiSecurityScheme
+            //{
+            //    In = ParameterLocation.Header,
+            //    Name = "Client-Time-Zone",
+            //    Type = SecuritySchemeType.ApiKey,
+            //    Description = "Client Time Zone"
+            //});
 
-            // Add JWT authentication
-            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-            {
-                In = ParameterLocation.Header,
-                Name = "Authorization",
-                Type = SecuritySchemeType.Http,
-                Scheme = "Bearer",
-                BearerFormat = "JWT",
-                Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
-            });
+            //// Add JWT authentication
+            //c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            //{
+            //    In = ParameterLocation.Header,
+            //    Name = "Authorization",
+            //    Type = SecuritySchemeType.Http,
+            //    Scheme = "Bearer",
+            //    BearerFormat = "JWT",
+            //    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
+            //});
 
             // Combine security requirements under a single scheme
-            c.AddSecurityRequirement(new OpenApiSecurityRequirement
-        {
-            {
-                new OpenApiSecurityScheme
-                {
-                    Reference = new OpenApiReference
-                    {
-                        Type = ReferenceType.SecurityScheme,
-                        Id = "Client-Time-Zone"
-                    }
-                },
-                new string[] {}
-            },
-            {
-                new OpenApiSecurityScheme
-                {
-                    Reference = new OpenApiReference
-                    {
-                        Type = ReferenceType.SecurityScheme,
-                        Id = "Bearer"
-                    }
-                },
-                new string[] {}
-            }
-        });
+        //    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+        //{
+        //    {
+        //        new OpenApiSecurityScheme
+        //        {
+        //            Reference = new OpenApiReference
+        //            {
+        //                Type = ReferenceType.SecurityScheme,
+        //                Id = "Client-Time-Zone"
+        //            }
+        //        },
+        //        new string[] {}
+        //    },
+        //    {
+        //        new OpenApiSecurityScheme
+        //        {
+        //            Reference = new OpenApiReference
+        //            {
+        //                Type = ReferenceType.SecurityScheme,
+        //                Id = "Bearer"
+        //            }
+        //        },
+        //        new string[] {}
+        //    }
+        //});
         });
     }
 

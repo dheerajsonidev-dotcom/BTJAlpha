@@ -1,11 +1,20 @@
 ﻿using AutoMapper;
-
+using BTJAAlpha.Application.Responses.Invoice;
+using BTJAlpha.Application.Features.Invoices.Command.Create;
+using BTJAlpha.Application.Features.Projects.Command.Create;
+using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
+using BTJAlpha.Application.Responses.Clients;
+using BTJAlpha.Application.Responses.Clients.Address;
+using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
 using BTJAlpha.Application.Responses.Users;
-using BTJAlpha.Appplication.Features.Client.Command.Update;
+using BTJAlpha.Appplication.Features.Clients.Command.Create;
+using BTJAlpha.Appplication.Features.Clients.Command.Update;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
-using BTJAlpha.Domain.Entities.Products;
+using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Project;
 using BTJAlpha.Shared.Wrapper;
-using System.Net;
 
 namespace BTJAlpha.Application.Mappings;
 
@@ -21,43 +30,38 @@ public class EntitiesProfile : Profile
 
         #region Project
         CreateMap<CreateProjectCommand, Project>();
-        CreateMap<Project, ProjectResponse>();
-        CreateMap<PaginatedResult<Project>, PaginatedResult<ProjectResponse>>();
+        //CreateMap<Project, ProjectResponse>();
+        //CreateMap<PaginatedResult<Project>, PaginatedResult<ProjectResponse>>();
         #endregion
         #region Client
-        CreateMap<CreateClientCommand, Product>()
+        CreateMap<CreateClientCommand, Client>()
             .ForMember(d => d.Addresses,
-        opt => opt.MapFrom(src => src.Addresses ?? new List<CreateAddressRequest>()));
+        opt => opt.MapFrom(src => src.Addresses));
 
 
-        CreateMap<UpdateClientCommand, Product>();
+        CreateMap<UpdateClientCommand, Client>();
         CreateMap<Client, ClientResponse>();
         CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
 
         CreateMap<CreateAddressRequest, Address>();
         CreateMap<UpdateAddressRequest, Address>();
         CreateMap<Address, AddressResponse>();
-        CreateMap<PaginatedVariantResult<Address>, PaginatedResult<AddressResponse>>();
+        CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();
         #endregion
         #region Invoice
-        CreateMap<CreateInvoiceCommand, Product>()
-            .ForMember(d => d.InvoiceItems,
-        opt => opt.MapFrom(src => src.InvoiceItems ?? new List<CreateInvocieItemRequest>()));
+        CreateMap<CreateInvoiceCommand, Invoice>()
+            .ForMember(d => d.Items,
+        opt => opt.MapFrom(src => src.InvoiceItems));
 
 
         CreateMap<UpdateClientCommand, Invoice>();
-        CreateMap<invoice, InvoiceResponse>();
-        CreateMap<PaginatedResult<Client>, PaginatedResult<InvoiceResponse>>();
+        CreateMap<Invoice, InvoiceResponse>();
+        CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
 
         CreateMap<CreateInvoiceItemRequest, InvoiceItem>();
-        CreateMap<UpdateInvoiceItemRequest, InvoiceItem
+        CreateMap<UpdateInvoiceItemRequest, InvoiceItem>();
         CreateMap<InvoiceItem, InvoiceItemResponse>();
-        CreateMap<PaginatedVariantResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
+        CreateMap<PaginatedResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
         #endregion
-    }
-
-    private void CreateMap<T1, T2>()
-    {
-        throw new NotImplementedException();
     }
 }

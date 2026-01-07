@@ -1,8 +1,8 @@
 ﻿using BTJAlpha.Domain.Entities.Project;
 
-namespace Zenvy.Application.Responses.Project;
+namespace BTJAAlpha.Application.Responses.Project;
 
-public class ProductResponse
+public class ProjectResponse
 {
     public int Id { get; set; }
     public Guid Uid { get; set; }

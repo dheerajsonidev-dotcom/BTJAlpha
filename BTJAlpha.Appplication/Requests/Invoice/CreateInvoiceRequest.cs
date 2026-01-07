@@ -1,8 +1,6 @@
-﻿
+﻿using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 
-using Zenvy.Application.Requests.Invoice.InvoiceItem;
-
-namespace Zenvy.Application.Requests.Invoice;
+namespace BTJAlpha.Application.Requests.Invoice;
 
 public class CreateInvoiceRequest
 {

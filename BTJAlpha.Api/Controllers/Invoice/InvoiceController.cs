@@ -1,11 +1,8 @@
 ﻿using BTJAlpha.Api.Controllers;
-using BTJAlpha.Application.Features.Invoice.Command.Create;
-using BTJAlpha.Application.Features.Invoice.Command.Delete;
-using BTJAlpha.Application.Features.Invoice.Command.Update;
-using BTJAlpha.Application.Features.Invoice.Queries.GetAll;
-using BTJAlpha.Application.Features.Invoice.Command.Create;
-using BTJAlpha.Application.Features.Invoice.Command.Delete;
-using BTJAlpha.Application.Features.Invoice.Command.Update;
+using BTJAlpha.Application.Features.Invoices.Command.Create;
+using BTJAlpha.Application.Features.Invoices.Command.Delete;
+using BTJAlpha.Application.Features.Invoices.Command.Update;
+using BTJAlpha.Application.Features.Invoices.Queries.GetAll;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static BTJAlpha.Shared.Constants.Common.ApplicationConstants;
@@ -38,11 +35,11 @@ public class InvoiceController : BaseApiController<InvoiceController>
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpDelete("{id}")]
-    [Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Delete(int id)
-    {
-        return Ok(await _mediator.Send(new DeleteInvoiceCommand { Id = id }));
-    }
+    //[HttpDelete("{id}")]
+    //[Authorize(Roles = RoleConstant.Administrator)]
+    //public async Task<IActionResult> Delete(int id)
+    //{
+    //    return Ok(await _mediator.Send(new DeleteInvoiceCommand { Id = id }));
+    //}
 
 }

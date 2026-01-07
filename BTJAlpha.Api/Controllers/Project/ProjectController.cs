@@ -1,15 +1,10 @@
 ﻿using BTJAlpha.Api.Controllers;
-using BTJAlpha.Application.Features.Project.Command.Create;
-using BTJAlpha.Application.Features.Project.Command.Delete;
-using BTJAlpha.Application.Features.Project.Command.Update;
-using BTJAlpha.Application.Features.Project.Queries.GetAll;
-using BTJAlpha.Application.Features.Project.Command.Create;
-using BTJAlpha.Application.Features.Project.Command.Delete;
-using BTJAlpha.Application.Features.Project.Command.Update;
-using BTJAlpha.Application.Features.Project.Queries.GetAll;
+using BTJAlpha.Application.Features.Projects.Command.Create;
+using BTJAlpha.Application.Features.Projects.Command.Delete;
+using BTJAlpha.Application.Features.Projects.Command.Update;
+using BTJAlpha.Application.Features.Projects.Queries.GetAll;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Zenvy.Api.Controllers;
 using static BTJAlpha.Shared.Constants.Common.ApplicationConstants;
 
 [Route("api/[controller]")]
@@ -40,11 +35,11 @@ public class ProjectController : BaseApiController<ProjectController>
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpDelete("{id}")]
-    [Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Delete(int id)
-    {
-        return Ok(await _mediator.Send(new DeleteProjectCommand { Id = id }));
-    }
+    //[HttpDelete("{id}")]
+    //[Authorize(Roles = RoleConstant.Administrator)]
+    //public async Task<IActionResult> Delete(int id)
+    //{
+    //    return Ok(await _mediator.Send(new DeleteProjectCommand { Id = id }));
+    //}
 
 }

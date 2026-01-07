@@ -1,5 +1,4 @@
 ﻿using System.Linq.Expressions;
-using BTJAlpha.Domain.Entities.Products;
 
 namespace BTJAlpha.Application.Interfaces.Persistence;
 

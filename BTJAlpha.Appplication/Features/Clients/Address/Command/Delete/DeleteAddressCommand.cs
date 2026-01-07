@@ -1,9 +1,7 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Domain.Entities.Client;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
-using System.Net;
-using BTJAlpha.Application.Interfaces.Persistence;
 
 namespace BTJAlpha.Application.Features.Clients.Addresses.Command.Delete;
 

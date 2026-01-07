@@ -1,11 +1,11 @@
-﻿using BTJAlpha.Application.Extensions;
+﻿using AutoMapper;
+using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Users;
-using BTJAlpha.Application.Responses.Users;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Shared.Wrapper;
-using AutoMapper;
 using MediatR;
+using BTJAlpha.Application.Responses.Users;
 
 namespace BTJAlpha.Application.Features.Users.Query.GetAll;
 
