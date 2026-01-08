@@ -6,15 +6,19 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
-    <PackageReference Include="Microsoft.Extensions.Localization" Version="9.0.11" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.15.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="MailKit" Version="4.14.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Hosting" Version="2.3.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.1" />
+		<PackageReference Include="MimeKit" Version="4.14.0" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.15.0" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\BJTAlpha.Domain\BJTAlpha.Domain.csproj" />
-    <ProjectReference Include="..\BTJAlpha.Appplication\BTJAlpha.Appplication.csproj" />
+
+	<ItemGroup>
+    <ProjectReference Include="..\BJTAlpha.Domain\BTJAlpha.Domain.csproj" />
+    <ProjectReference Include="..\BTJAlpha.Appplication\BTJAlpha.Application.csproj" />
     <ProjectReference Include="..\BTJAlpha.Persistence\BTJAlpha.Persistence.csproj" />
     <ProjectReference Include="..\BTJAlpha.Shared\BTJAlpha.Shared.csproj" />
   </ItemGroup>

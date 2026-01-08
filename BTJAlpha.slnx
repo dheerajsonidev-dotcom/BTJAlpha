@@ -4,8 +4,8 @@
     <Project Path="BTJAlpha.Api/BTJAlpha.Api.csproj" Id="46c07d5a-0ed2-4800-a4f9-2cea74eda46c" />
   </Folder>
   <Folder Name="/src/Core/">
-    <Project Path="BJTAlpha.Domain/BJTAlpha.Domain.csproj" Id="7673cf69-b834-4a44-a526-178ea52eda3a" />
-    <Project Path="BTJAlpha.Appplication/BTJAlpha.Appplication.csproj" Id="9ab3e040-5534-47d7-a113-b601ab709cdc" />
+    <Project Path="BJTAlpha.Domain/BTJAlpha.Domain.csproj" Id="7673cf69-b834-4a44-a526-178ea52eda3a" />
+    <Project Path="BTJAlpha.Appplication/BTJAlpha.Application.csproj" Id="9ab3e040-5534-47d7-a113-b601ab709cdc" />
   </Folder>
   <Folder Name="/src/Infrastucture/">
     <Project Path="BTJAlpha.Infrastructures/BTJAlpha.Infrastructures.csproj" Id="54bc767e-dff8-4911-9904-41521f821ae1" />

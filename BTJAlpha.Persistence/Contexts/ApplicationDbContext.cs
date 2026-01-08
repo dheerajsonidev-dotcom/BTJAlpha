@@ -5,6 +5,9 @@ using BTJAlpha.Application.Interfaces.Common;
 using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Persistance.Extensions;
+using BTJAlpha.Domain.Entities.Clients;
+using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Project;
 
 namespace BTJAlpha.Persistance.Contexts
 {
@@ -26,8 +29,12 @@ namespace BTJAlpha.Persistance.Contexts
         public DbSet<RolePermission> RolePermissions { get; set; }
         public DbSet<UserPermission> UserPermissions { get; set; }
 
-        
-       
+        public DbSet<Client> Clients { get; set; }
+        public DbSet<Address> Addresses { get; set; }
+        public DbSet<Invoice> Invoices { get; set; }
+        public DbSet<InvoiceItem> InvoiceItems { get; set; }
+        public DbSet<Project> Projects { get; set; }
+
         #endregion
 
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new())

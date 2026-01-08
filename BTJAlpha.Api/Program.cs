@@ -1,23 +1,101 @@
+using BTJAlpha.Api.Extensions;
+using BTJAlpha.Application.Extensions;
+using BTJAlpha.Infrastructure.Extensions;
+using BTJAlpha.Persistance.Extensions;
+using Microsoft.AspNetCore.Http.Features;
+using System.Text.Json.Serialization;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: MyAllowSpecificOrigins,
+            builder => builder
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+            .AllowCredentials()
+            .WithOrigins("http://localhost:4200")
+            );
+});
+//builder.Services.AddDistributedMemoryCache();
+builder.Services.AddHttpClient();
+builder.Services.AddApplicationLayer();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddPersistenceServices(builder.Configuration);
+builder.Services.AddSharedInfrastructure();
+builder.Services.AddInfrastructureServices();
+//builder.Services.AddPolicies();
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+builder.Services.Configure<IISServerOptions>(options =>
+{
+    options.MaxRequestBodySize = int.MaxValue;
+});
+
+builder.Services.Configure<FormOptions>(o =>
+{
+    o.ValueLengthLimit = int.MaxValue;
+    o.MultipartBodyLengthLimit = int.MaxValue;
+    o.MemoryBufferThreshold = int.MaxValue;
+});
+
+builder.Services.AddJwtAuthentication(builder.Services.GetApplicationSettings(builder.Configuration));
+
+builder.Services.AddControllersWithViews()
+               .AddJsonOptions(x =>
+               x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles).AddValidators();
+
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.RegisterSwagger();
+
 
 var app = builder.Build();
+
+app.MigrateDatabase();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
+
+//app.UseSwagger();
+//app.UseSwaggerUI(options =>
+//    options.DisplayRequestDuration()
+//);
+
+//app.UseSerilogRequestLogging();
+
+app.UseCors(MyAllowSpecificOrigins);
+
+app.UseRouting();
 
 app.UseHttpsRedirection();
 
+//app.UseMiddleware<CustomHeadersMiddleware>();
+
+app.UseAuthentication();
+
+//app.UseMiddleware<PermissionsMiddleware>();
+//app.UseMiddleware<TimeZoneMiddleware>();
+//app.UseMiddleware<TenantIdMiddleware>();
+//app.UseMiddleware<InjectPermissionMiddleware>();
+
 app.UseAuthorization();
 
-app.MapControllers();
+//app.UseStaticFiles();
+
+//app.UseMiddleware<ErrorHandlerMiddleware>();
+
+
+
+app.UseEndpoints();
+
+await app.Initialize();
 
 app.Run();

@@ -9,9 +9,11 @@
         {
             public const string Administrator = "Administrator";
             public const string User = "User";
+            public const string Manager = "Manager";
           
             public const string AdminDescription = "Administrator role with full access";
             public const string UserDescription = "User role with Limited access";
+            public const string ManagerDescription = "Manager role with Limited access";
         }
 
 

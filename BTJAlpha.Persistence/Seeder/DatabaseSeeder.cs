@@ -39,7 +39,7 @@ namespace BTJAlpha.Persistance.Seeder
         private async Task SeedRolesAsync()
         {
             // Define all roles you need here
-            var roles = new[] { RoleConstant.Administrator, RoleConstant.User };
+            var roles = new[] { RoleConstant.Administrator, RoleConstant.User ,RoleConstant.Manager};
 
             foreach (var roleName in roles)
             {
@@ -52,7 +52,7 @@ namespace BTJAlpha.Persistance.Seeder
                         NormalizedName = roleName.ToUpper(),
                         Description = roleName == RoleConstant.Administrator
                             ? RoleConstant.AdminDescription
-                            : RoleConstant.UserDescription
+                            : roleName == RoleConstant.Manager ? RoleConstant.ManagerDescription : RoleConstant.UserDescription
                     };
 
                     // Use RoleManager to create
@@ -64,7 +64,7 @@ namespace BTJAlpha.Persistance.Seeder
 
         private async Task SeedAdminUserAsync()
         {
-            var adminEmail = "admin@zenvy.com";
+            var adminEmail = "admin@btjalphatechnology.com";
 
             // Check if Admin exists
             var adminUser = await _userManager.FindByEmailAsync(adminEmail);
