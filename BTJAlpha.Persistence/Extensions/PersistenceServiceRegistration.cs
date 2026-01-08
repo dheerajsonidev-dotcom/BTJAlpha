@@ -14,19 +14,20 @@ public static class PersistenceServiceRegistration
 {
     public static IServiceCollection AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
     {
-        
         var connectionString = configuration.GetConnectionString("Default");
 
-        // 1. Configure EF Core with Pomelo MySQL
+        // 1. Configure EF Core with SQL Server
         services.AddDbContext<ApplicationDbContext>(options =>
         {
-            // AutoDetect fetches the version (MySQL 8.0, MariaDB 10.5, etc.) from the server
-            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString),
-                builder =>
-                {
-                    // Optional: Resilience (Retries on transient failure)
-                    builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
-                });
+            options.UseSqlServer(connectionString, sqlOptions =>
+            {
+                // Resilience: Retry on transient failures
+                sqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(10),
+                    errorNumbersToAdd: null
+                );
+            });
         });
 
         // 2. Register the Seeder (As a concrete class)
@@ -57,6 +58,7 @@ public static class PersistenceServiceRegistration
                 opt.TokenLifespan = TimeSpan.FromHours(2));
 
         services.AddRepositories();
+        //services.Configure<EmailSettings>(configuration.GetSection(key: "EmailSettings"));
         return services;
     }
 
