@@ -11,3 +11,23 @@
 :host ::ng-deep .p-datatable-tbody > tr:hover {
   background: #f5f7ff;
 }
+
+
+.p-dialog {
+  border-radius: 8px;
+  //  background: #f8f9fa;
+   
+}
+
+.p-dialog-header {
+  font-weight: 600;
+  background: #f8f9fa;
+}
+
+.p-dialog-content {
+  padding: 1.5rem;
+}
+
+.p-dialog-mask {
+  background: rgba(0, 0, 0, 0.55);
+}

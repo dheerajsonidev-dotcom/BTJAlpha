@@ -1,17 +1,38 @@
+import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component , OnInit} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { MessageService } from 'primeng/api';
+import { InvoiceService } from '../../core/services/invoice.service';
 
 @Component({
   selector: 'app-invoice',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, ButtonModule],
   templateUrl: './invoice.html',
   styleUrl: './invoice.scss',
 })
 export class Invoice {
  invoiceForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {}
+  private fb = inject(FormBuilder);
+  private colorService = inject(InvoiceService);
+  private toast = inject(MessageService);
+
+  @Input() invoice: any | null = null;
+  @Input() isEdit = false;
+
+  @Output() saved = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
+  loading = false;
+
+
+  invoiceForm1 = this.fb.group({
+    id: [0],
+    name: ['', [Validators.required, Validators.minLength(2)]],
+    // Default to black so color picker has a value
+    hexCode: ['#000000', [Validators.required]],
+    isActive: [true],
+  });
 
   ngOnInit(): void {
     // this.createItem();
@@ -75,5 +96,55 @@ export class Invoice {
 
   submit() {
     console.log(this.invoiceForm.getRawValue());
+  }
+
+  get f() {
+    return this.invoiceForm.controls;
+  }
+
+  // submit() {
+  //   debugger
+  //   if (this.invoiceForm.invalid) {
+  //     this.invoiceForm.markAllAsTouched();
+  //     return;
+  //   }
+
+  //   this.loading = true;
+    
+  //   // Ensure hex code has # prefix before sending to API
+  //   let payload = { ...this.invoiceForm.value } as any;
+  //   // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
+  //   //   payload.hexCode = '#' + payload.hexCode;
+  //   // }
+
+  //   const request$ = this.isEdit
+  //     ? this.colorService.update(payload)
+  //     : this.colorService.create(payload);
+
+  //   request$.subscribe({
+  //     next: () => {
+  //       this.toast.add({
+  //         severity: 'success',
+  //         summary: 'Success',
+  //         detail: `Invoice ${this.isEdit ? 'updated' : 'created'} successfully`,
+  //       });
+  //       this.saved.emit();
+  //       this.close(); // Close drawer handled by parent via event
+  //     },
+  //     error: (err) => {
+  //       console.error(err);
+  //       this.toast.add({
+  //         severity: 'error',
+  //         summary: 'Error',
+  //         detail: 'Failed to save invoice',
+  //       });
+  //       this.loading = false;
+  //     },
+  //   });
+  // }
+
+  close() {
+    this.invoiceForm.reset();
+    this.closed.emit();
   }
 }

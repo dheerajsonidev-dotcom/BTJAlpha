@@ -1,7 +1,13 @@
-<div class="container my-4">
+<div class="bg-light rounded-4 border p-5">
   <form [formGroup]="invoiceForm">
 
     <div class="row mb-3">
+      <div class="d-flex">
+
+        <i class="bi h-2" [class.bi-plus-circle]="true"></i>
+         <label class="h-2 fw-semibold">Add Inovice</label>
+      </div>
+
 
       <div class="col-md-4">
         <label class="form-label fw-semibold">Choose Client</label>
@@ -54,6 +60,7 @@
           <th>Price</th>
           <th>GST</th>
           <th></th>
+          <!-- <th></th> -->
         </tr>
       </thead>
 
