@@ -14,5 +14,7 @@
   <Folder Name="/src/Shared/">
     <Project Path="BTJAlpha.Shared/BTJAlpha.Shared.csproj" Id="ac33b209-4c77-4403-8a25-667907be13ec" />
   </Folder>
-  <Folder Name="/src/UI/" />
+  <Folder Name="/src/UI/">
+    <Project Path="BTJAlpha.UI/BTJAlpha.UI.csproj" />
+  </Folder>
 </Solution>

@@ -1,38 +1,77 @@
 import { Component } from '@angular/core';
-// import { Router } from 'express';
-import { AuthService } from '../service/auth';
-import { Router, RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../core/services/auth.service';
+import { Roles } from '../shared/constants/role.constant';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  imports: [RouterModule,FormsModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
-username = '';
-  password = '';
+  loginForm!: FormGroup;
+  loading = false;
   error = '';
-  loading = true;
-  email = '';
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
+    this.initForm();
+  }
+
+  private initForm() {
+    this.loginForm = this.fb.group({
+      userName: ['', [Validators.required]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      remember: [false],
+    });
+  }
+
+  get f() {
+    return this.loginForm.controls;
+  }
 
   login() {
-    // const success = this.auth.login(this.username, this.password);
-    // if (success) {
-    //   this.router.navigate(['/admin/dashboard']);
-    // } else {
-    //   this.error = 'Invalid credentials';
-    // }
-     const success = this.auth.login(this.username, this.password);
-
-    if (success) {
-      alert('Login successful! Admin pages coming soon.');
-      // later → this.router.navigate(['/admin']);
-    } else {
-      this.error = 'Invalid email or password';
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
     }
+
+    this.loading = true;
+    this.error = '';
+
+    const input = this.loginForm.value;
+    this.auth.login(input).subscribe({
+      next: (res: { succeeded: boolean; messages: string }) => {
+        this.loading = false;
+
+        if (!res.succeeded) {
+          this.error = res.messages || 'Invalid credentials';
+          return;
+        }
+
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        const role = this.auth.getRole();
+
+        if (returnUrl) {
+          this.router.navigateByUrl(returnUrl);
+        } else if (role === Roles.Admin) {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/']);
+        }
+      },
+      error: () => {
+        this.loading = false;
+        this.error = 'Something went wrong. Please try again.';
+      },
+    });
   }
-  }
+}
