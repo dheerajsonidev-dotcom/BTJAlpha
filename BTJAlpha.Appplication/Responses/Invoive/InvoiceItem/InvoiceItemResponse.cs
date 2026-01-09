@@ -5,7 +5,7 @@ namespace BTJAlpha.Application.Responses.Invoice.InvoiceItem;
 public class InvoiceItemResponse
 {
     public Guid Uid { get; set; }
-    public int InviceId { get; set; }
+    public int InvoiceId { get; set; }
 
     public string Service { get; set; }
     public string Detail { get; set; }

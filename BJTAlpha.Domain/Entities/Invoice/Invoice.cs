@@ -9,5 +9,5 @@ public class Invoice : FullAuditableEntity<int>
         public string Name { get; set; }
         public string Service { get; set; }
         public string Date { get; set; }
-        public virtual ICollection<InvoiceItem> Items { get; set; }
-   }
+        public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();
+}

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Invoice;
+using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 using BTJAlpha.Domain.Entities.Invoice;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
@@ -8,7 +9,7 @@ using MediatR;
 namespace BTJAlpha.Application.Features.Invoices.InvoiceItems.Command.Create;
 
 public class CreateInvoiceItemCommand
-    : CreateInvoiceRequest, IRequest<Result<Guid>>
+    : CreateInvoiceItemRequest, IRequest<Result<Guid>>
 {
 }
 

@@ -9,7 +9,7 @@ public class CreateInvoiceItemRequest
     public int InvoiceId { get; set; }
     public required string Service { get; set; }
     public required string Detail { get; set; }
-    public required string Cost { get; set; }
+    public required int Cost { get; set; }
   
 
 }

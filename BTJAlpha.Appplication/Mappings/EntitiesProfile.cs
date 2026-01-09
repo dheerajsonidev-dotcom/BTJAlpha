@@ -51,11 +51,13 @@ public class EntitiesProfile : Profile
         #region Invoice
         CreateMap<CreateInvoiceCommand, Invoice>()
             .ForMember(d => d.Items,
-        opt => opt.MapFrom(src => src.InvoiceItems));
+            opt => opt.MapFrom(s => s.InvoiceItems ?? new List<CreateInvoiceItemRequest>()));
 
 
         CreateMap<UpdateClientCommand, Invoice>();
-        CreateMap<Invoice, InvoiceResponse>();
+        CreateMap<Invoice, InvoiceResponse>()
+            .ForMember(d => d.Items,
+            opt => opt.MapFrom(s => s.Items));
         CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
 
         CreateMap<CreateInvoiceItemRequest, InvoiceItem>();
