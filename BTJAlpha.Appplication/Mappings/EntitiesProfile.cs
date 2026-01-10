@@ -13,7 +13,7 @@ using BTJAlpha.Appplication.Features.Clients.Command.Update;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoice;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 
 namespace BTJAlpha.Application.Mappings;
@@ -35,7 +35,7 @@ public class EntitiesProfile : Profile
         #endregion
         #region Client
         CreateMap<CreateClientCommand, Client>()
-            .ForMember(d => d.Addresses,
+            .ForMember(d => d.Address,
         opt => opt.MapFrom(src => src.Addresses));
 
 
@@ -56,6 +56,8 @@ public class EntitiesProfile : Profile
 
         CreateMap<UpdateClientCommand, Invoice>();
         CreateMap<Invoice, InvoiceResponse>()
+            //.ForMember(d => d.ClientName,
+            //opt => opt.MapFrom(s => s.Client != null ? s.Client.Name : null))
             .ForMember(d => d.Items,
             opt => opt.MapFrom(s => s.Items));
         CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();

@@ -7,12 +7,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BTJAlpha.Appplication.Features.Clients.Command.Update;
 
-public class UpdateClientCommand : UpdateClientRequest, IRequest<Result<int>>
+public class UpdateClientCommand : UpdateClientRequest, IRequest<Result<Guid>>
 {
 }
 
 public class UpdateClientCommandHandler
-    : IRequestHandler<UpdateClientCommand, Result<int>>
+    : IRequestHandler<UpdateClientCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -21,7 +21,7 @@ public class UpdateClientCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         UpdateClientCommand request,
         CancellationToken ct)
     {
@@ -31,7 +31,7 @@ public class UpdateClientCommandHandler
             var client = await repo.GetByIdAsync(request.Id);
 
             if (client == null)
-                return Result<int>.Fail("Client not found.");
+                return Result<Guid>.Fail("Client not found.");
 
             // 1️⃣ Check for duplicate Email (excluding current client)
             bool duplicateExists = await repo.Entities()
@@ -41,7 +41,7 @@ public class UpdateClientCommandHandler
 
             if (duplicateExists)
             {
-                return Result<int>.Fail(
+                return Result<Guid>.Fail(
                     $"Another client with email '{request.Email}' already exists.");
             }
 
@@ -53,13 +53,13 @@ public class UpdateClientCommandHandler
             repo.Update(client);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 client.Id,
                 "Client updated successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

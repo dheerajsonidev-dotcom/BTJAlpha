@@ -7,7 +7,7 @@ using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Persistance.Extensions;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Invoice;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 
 namespace BTJAlpha.Persistance.Contexts
 {

@@ -47,14 +47,11 @@ public class CreateClientCommandHandler
 
             var client = _mapper.Map<Client>(request);
 
-            // Ensure UID is generated
-            client.Uid = Guid.NewGuid();
-
             await repo.AddAsync(client);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(
-                client.Uid,
+                client.Id,
                 "Client created successfully.");
         }
         catch (Exception ex)

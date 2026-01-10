@@ -7,12 +7,12 @@ using MediatR;
 namespace BTJAlpha.Application.Features.Clients.Addresses.Command.Update;
 
 public class UpdateAddressCommand
-    : UpdateAddressRequest, IRequest<Result<int>>
+    : UpdateAddressRequest, IRequest<Result<Guid>>
 {
 }
 
 public class UpdateAddressCommandHandler
-    : IRequestHandler<UpdateAddressCommand, Result<int>>
+    : IRequestHandler<UpdateAddressCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -21,7 +21,7 @@ public class UpdateAddressCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         UpdateAddressCommand request,
         CancellationToken ct)
     {
@@ -31,7 +31,7 @@ public class UpdateAddressCommandHandler
             var address = await repo.GetByIdAsync(request.Id);
 
             if (address == null)
-                return Result<int>.Fail("Address not found.");
+                return Result<Guid>.Fail("Address not found.");
 
             address.ClientId = request.ClientId;
             address.Street = request.Street;
@@ -43,13 +43,13 @@ public class UpdateAddressCommandHandler
             repo.Update(address);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 address.Id,
                 "Address updated successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

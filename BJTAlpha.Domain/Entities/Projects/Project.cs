@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Text;
 using BTJAlpha.Domain.Entities.BaseEntity;
 
-namespace BTJAlpha.Domain.Entities.Project;
+namespace BTJAlpha.Domain.Entities.Projects;
 
-public class Project : FullAuditableEntity<int>
+public class Project : FullAuditableEntity<Guid>
 {
-    public int Id { get; set; }
-    public Guid Uid { get; set; }
+    public Guid Id { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }
     public string Duration { get; set; }

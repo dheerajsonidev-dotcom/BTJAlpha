@@ -1,18 +1,18 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Project;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace BTJAlpha.Application.Features.Projects.Command.Update;
 
-public class UpdateProjectCommand : UpdateProjectRequest, IRequest<Result<int>>
+public class UpdateProjectCommand : UpdateProjectRequest, IRequest<Result<Guid>>
 {
 }
 
 public class UpdateProjectCommandHandler
-    : IRequestHandler<UpdateProjectCommand, Result<int>>
+    : IRequestHandler<UpdateProjectCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -21,7 +21,7 @@ public class UpdateProjectCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         UpdateProjectCommand request,
         CancellationToken ct)
     {
@@ -31,13 +31,13 @@ public class UpdateProjectCommandHandler
             var project = await repo.GetByIdAsync(request.Id);
 
             if (project == null)
-                return Result<int>.Fail("Project not found.");
+                return Result<Guid>.Fail("Project not found.");
 
             bool duplicate = await repo.Entities()
                 .AnyAsync(x => x.Name == request.Name && x.Id != request.Id, ct);
 
             if (duplicate)
-                return Result<int>.Fail($"Another project with name '{request.Name}' exists.");
+                return Result<Guid>.Fail($"Another project with name '{request.Name}' exists.");
 
             project.Name = request.Name;
             project.Description = request.Description;
@@ -48,11 +48,11 @@ public class UpdateProjectCommandHandler
             repo.Update(project);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(project.Id, "Project updated successfully.");
+            return Result<Guid>.Success(project.Id, "Project updated successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

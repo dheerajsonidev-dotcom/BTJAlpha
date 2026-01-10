@@ -4,8 +4,7 @@ namespace BTJAlpha.Application.Requests.Invoice;
 
 public class UpdateInvoiceRequest
 {
-    public int Id { get; set; }
-    public Guid Uid { get; set; }
+    public Guid Id { get; set; }
     public required string Name { get; set; }
     public string Service { get; set; }
     public string Date { get; set; }

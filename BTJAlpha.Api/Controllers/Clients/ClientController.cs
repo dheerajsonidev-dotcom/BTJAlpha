@@ -13,29 +13,29 @@ public class ClientController : BaseApiController<ClientController>
 {
 
     [HttpPost("get-all")]
-    [Authorize(Roles = RoleConstant.Administrator)] // Both can see themes (User needs it for dropdowns maybe)
+    //[Authorize(Roles = RoleConstant.Administrator)] // Both can see themes (User needs it for dropdowns maybe)
     public async Task<IActionResult> GetAll([FromBody] GetAllClientQuery request)
     {
         return Ok(await _mediator.Send(request));
     }
 
     [HttpPost("create")]
-    [Authorize(Roles = RoleConstant.Administrator)]
+    //[Authorize(Roles = RoleConstant.Administrator)]
     public async Task<IActionResult> Create(CreateClientCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
     [HttpPut("update/{id}")]
-    [Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Update(int id, UpdateClientCommand command)
+    //[Authorize(Roles = RoleConstant.Administrator)]
+    public async Task<IActionResult> Update(Guid id, UpdateClientCommand command)
     {
         if (id != command.Id) return BadRequest();
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpDelete("{id}")]
-    [Authorize(Roles = RoleConstant.Administrator)]
+    [HttpDelete("Delete/{id}")]
+    //[Authorize(Roles = RoleConstant.Administrator)]
     public async Task<IActionResult> Delete(int id)
     {
         return Ok(await _mediator.Send(new DeleteClientCommand { Id = id }));

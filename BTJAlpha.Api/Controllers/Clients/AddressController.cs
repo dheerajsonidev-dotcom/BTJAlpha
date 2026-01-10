@@ -29,7 +29,7 @@ public class AddressController : BaseApiController<AddressController>
 
     [HttpPut("update/{id}")]
     [Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Update(int id, UpdateAddressCommand command)
+    public async Task<IActionResult> Update(Guid id, UpdateAddressCommand command)
     {
         if (id != command.Id) return BadRequest();
         return Ok(await _mediator.Send(command));

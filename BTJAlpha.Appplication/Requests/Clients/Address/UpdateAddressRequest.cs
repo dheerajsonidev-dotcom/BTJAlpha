@@ -3,8 +3,7 @@ namespace BTJAlpha.Application.Requests.Clients.Address;
 
 public class UpdateAddressRequest
 {
-    public int Id { get; set; }
-    public Guid Uid { get; set; }
+    public Guid Id { get; set; }
     public int ClientId { get; set; }
     public string Street { get; set; }
     public string Area { get; set; }

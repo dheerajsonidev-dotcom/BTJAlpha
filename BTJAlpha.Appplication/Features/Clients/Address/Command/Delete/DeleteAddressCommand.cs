@@ -5,18 +5,13 @@ using MediatR;
 
 namespace BTJAlpha.Application.Features.Clients.Addresses.Command.Delete;
 
-public class DeleteAddressCommand : IRequest<Result<int>>
+public class DeleteAddressCommand : IRequest<Result<Guid>>
 {
-    public int Id { get; set; }
-
-    public DeleteAddressCommand(int id)
-    {
-        Id = id;
-    }
+    public Guid Id { get; set; }
 }
 
 public class DeleteAddressCommandHandler
-    : IRequestHandler<DeleteAddressCommand, Result<int>>
+    : IRequestHandler<DeleteAddressCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -25,7 +20,7 @@ public class DeleteAddressCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         DeleteAddressCommand request,
         CancellationToken ct)
     {
@@ -35,18 +30,18 @@ public class DeleteAddressCommandHandler
             var address = await repo.GetByIdAsync(request.Id);
 
             if (address == null)
-                return Result<int>.Fail("Address not found.");
+                return Result<Guid>.Fail("Address not found.");
 
             repo.Delete(address);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 address.Id,
                 "Address deleted successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

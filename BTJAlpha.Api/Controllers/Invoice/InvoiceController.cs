@@ -29,7 +29,7 @@ public class InvoiceController : BaseApiController<InvoiceController>
 
     [HttpPut("update/{id}")]
     //[Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Update(int id, UpdateInvoiceCommand command)
+    public async Task<IActionResult> Update(Guid id, UpdateInvoiceCommand command)
     {
         if (id != command.Id) return BadRequest();
         return Ok(await _mediator.Send(command));

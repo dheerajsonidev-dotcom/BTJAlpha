@@ -12,7 +12,7 @@ namespace BTJAlpha.Application.Features.Invoices.InvoiceItems.Queries.GetAll;
 public class GetAllInvoiceItemQuery
     : PagedRequest, IRequest<Result<PaginatedResult<InvoiceItemResponse>>>
 {
-    public int? InvoiceId { get; set; }
+    public Guid? InvoiceId { get; set; }
 }
 
 public class GetAllInvoiceItemQueryHandler

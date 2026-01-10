@@ -7,12 +7,12 @@ using MediatR;
 namespace BTJAlpha.Application.Features.Invoices.Command.Update;
 
 public class UpdateInvoiceCommand
-    : UpdateInvoiceRequest, IRequest<Result<int>>
+    : UpdateInvoiceRequest, IRequest<Result<Guid>>
 {
 }
 
 public class UpdateInvoiceCommandHandler
-    : IRequestHandler<UpdateInvoiceCommand, Result<int>>
+    : IRequestHandler<UpdateInvoiceCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -21,7 +21,7 @@ public class UpdateInvoiceCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         UpdateInvoiceCommand request,
         CancellationToken ct)
     {
@@ -31,22 +31,22 @@ public class UpdateInvoiceCommandHandler
             var invoice = await repo.GetByIdAsync(request.Id);
 
             if (invoice == null)
-                return Result<int>.Fail("Invoice not found.");
+                return Result<Guid>.Fail("Invoice not found.");
 
-            invoice.Name = request.Name;
+            invoice.InvoiceNumber = request.Name;
             invoice.Service = request.Service;
-            invoice.Date = request.Date;
+            invoice.InvoiceDate = request.Date;
 
             repo.Update(invoice);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 invoice.Id,
                 "Invoice updated successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

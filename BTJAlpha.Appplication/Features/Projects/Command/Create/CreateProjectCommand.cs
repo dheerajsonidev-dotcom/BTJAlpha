@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Project;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -41,13 +41,13 @@ public class CreateProjectCommandHandler
                 return Result<Guid>.Fail($"Project '{request.Name}' already exists.");
 
             var project = _mapper.Map<Project>(request);
-            project.Uid = Guid.NewGuid();
+            project.Id = Guid.NewGuid();
             project.IsActive = true;
 
             await repo.AddAsync(project);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<Guid>.Success(project.Uid, "Project created successfully.");
+            return Result<Guid>.Success(project.Id, "Project created successfully.");
         }
         catch (Exception ex)
         {

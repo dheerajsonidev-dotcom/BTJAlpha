@@ -3,7 +3,7 @@ using BTJAAlpha.Application.Responses.Project;
 using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 

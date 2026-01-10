@@ -64,11 +64,9 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Area")
                         .HasColumnType("nvarchar(max)");
@@ -114,23 +112,19 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("Street")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("Uid")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("ClientId");
 
                     b.ToTable("Addresses");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("AddressId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Company")
                         .HasColumnType("nvarchar(max)");
@@ -167,10 +161,9 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("Uid")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
 
                     b.ToTable("Clients");
                 });
@@ -373,11 +366,12 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoice.Invoice", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(450)
@@ -386,14 +380,17 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Date")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(128)");
 
                     b.Property<DateTime?>("DeletedOn")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("InvoiceDate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InvoiceNumber")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -405,27 +402,26 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<DateTime?>("LastModifiedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Service")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("Uid")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ProjectId");
 
                     b.ToTable("Invoices");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoice.InvoiceItem", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Cost")
                         .HasColumnType("int");
@@ -446,8 +442,8 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("Detail")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("InvoiceId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("InvoiceId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -462,9 +458,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("Service")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("Uid")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
@@ -472,13 +465,11 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("InvoiceItems");
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Project.Project", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.Project", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CompletionDate")
                         .HasColumnType("nvarchar(max)");
@@ -520,9 +511,6 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.Property<string>("StartDate")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("Uid")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -569,13 +557,15 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", null)
-                        .WithMany("Addresses")
-                        .HasForeignKey("ClientId")
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.RolePermission", b =>
@@ -617,13 +607,34 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoice.Invoice", b =>
+                {
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BTJAlpha.Domain.Entities.Projects.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoice.InvoiceItem", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.Invoice.Invoice", null)
+                    b.HasOne("BTJAlpha.Domain.Entities.Invoice.Invoice", "Invoice")
                         .WithMany("Items")
                         .HasForeignKey("InvoiceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Invoice");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
@@ -642,11 +653,6 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
-                {
-                    b.Navigation("Addresses");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.ApplicationUser", b =>

@@ -35,13 +35,13 @@ public class CreateInvoiceCommandHandler
             var repo = _unitOfWork.Repository<Invoice>();
 
             var invoice = _mapper.Map<Invoice>(request);
-            invoice.Uid = Guid.NewGuid();
+            invoice.Id = Guid.NewGuid();
 
             await repo.AddAsync(invoice);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(
-                invoice.Uid,
+                invoice.Id,
                 "Invoice created successfully.");
         }
         catch (Exception ex)

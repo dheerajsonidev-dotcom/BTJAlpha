@@ -41,6 +41,7 @@ public class GetAllInvoiceQueryHandler
             var query = _unitOfWork.Repository<Invoice>()
                 .Entities()
                 .Include(x => x.Items)
+                .Include(x => x.Client)
                 .AsQueryable();
 
             query = query.OrderByDescending(x => x.CreatedOn);

@@ -5,18 +5,18 @@ using MediatR;
 
 namespace BTJAlpha.Application.Features.Invoices.Command.Delete;
 
-public class DeleteInvoiceCommand : IRequest<Result<int>>
+public class DeleteInvoiceCommand : IRequest<Result<Guid>>
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
-    public DeleteInvoiceCommand(int id)
+    public DeleteInvoiceCommand(Guid id)
     {
         Id = id;
     }
 }
 
 public class DeleteInvoiceCommandHandler
-    : IRequestHandler<DeleteInvoiceCommand, Result<int>>
+    : IRequestHandler<DeleteInvoiceCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -25,7 +25,7 @@ public class DeleteInvoiceCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         DeleteInvoiceCommand request,
         CancellationToken ct)
     {
@@ -35,18 +35,18 @@ public class DeleteInvoiceCommandHandler
             var invoice = await repo.GetByIdAsync(request.Id);
 
             if (invoice == null)
-                return Result<int>.Fail("Invoice not found.");
+                return Result<Guid>.Fail("Invoice not found.");
 
             repo.Delete(invoice);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 invoice.Id,
                 "Invoice deleted successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

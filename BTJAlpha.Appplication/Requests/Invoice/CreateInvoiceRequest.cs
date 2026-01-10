@@ -4,7 +4,7 @@ namespace BTJAlpha.Application.Requests.Invoice;
 
 public class CreateInvoiceRequest
 {
-    public Guid Uid { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
     public required string Name { get; set; }
     public string Service { get; set; } 
     public string Date { get; set; } 

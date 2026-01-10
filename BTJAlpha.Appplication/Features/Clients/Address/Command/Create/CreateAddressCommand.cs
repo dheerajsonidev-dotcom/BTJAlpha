@@ -35,13 +35,12 @@ public class CreateAddressCommandHandler
             var repo = _unitOfWork.Repository<Address>();
 
             var address = _mapper.Map<Address>(request);
-            address.Uid = Guid.NewGuid();
 
             await repo.AddAsync(address);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(
-                address.Uid,
+                address.Id,
                 "Address created successfully.");
         }
         catch (Exception ex)

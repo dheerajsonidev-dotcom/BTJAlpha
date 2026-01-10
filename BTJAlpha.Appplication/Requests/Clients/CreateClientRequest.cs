@@ -4,7 +4,7 @@ namespace BTJAlpha.Application.Requests.Clients;
 
 public class CreateClientRequest
 {
-    public Guid Uid { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
     public required string Name { get; set; }
     public string Company { get; set; } 
     public int PhoneNo { get; set; } 

@@ -1,22 +1,22 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Domain.Entities.Project;
+using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 
 namespace BTJAlpha.Application.Features.Projects.Command.Delete;
 
-public class DeleteProjectCommand : IRequest<Result<int>>
+public class DeleteProjectCommand : IRequest<Result<Guid>>
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
-    public DeleteProjectCommand(int id)
+    public DeleteProjectCommand(Guid id)
     {
         Id = id;
     }
 }
 
 public class DeleteProjectCommandHandler
-    : IRequestHandler<DeleteProjectCommand, Result<int>>
+    : IRequestHandler<DeleteProjectCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
 
@@ -25,7 +25,7 @@ public class DeleteProjectCommandHandler
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result<int>> Handle(
+    public async Task<Result<Guid>> Handle(
         DeleteProjectCommand request,
         CancellationToken ct)
     {
@@ -35,20 +35,20 @@ public class DeleteProjectCommandHandler
             var project = await repo.GetByIdAsync(request.Id);
 
             if (project == null)
-                return Result<int>.Fail("Project not found.");
+                return Result<Guid>.Fail("Project not found.");
 
             // 🔥 Soft delete (recommended)
             repo.Delete(project);
 
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<int>.Success(
+            return Result<Guid>.Success(
                 project.Id,
                 "Project deleted successfully.");
         }
         catch (Exception ex)
         {
-            return Result<int>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.Message);
         }
     }
 }

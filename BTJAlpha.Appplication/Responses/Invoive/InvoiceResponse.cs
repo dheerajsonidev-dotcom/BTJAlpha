@@ -5,8 +5,7 @@ namespace BTJAAlpha.Application.Responses.Invoice;
 
 public class InvoiceResponse
 {
-    public int Id { get; set; }
-    public Guid Uid { get; set; }
+    public Guid Id { get; set; }
     public required string Name { get; set; }
     public string Service { get; set; } // SEO Slug
     public string Date { get; set; } = string.Empty; // HTML Content
