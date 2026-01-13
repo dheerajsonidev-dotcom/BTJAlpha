@@ -19,7 +19,7 @@
             <th class="ps-4">Company</th>
             <th>Address</th>
             <th>Email</th>
-            <!-- <th class="text-center pe-4">Action</th> -->
+            <th class="text-center pe-4">Action</th>
           </tr>
         </thead>
 
@@ -41,14 +41,18 @@
               </a>
             </td>
 
-            <!-- <td class="text-center pe-4">
-              <button
+            <td class="text-center pe-4">
+              <!-- <button
                 class="btn btn-sm btn-outline-primary px-3 d-inline-flex align-items-center gap-2"
-                routerLink="/admin/invoice">
+                routerLink="/admin/client-project">
                 <i class="bi bi-send"></i>
-                Send Invoice
+              </button> -->
+               <button
+                class="btn btn-sm btn-light border me-1"
+                (click)="viewProject(client.id)">
+                <i class="bi bi-eye text-primary"></i>
               </button>
-            </td> -->
+            </td>
           </tr>
 
           <!-- Empty State -->

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DrawerModule } from 'primeng/drawer';
@@ -38,6 +38,7 @@ export class ClientList {
  private  cdr = inject(ChangeDetectorRef);
  private confirm=inject(ConfirmationService) ;
     private toast=inject(MessageService) ;
+    private router = inject(Router);
   clients1:any;
 
   // Pagination
@@ -162,6 +163,15 @@ export class ClientList {
         });
       },
     });
+  }
+
+  viewProject(id:any){
+     this.router.navigate(
+    ['/admin/client-project'],
+    {
+      state: { clientId: id }
+    }
+  );
   }
 
 }

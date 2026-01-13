@@ -29,6 +29,7 @@ export class AuthService {
   }
 
   login(model: any) {
+    debugger
     return this.http.post<any>(`${this.baseUrl}/login`, model).pipe(
       tap((res: any) => {
         if (res.succeeded) {
