@@ -14,21 +14,21 @@ public class ProjectController : BaseApiController<ProjectController>
 {
 
     [HttpPost("get-all")]
-    [Authorize(Roles = RoleConstant.Administrator)] // Both can see themes (User needs it for dropdowns maybe)
+    //[Authorize(Roles = RoleConstant.Administrator)] // Both can see themes (User needs it for dropdowns maybe)
     public async Task<IActionResult> GetAll([FromBody] GetAllProjectQuery request)
     {
         return Ok(await _mediator.Send(request));
     }
 
     [HttpPost("create")]
-    [Authorize(Roles = RoleConstant.Administrator)]
+    //[Authorize(Roles = RoleConstant.Administrator)]
     public async Task<IActionResult> Create(CreateProjectCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
     [HttpPut("update/{id}")]
-    [Authorize(Roles = RoleConstant.Administrator)]
+    //[Authorize(Roles = RoleConstant.Administrator)]
     public async Task<IActionResult> Update(Guid id, UpdateProjectCommand command)
     {
         if (id != command.Id) return BadRequest();

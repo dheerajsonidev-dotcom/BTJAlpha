@@ -1,6 +1,7 @@
 ﻿using BTJAlpha.Api.Controllers;
-using BTJAlpha.Application.Features.Clients.Command.Delete;
+using BTJAlpha.Application.Features.Clients.Command.UpdateStatus;
 using BTJAlpha.Application.Features.Clients.Queries.GetAll;
+using BTJAlpha.Application.Requests.Clients;
 using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Appplication.Features.Clients.Command.Update;
 using Microsoft.AspNetCore.Authorization;
@@ -35,11 +36,18 @@ public class ClientController : BaseApiController<ClientController>
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpDelete("Delete/{id}")]
-    //[Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Delete(Guid id)
+    [HttpPatch("status/{id}")]
+    public async Task<IActionResult> UpdateStatus(
+    Guid id,
+    [FromBody] UpdateClientStatusRequest request)
     {
-        return Ok(await _mediator.Send(new DeleteClientCommand { Id = id }));
+        var command = new UpdateClientStatusCommand
+        {
+            Id = id,
+            IsActive = request.IsActive
+        };
+
+        return Ok(await _mediator.Send(command));
     }
 
 }
