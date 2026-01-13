@@ -24,7 +24,7 @@ public class InvoiceController : BaseApiController<InvoiceController>
     //[Authorize(Roles = RoleConstant.Administrator)]
     public async Task<IActionResult> Create(CreateInvoiceCommand command)
     {
-        return Ok(await _mediator.Send(command));
+            return Ok(await _mediator.Send(command));
     }
 
     [HttpPut("update/{id}")]
