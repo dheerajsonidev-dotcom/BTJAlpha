@@ -16,8 +16,6 @@ using BTJAlpha.Domain.Entities.Invoice;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 
-namespace BTJAlpha.Application.Mappings;
-
 public class EntitiesProfile : Profile
 {
     public EntitiesProfile()
@@ -27,43 +25,50 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<ApplicationUser>, PaginatedResult<UserResponse>>();
         #endregion
 
-
         #region Project
         CreateMap<CreateProjectCommand, Project>();
-        //CreateMap<Project, ProjectResponse>();
-        //CreateMap<PaginatedResult<Project>, PaginatedResult<ProjectResponse>>();
         #endregion
+
         #region Client
         CreateMap<CreateClientCommand, Client>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
             .ForMember(d => d.Addresses,
-        opt => opt.MapFrom(src => src.Address));
+                opt => opt.MapFrom(src => src.Address));
 
+        CreateMap<UpdateClientCommand, Client>()
+            .ForMember(d => d.Addresses, opt => opt.Ignore());
 
-        CreateMap<UpdateClientCommand, Client>();
         CreateMap<Client, ClientResponse>();
         CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
 
-        CreateMap<CreateAddressRequest, Address>();
+        CreateMap<CreateAddressRequest, Address>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
+            .ForMember(d => d.ClientId, opt => opt.Ignore());
+
         CreateMap<UpdateAddressRequest, Address>();
+
         CreateMap<Address, AddressResponse>();
         CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();
         #endregion
+
         #region Invoice
         CreateMap<CreateInvoiceCommand, Invoice>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
             .ForMember(d => d.Items,
-            opt => opt.MapFrom(s => s.InvoiceItems ?? new List<CreateInvoiceItemRequest>()));
+                opt => opt.MapFrom(s => s.InvoiceItems ?? new List<CreateInvoiceItemRequest>()));
 
-
-        CreateMap<UpdateClientCommand, Invoice>();
         CreateMap<Invoice, InvoiceResponse>()
-            //.ForMember(d => d.ClientName,
-            //opt => opt.MapFrom(s => s.Client != null ? s.Client.Name : null))
             .ForMember(d => d.Items,
-            opt => opt.MapFrom(s => s.Items));
+                opt => opt.MapFrom(s => s.Items));
+
         CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
 
-        CreateMap<CreateInvoiceItemRequest, InvoiceItem>();
+        CreateMap<CreateInvoiceItemRequest, InvoiceItem>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
+            .ForMember(d => d.InvoiceId, opt => opt.Ignore());
+
         CreateMap<UpdateInvoiceItemRequest, InvoiceItem>();
+
         CreateMap<InvoiceItem, InvoiceItemResponse>();
         CreateMap<PaginatedResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
         #endregion

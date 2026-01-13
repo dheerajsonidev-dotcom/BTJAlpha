@@ -6,6 +6,7 @@ using BTJAlpha.Application.Responses.Clients;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace BTJAlpha.Application.Features.Clients.Queries.GetAll;
 
@@ -38,6 +39,7 @@ public class GetAllClientQueryHandler
             // Returns all active clients (Soft deleted ones hidden by Global Filter)
             var query = _unitOfWork.Repository<Client>()
                 .Entities()
+                .Include(x => x.Addresses)
                 .AsQueryable();
 
             // 🔍 Search (by Name, Company, or Email)

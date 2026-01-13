@@ -35,7 +35,14 @@ public class CreateInvoiceCommandHandler
             var repo = _unitOfWork.Repository<Invoice>();
 
             var invoice = _mapper.Map<Invoice>(request);
-            invoice.Id = Guid.NewGuid();
+
+            //if (invoice.Items != null && invoice.Items.Any())
+            //{
+            //    foreach (var item in invoice.Items)
+            //    {
+            //        item.InvoiceId = invoice.Id; // EF-generated Id
+            //    }
+            //}
 
             await repo.AddAsync(invoice);
             await _unitOfWork.SaveAsync(ct);
