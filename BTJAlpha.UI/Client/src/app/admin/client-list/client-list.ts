@@ -12,6 +12,7 @@ import { AddClient } from '../add-client/add-client';
 import { InvoiceService } from '../../core/services/invoice.service';
 import { PagingRequestModel } from '../../core/models/PagingRequestModel.models';
 import { ClientService } from '../../core/services/client.service';
+// import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 @Component({
   selector: 'app-client-list',
@@ -22,7 +23,7 @@ import { ClientService } from '../../core/services/client.service';
   DrawerModule, Invoice,DialogModule, AddClient],
    providers: [
     ConfirmationService,   // ✅ FIX
-    MessageService        // ✅ FIX
+    MessageService      // ✅ FIX
   ],
   templateUrl: './client-list.html',
   styleUrl: './client-list.scss',
@@ -92,7 +93,7 @@ export class ClientList {
   /**
    * Open drawer for edit
    */
-  editColor(invoice: any): void {
+  editClient(invoice: any): void {
     this.isEdit = true;
     this.selectedInvoice = { ...invoice };
     this.visible = true;
@@ -101,8 +102,13 @@ export class ClientList {
     /**
    * After save callback
    */
-  onSaved(): void {
-    this.visible = false;
+  // onSaved(): void {
+  //   this.visible = false;
+  //   this.loadClients();
+
+  // }
+
+  ngOnInit(){
     this.loadClients();
   }
  /**
@@ -133,9 +139,10 @@ export class ClientList {
   }
 
     /**
-   * Delete invocie
+   * Delete client
    */
-  deleteColor(client: any): void {
+  deleteClient(client: any): void {
+    debugger;
     this.confirm.confirm({
       header: 'Confirm Delete',
       message: `Are you sure you want to delete "${client.name}"?`,
@@ -146,6 +153,7 @@ export class ClientList {
       accept: () => {
         this.clientSerivce.delete(client.id).subscribe({
           next: () => {
+            debugger;
             this.toast.add({
               severity: 'success',
               summary: 'Deleted',
@@ -166,6 +174,7 @@ export class ClientList {
   }
 
   viewProject(id:any){
+    debugger;
      this.router.navigate(
     ['/admin/client-project'],
     {
