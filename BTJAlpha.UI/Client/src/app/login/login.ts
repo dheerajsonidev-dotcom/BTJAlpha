@@ -51,7 +51,7 @@ export class Login {
     this.auth.login(input).subscribe({
       next: (res: { succeeded: boolean; messages: string }) => {
         this.loading = false;
-
+        debugger
         if (!res.succeeded) {
           this.error = res.messages || 'Invalid credentials';
           return;

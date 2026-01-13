@@ -3,6 +3,7 @@ import { ClientList } from '../../admin/client-list/client-list';
 import { Invoice } from '../../admin/invoice/invoice';
 import { AddClient } from '../../admin/add-client/add-client';
 import { InvoiceList } from '../../admin/invoice-list/invoice-list';
+import { ClientProjectDetail } from '../../admin/client-list/client-project-detail/client-project-detail';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -33,6 +34,12 @@ export default [
     title: 'Add Client | Admin',
     component: AddClient,
   },
+   {
+    path: 'client-project',
+    title: 'Client Projects | Admin',
+    component: ClientProjectDetail,
+  },
+  
   // {
   //   path: 'dashboard',
   //   title: 'Dashboard | Admin',
