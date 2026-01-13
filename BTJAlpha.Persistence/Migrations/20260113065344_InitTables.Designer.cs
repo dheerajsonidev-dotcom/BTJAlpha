@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BTJAlpha.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260110061944_InitAllTables")]
-    partial class InitAllTables
+    [Migration("20260113065344_InitTables")]
+    partial class InitTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -77,8 +77,8 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("City")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ClientId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Country")
                         .HasColumnType("nvarchar(max)");
@@ -117,6 +117,8 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClientId");
+
                     b.ToTable("Addresses");
                 });
 
@@ -124,9 +126,6 @@ namespace BTJAlpha.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AddressId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Company")
@@ -165,8 +164,6 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AddressId");
 
                     b.ToTable("Clients");
                 });
@@ -560,15 +557,15 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Address", "Address")
-                        .WithMany()
-                        .HasForeignKey("AddressId")
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
+                        .WithMany("Addresses")
+                        .HasForeignKey("ClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Address");
+                    b.Navigation("Client");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.RolePermission", b =>
@@ -656,6 +653,11 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
+                {
+                    b.Navigation("Addresses");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.ApplicationUser", b =>

@@ -35,8 +35,8 @@ public class EntitiesProfile : Profile
         #endregion
         #region Client
         CreateMap<CreateClientCommand, Client>()
-            .ForMember(d => d.Address,
-        opt => opt.MapFrom(src => src.Addresses));
+            .ForMember(d => d.Addresses,
+        opt => opt.MapFrom(src => src.Address));
 
 
         CreateMap<UpdateClientCommand, Client>();

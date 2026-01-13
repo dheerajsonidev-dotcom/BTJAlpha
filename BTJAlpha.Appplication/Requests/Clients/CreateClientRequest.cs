@@ -11,7 +11,7 @@ public class CreateClientRequest
     public string Email { get; set; } 
     
 
-    public List<CreateAddressRequest> Addresses { get; set; }
+    public List<CreateAddressRequest> Address { get; set; }
     //public List<ProductImage> Images { get; set; } = new List<ProductImage>();
 
 }

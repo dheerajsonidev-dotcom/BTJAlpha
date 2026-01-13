@@ -12,5 +12,5 @@ public class ClientResponse
 
 
     // --- Navigation ---
-    public virtual ICollection<AddressResponse> Address { get; set; } = new List<AddressResponse>();
+    public ICollection<AddressResponse> Addresses { get; set; }
 }

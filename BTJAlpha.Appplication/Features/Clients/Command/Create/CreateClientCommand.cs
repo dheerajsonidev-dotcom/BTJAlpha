@@ -47,6 +47,11 @@ public class CreateClientCommandHandler
 
             var client = _mapper.Map<Client>(request);
 
+            foreach (var address in client.Addresses)
+            {
+                address.ClientId = client.Id;
+            }
+
             await repo.AddAsync(client);
             await _unitOfWork.SaveAsync(ct);
 
@@ -56,7 +61,7 @@ public class CreateClientCommandHandler
         }
         catch (Exception ex)
         {
-            return Result<Guid>.Fail(ex.Message);
+            return Result<Guid>.Fail(ex.InnerException?.Message ?? ex.Message);
         }
     }
 }

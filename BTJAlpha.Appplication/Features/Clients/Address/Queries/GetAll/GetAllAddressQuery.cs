@@ -12,7 +12,7 @@ namespace BTJAlpha.Application.Features.Clients.Addresses.Queries.GetAll;
 public class GetAllAddressQuery
     : PagedRequest, IRequest<Result<PaginatedResult<AddressResponse>>>
 {
-    public int? ClientId { get; set; }
+    public Guid ClientId { get; set; }
 }
 
 public class GetAllAddressQueryHandler
@@ -39,10 +39,10 @@ public class GetAllAddressQueryHandler
                 .Entities()
                 .AsQueryable();
 
-            if (request.ClientId.HasValue)
-            {
-                query = query.Where(x => x.ClientId == request.ClientId);
-            }
+            //if (request.ClientId != Guid.Empty)
+            //{
+            //    query = query.Where(x => x.ClientId == request.ClientId);
+            //}
 
             query = query.OrderByDescending(x => x.CreatedOn);
 
