@@ -1,4 +1,5 @@
 ﻿using BTJAlpha.Api.Controllers;
+using BTJAlpha.Application.Features.Clients.Command.Delete;
 using BTJAlpha.Application.Features.Clients.Queries.GetAll;
 using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Appplication.Features.Clients.Command.Update;
@@ -36,7 +37,7 @@ public class ClientController : BaseApiController<ClientController>
 
     [HttpDelete("Delete/{id}")]
     //[Authorize(Roles = RoleConstant.Administrator)]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         return Ok(await _mediator.Send(new DeleteClientCommand { Id = id }));
     }

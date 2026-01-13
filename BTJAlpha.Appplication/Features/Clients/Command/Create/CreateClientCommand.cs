@@ -27,15 +27,13 @@ public class CreateClientCommandHandler
     }
 
     public async Task<Result<Guid>> Handle(
-        CreateClientCommand request,
-        CancellationToken ct)
+    CreateClientCommand request,
+    CancellationToken ct)
     {
         try
         {
             var repo = _unitOfWork.Repository<Client>();
 
-            // 1. Logic Check: Does it exist?
-            // Using Email as unique identifier for Client
             bool exists = await repo.Entities()
                 .AnyAsync(x => x.Email == request.Email, ct);
 
@@ -47,9 +45,12 @@ public class CreateClientCommandHandler
 
             var client = _mapper.Map<Client>(request);
 
+            client.Id = Guid.NewGuid();
+
             foreach (var address in client.Addresses)
             {
-                address.ClientId = client.Id;
+                address.Id = Guid.NewGuid();       
+                address.ClientId = client.Id;       
             }
 
             await repo.AddAsync(client);
@@ -61,7 +62,8 @@ public class CreateClientCommandHandler
         }
         catch (Exception ex)
         {
-            return Result<Guid>.Fail(ex.InnerException?.Message ?? ex.Message);
+            return Result<Guid>.Fail(
+                ex.InnerException?.Message ?? ex.Message);
         }
     }
 }

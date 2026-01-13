@@ -13,10 +13,10 @@ public class InvoiceResponse
     // --- Direct Relationships (Foreign Keys) ---
     // This makes SQL queries extremely fast compared to generic attributes
 
-    public int ClientId { get; set; }
+    public Guid ClientId { get; set; }
     public string ClientName { get; set; }
 
-    public int ProjectId { get; set; }
+    public Guid ProjectId { get; set; }
     public string ProjectName { get; set; }
 
    

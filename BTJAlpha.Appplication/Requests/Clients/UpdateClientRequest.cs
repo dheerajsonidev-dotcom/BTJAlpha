@@ -1,4 +1,5 @@
-﻿using BTJAlpha.Application.Requests.Project;
+﻿using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Project;
 
 namespace BTJAlpha.Application.Requests.Clients;
 
@@ -11,7 +12,7 @@ public class UpdateClientRequest
     public string PhoneNumber { get; set; } 
 
     // --- Navigation ---
-    public  List<CreateProjectRequest> Projects { get; set; } = new List<CreateProjectRequest>();
+    public  List<UpdateAddressRequest> Addresses { get; set; } = new List<UpdateAddressRequest>();
 
 
 }
