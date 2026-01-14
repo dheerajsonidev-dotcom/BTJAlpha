@@ -1,4 +1,5 @@
-﻿using BTJAlpha.Application.Interfaces.Persistence;
+﻿using AutoMapper;
+using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Meeting;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Shared.Wrapper;
@@ -16,10 +17,12 @@ public class UpdateMeetingCommandHandler
     : IRequestHandler<UpdateMeetingCommand, Result<Guid>>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
 
-    public UpdateMeetingCommandHandler(IUnitOfWork unitOfWork)
+    public UpdateMeetingCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
+        _mapper = mapper;
     }
 
     public async Task<Result<Guid>> Handle(
@@ -30,41 +33,40 @@ public class UpdateMeetingCommandHandler
         {
             var repo = _unitOfWork.Repository<Meeting>();
 
-            // 🔹 Get existing meeting
+            // 1. Get existing meeting
             var meeting = await repo.GetByIdAsync(request.Id);
             if (meeting == null)
-                return Result<Guid>.Fail("Meeting not found.");
+                return await Result<Guid>.FailAsync("Meeting not found.");
 
-            // 🔹 Duplicate check (business rule)
+            // 2. Business Logic: Duplicate check
+            // Check if another meeting has the same title and date (ignoring milliseconds)
+            var startOfHour = new DateTime(request.MeetingDate.Year, request.MeetingDate.Month, request.MeetingDate.Day, request.MeetingDate.Hour, 0, 0);
+
             bool duplicate = await repo.Entities()
                 .AnyAsync(x =>
                     x.Id != request.Id &&
-                    x.Title == request.Title &&
-                    x.MeetingDate == request.MeetingDate &&
-                    x.ClientId == request.ClientId,
+                    x.Title.ToLower() == request.Title.ToLower() &&
+                    x.ClientId == request.ClientId &&
+                    x.MeetingDate >= startOfHour &&
+                    x.MeetingDate < startOfHour.AddHours(1),
                     ct);
 
             if (duplicate)
-                return Result<Guid>.Fail(
-                    $"Another meeting with title '{request.Title}' already exists.");
+                return await Result<Guid>.FailAsync($"Another meeting with title '{request.Title}' already exists around this time.");
 
-            // 🔹 Update fields (MATCH ENTITY)
-            meeting.ProjectId = request.ProjectId;
-            meeting.ClientId = request.ClientId;
+            // 3. USE AUTOMAPPER 
+            // This copies values from 'request' INTO the existing 'meeting' object
+            _mapper.Map(request, meeting);
 
-            meeting.Title = request.Title;
-
-            // 🔹 Save
-            repo.Update(meeting);
+            // 4. Persistence
+             repo.Update(meeting); // Or repo.Update(meeting)
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<Guid>.Success(
-                meeting.Id,
-                "Meeting updated successfully.");
+            return await Result<Guid>.SuccessAsync(meeting.Id, "Meeting updated successfully.");
         }
         catch (Exception ex)
         {
-            return Result<Guid>.Fail(ex.Message);
+            return await Result<Guid>.FailAsync($"Error: {ex.Message}");
         }
     }
 }

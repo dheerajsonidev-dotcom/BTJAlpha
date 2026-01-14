@@ -1,27 +1,25 @@
-﻿namespace BTJAlpha.Application.Requests.Meeting;
+﻿using BTJAlpha.Domain.Enums;
+
+namespace BTJAlpha.Application.Requests.Meeting;
 
 public class UpdateMeetingRequest
 {
-    // 🔴 REQUIRED FOR UPDATE
     public Guid Id { get; set; }
-
-    // Foreign Keys
     public Guid? ProjectId { get; set; }
     public Guid? ClientId { get; set; }
 
-    // Core Fields
     public string Title { get; set; } = null!;
-    public string? Description { get; set; }
+    public string? MeetingSummary { get; set; } // Matches Entity
+    public string? NextSteps { get; set; }      // Matches Entity
 
-    public string MeetingType { get; set; } = null!;
+    public MeetingStatus Status { get; set; }   // Use Enum for safety
     public DateTime MeetingDate { get; set; }
 
     public string? Location { get; set; }
     public string? MeetingLink { get; set; }
-    public string Status { get; set; } = null!;
-    public string? Notes { get; set; }
-    public bool IsFollowUpRequired { get; set; }
-    public DateTime? FollowUpDate { get; set; }
+
+    public bool RequiresFollowUp { get; set; }   // Matches Entity
+    public DateTime? SuggestedFollowUpDate { get; set; } // Matches Entity
 
     public string Participants { get; set; } = null!;
 }

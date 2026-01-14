@@ -3,25 +3,19 @@
 public class MeetingResponse
 {
     public Guid Id { get; set; }
-
-    public Guid? ProjectId { get; set; }
-    public Guid? ClientId { get; set; }
-
-    public string Title { get; set; } = null!;
-    public string? Description { get; set; }
-
-    public string MeetingType { get; set; } = null!;
+    public string Title { get; set; }
     public DateTime MeetingDate { get; set; }
+    public string Location { get; set; }
+    public string Status { get; set; }
 
-    public string? Location { get; set; }
-    public string? MeetingLink { get; set; }
+    // Linked Data for the UI Table
+    public Guid? ClientId { get; set; }
+    public string? ClientName { get; set; }
+    public Guid? ProjectId { get; set; }
+    public string? ProjectName { get; set; }
 
-    public string Status { get; set; } = null!;
-
-    public string? Notes { get; set; }
-
-    public bool IsFollowUpRequired { get; set; }
-    public DateTime? FollowUpDate { get; set; }
-
-    public string Participants { get; set; } = null!;
+    public string? MeetingSummary { get; set; }
+    public string? NextSteps { get; set; }
+    public bool RequiresFollowUp { get; set; }
+    public string Participants { get; set; }
 }

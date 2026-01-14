@@ -13,6 +13,8 @@ namespace BTJAlpha.Application.Features.Meetings.Queries.GetAll;
 public class GetAllMeetingsQuery
     : PagedRequest, IRequest<Result<PaginatedResult<MeetingResponse>>>
 {
+    public Guid? ClientId { get; set; }
+    public string? Status { get; set; }
 }
 
 public class GetAllMeetingsQueryHandler
@@ -37,29 +39,43 @@ public class GetAllMeetingsQueryHandler
         {
             var query = _unitOfWork.Repository<Meeting>()
                 .Entities()
+                .Include(x => x.Client)   // Essential for IT Agency context
+                .Include(x => x.Project)  // Essential for IT Agency context
+                .AsNoTracking()           // Performance: Read-only query
                 .AsQueryable();
 
-            // 🔹 Optional search by Title
-            if (!string.IsNullOrEmpty(request.StringSearch))
+            // 1. FILTER: Search by Title, Client Name, or Location
+            if (!string.IsNullOrWhiteSpace(request.StringSearch))
             {
+                var search = request.StringSearch.ToLower();
                 query = query.Where(x =>
-                    x.Title.Contains(request.StringSearch));
+                    x.Title.ToLower().Contains(search) ||
+                    x.Location.ToLower().Contains(search) ||
+                    (x.Client != null && x.Client.Name.ToLower().Contains(search)) ||
+                    (x.Project != null && x.Project.Name.ToLower().Contains(search)));
             }
 
-            query = query.OrderBy(x => x.MeetingDate);
+            // 2. FILTER: Specific Client or Status
+            if (request.ClientId.HasValue && request.ClientId != Guid.Empty)
+                query = query.Where(x => x.ClientId == request.ClientId);
 
-            // 🔹 Paginate
-            var queryResult = await query
-                  .ToPaginatedListAsync(request.PageNumber, request.PageSize);
+            if (!string.IsNullOrEmpty(request.Status))
+                query = query.Where(x => x.Status.ToString() == request.Status);
 
-            // 🔹 Map to Response DTO
-            var result = _mapper.Map<PaginatedResult<MeetingResponse>>(queryResult);
+            // 3. SORT: Most recent meetings first
+            query = query.OrderByDescending(x => x.MeetingDate);
 
-            return Result<PaginatedResult<MeetingResponse>>.Success(result);
+            // 4. PAGINATE & MAP
+            // Note: Mapping here uses the ProjectTo or manual mapping after pagination
+
+            var paginatedResult = await query.ToPaginatedListAsync(request.PageNumber, request.PageSize);
+            var paginatedList = _mapper.Map<PaginatedResult<MeetingResponse>>(paginatedResult);
+  
+            return await Result<PaginatedResult<MeetingResponse>>.SuccessAsync(paginatedList);
         }
         catch (Exception ex)
         {
-            return Result<PaginatedResult<MeetingResponse>>.Fail(ex.Message);
+            return await Result<PaginatedResult<MeetingResponse>>.FailAsync(ex.Message);
         }
     }
 }

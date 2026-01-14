@@ -35,34 +35,51 @@ public class CreateMeetingCommandHandler
         {
             var repo = _unitOfWork.Repository<Meeting>();
 
-            // ✅ CORRECT EXISTENCE CHECK
-            bool exists = await repo.Entities()
-                .AnyAsync(x =>
-                    x.Title == request.Title &&
-                    x.MeetingDate == request.MeetingDate &&
-                    x.ClientId == request.ClientId,
-                    ct);
+            // 1. IMPROVED EXISTENCE CHECK
+            // Check if a meeting with the same title exists on the same day for this client
+            var startOfDay = request.MeetingDate.Date;
+            var endOfDay = startOfDay.AddDays(1);
+
+            bool exists = await repo.Entities().AnyAsync(x =>
+                x.Title.ToLower() == request.Title.ToLower() &&
+                x.MeetingDate >= startOfDay &&
+                x.MeetingDate < endOfDay &&
+                x.ClientId == request.ClientId,
+                ct);
 
             if (exists)
-                return Result<Guid>.Fail(
-                    $"Meeting '{request.Title}' already exists for this client.");
+                return await Result<Guid>.FailAsync(
+                    $"A meeting with the title '{request.Title}' is already scheduled for this date.");
 
-            // ✅ CORRECT MAPPING
-            var meeting = _mapper.Map<Meeting>(request);
+            // 2. MAPPING
+            // If AutoMapper is configured, use it. Otherwise, map manually to ensure accuracy.
+            var meeting = new Meeting
+            {
+                Title = request.Title,
+                MeetingDate = request.MeetingDate,
+                Location = request.Location,
+                ClientId = request.ClientId,
+                ProjectId = request.ProjectId,
+                MeetingSummary = request.MeetingSummary,
+                NextSteps = request.NextSteps,
+                Status = request.Status,
+                RequiresFollowUp = request.RequiresFollowUp,
+                SuggestedFollowUpDate = request.SuggestedFollowUpDate,
+                Participants = request.Participants
+            };
 
-            //meeting.Id = Guid.NewGuid();
-            //meeting.Status = "Scheduled";
-
+            // 3. PERSISTENCE
             await repo.AddAsync(meeting);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<Guid>.Success(
+            return await Result<Guid>.SuccessAsync(
                 meeting.Id,
-                "Meeting created successfully.");
+                "Meeting scheduled successfully.");
         }
         catch (Exception ex)
         {
-            return Result<Guid>.Fail(ex.Message);
+            // Log exception here (e.g., _logger.LogError)
+            return await Result<Guid>.FailAsync($"Error creating meeting: {ex.Message}");
         }
     }
 }
