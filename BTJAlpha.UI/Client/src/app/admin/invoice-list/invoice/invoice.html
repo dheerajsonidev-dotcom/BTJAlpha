@@ -1,7 +1,7 @@
 <div class="invoice-form-container">
   <form [formGroup]="invoiceForm">
     <!-- Form Header -->
-    <div class="form-header mb-5">
+    <div class="d-none form-header mb-5">
       <div class="d-flex align-items-center gap-3 mb-3">
         <i class="bi bi-receipt-cutoff text-primary" style="font-size: 2rem"></i>
         <div>
@@ -27,20 +27,20 @@
             </label>
             <select
               class="form-select form-select-lg"
-              formControlName="clientName"
+              formControlName="name"
               [class.is-invalid]="
-                invoiceForm.get('clientName')?.invalid && invoiceForm.get('clientName')?.touched
+                invoiceForm.get('name')?.invalid && invoiceForm.get('name')?.touched
               "
             >
               <option value="">Select Client...</option>
-              <option *ngFor="let client of clients" [value]="client.companyName">
-                {{ client.companyName }}
+              <option *ngFor="let client of clients1" [value]="client.companyName">
+                {{ client.name }}
               </option>
             </select>
             <small
               class="text-danger d-block mt-2"
               *ngIf="
-                invoiceForm.get('clientName')?.touched && invoiceForm.get('clientName')?.invalid
+                invoiceForm.get('name')?.touched && invoiceForm.get('name')?.invalid
               "
             >
               <i class="bi bi-exclamation-circle me-1"></i> Client is required
@@ -55,8 +55,8 @@
             <input
               type="text"
               class="form-control form-control-lg"
-              formControlName="invoiceNo"
-              placeholder="Auto-generated"
+              formControlName="service"
+              placeholder="Enter Invoice Number"
             />
           </div>
 
@@ -65,7 +65,7 @@
               <i class="bi bi-calendar2 text-primary me-2"></i>
               Invoice Date
             </label>
-            <input type="date" class="form-control form-control-lg" formControlName="invoiceDate" />
+            <input type="date" class="form-control form-control-lg" formControlName="date" />
           </div>
         </div>
       </div>
@@ -98,13 +98,13 @@
                   <input
                     type="text"
                     class="form-control form-control-sm"
-                    formControlName="name"
+                    formControlName="service"
                     placeholder="Project name"
                   />
                 </td>
                 <td>
                   <textarea
-                    rows="2"
+                    rows="1"
                     class="form-control form-control-sm"
                     formControlName="detail"
                     placeholder="Project details"
@@ -115,17 +115,22 @@
                   <input
                     type="number"
                     class="form-control form-control-sm text-end"
-                    formControlName="rate"
+                    formControlName="cost"
                     placeholder="0.00"
                     step="0.01"
                   />
                 </td>
                 <td class="text-center align-middle">
                   <div class="form-check form-switch d-flex justify-content-center">
-                    <input
+                    <!-- <input
                       type="checkbox"
                       class="form-check-input"
                       [formControlName]="'isActive'"
+                      style="cursor: pointer"
+                    /> -->
+                    <input
+                      type="checkbox"
+                       class="form-check-input"
                       style="cursor: pointer"
                     />
                   </div>
@@ -162,10 +167,16 @@
               <i class="bi bi-calculator text-primary me-2"></i>
               Grand Total
             </label>
-            <input
+            <!-- <input
               type="number"
               class="form-control form-control-lg text-end fw-bold"
               formControlName="subtotal"
+              placeholder="0.00"
+              readonly
+            /> -->
+             <input
+              type="number"
+              class="form-control form-control-lg text-end fw-bold"
               placeholder="0.00"
               readonly
             />

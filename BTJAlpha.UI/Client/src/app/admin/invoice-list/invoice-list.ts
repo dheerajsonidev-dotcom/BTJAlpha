@@ -78,20 +78,20 @@ export class InvoiceList {
   openNew(): void {
     debugger;
     this.isEdit = false;
-    this.selectedInvoice = {
-      id: 0,
-      uid: '',
-      name: '',
-      hexCode: '#000000',
-      isActive: true,
-    };
+    // this.selectedInvoice = {
+    //   id: 0,
+    //   uid: '',
+    //   name: '',
+    //   hexCode: '#000000',
+    //   isActive: true,
+    // };
     this.visible = true;
   }
 
   /**
    * Open drawer for edit
    */
-  editColor(invoice: any): void {
+  editInvoice(invoice: any): void {
     this.isEdit = true;
     this.selectedInvoice = { ...invoice };
     this.visible = true;

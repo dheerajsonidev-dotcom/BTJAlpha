@@ -1,312 +1,312 @@
-@use 'sass:color';
-@use 'variables' as *;
+  @use 'sass:color';
+  @use 'variables' as *;
 
-// ============================================================================
-// INVOICE FORM CONTAINER
-// ============================================================================
+  // ============================================================================
+  // INVOICE FORM CONTAINER
+  // ============================================================================
 
-.invoice-form-container {
-  padding: $spacing-xl;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  .form-header {
+  .invoice-form-container {
     padding: $spacing-xl;
-    background: linear-gradient(135deg, rgba($primary-light-orange, 0.1), rgba($primary, 0.05));
-    border-radius: $radius-xl;
-    border-left: 4px solid $primary;
+    max-width: 1200px;
+    margin: 0 auto;
 
-    h4 {
-      color: $primary-dark;
-      font-weight: $font-weight-bold;
-    }
+    .form-header {
+      padding: $spacing-xl;
+      background: linear-gradient(135deg, rgba($primary-light-orange, 0.1), rgba($primary, 0.05));
+      border-radius: $radius-xl;
+      border-left: 4px solid $primary;
 
-    p {
-      color: $text-muted;
-    }
-  }
-}
+      h4 {
+        color: $primary-dark;
+        font-weight: $font-weight-bold;
+      }
 
-// ============================================================================
-// CARD STYLES
-// ============================================================================
-
-.card {
-  border: 1px solid $border-color;
-  box-shadow: $shadow-md;
-  transition: $transition-base;
-
-  &:hover {
-    box-shadow: $shadow-lg;
-  }
-
-  .card-header {
-    background-color: $light;
-    border-bottom: 2px solid $primary !important;
-
-    h6 {
-      color: $primary-dark;
-      font-weight: $font-weight-bold;
-      margin: 0;
+      p {
+        color: $text-muted;
+      }
     }
   }
 
-  .card-body {
-    padding: $spacing-lg;
-  }
-}
+  // ============================================================================
+  // CARD STYLES
+  // ============================================================================
 
-// ============================================================================
-// FORM CONTROLS
-// ============================================================================
-
-.form-label {
-  color: $text-dark;
-  font-weight: $font-weight-bold;
-  margin-bottom: $spacing-sm;
-
-  i {
-    color: $primary;
-  }
-
-  .text-danger {
-    color: $danger !important;
-  }
-}
-
-.form-control,
-.form-select,
-.form-select-lg {
-  border-radius: $radius-md;
-  border: 1px solid $border-color;
-  padding: 0.65rem 0.75rem;
-  transition: $transition-base;
-
-  &:focus {
-    border-color: $primary;
-    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
-  }
-
-  &.is-invalid {
-    border-color: $danger;
-
-    &:focus {
-      box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
-    }
-  }
-
-  &::placeholder {
-    color: $text-muted;
-  }
-
-  &:disabled {
-    background-color: $light;
-    color: $text-muted;
-    cursor: not-allowed;
-  }
-}
-
-.form-control-lg {
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-}
-
-.form-control-sm {
-  padding: 0.4rem 0.5rem;
-  font-size: 0.85rem;
-}
-
-textarea.form-control {
-  resize: vertical;
-  min-height: 60px;
-}
-
-// ============================================================================
-// TABLE STYLES
-// ============================================================================
-
-.table-responsive {
-  overflow-x: auto;
-}
-
-.table {
-  margin-bottom: 0;
-
-  thead th {
-    background-color: $light;
-    border-top: 2px solid $primary;
-    border-bottom: 2px solid $primary;
-    color: $text-dark;
-    font-weight: $font-weight-bold;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    padding: $spacing-md;
-  }
-
-  tbody tr {
+  .card {
+    border: 1px solid $border-color;
+    box-shadow: $shadow-md;
     transition: $transition-base;
 
     &:hover {
-      background-color: rgba($primary, 0.05);
+      box-shadow: $shadow-lg;
     }
 
-    td {
-      vertical-align: middle;
-      padding: $spacing-md;
+    .card-header {
+      background-color: $light;
+      border-bottom: 2px solid $primary !important;
+
+      h6 {
+        color: $primary-dark;
+        font-weight: $font-weight-bold;
+        margin: 0;
+      }
+    }
+
+    .card-body {
+      padding: $spacing-lg;
     }
   }
 
-  .form-control {
-    min-height: 35px;
-  }
-}
+  // ============================================================================
+  // FORM CONTROLS
+  // ============================================================================
 
-// ============================================================================
-// BADGE STYLES
-// ============================================================================
+  .form-label {
+    color: $text-dark;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
 
-.badge {
-  font-weight: $font-weight-bold;
-  padding: 0.35rem 0.6rem;
+    i {
+      color: $primary;
+    }
 
-  &.bg-primary {
-    background: linear-gradient(135deg, $primary-light-orange, $primary) !important;
-    color: $white !important;
-  }
-}
-
-// ============================================================================
-// FORM SWITCH
-// ============================================================================
-
-.form-check-input {
-  border-color: $primary;
-  cursor: pointer;
-  width: 1.5rem;
-  height: 1rem;
-
-  &:checked {
-    background-color: $primary;
-    border-color: $primary;
+    .text-danger {
+      color: $danger !important;
+    }
   }
 
-  &:focus {
-    border-color: $primary;
-    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  .form-control,
+  .form-select,
+  .form-select-lg {
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    padding: 0.65rem 0.75rem;
+    transition: $transition-base;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &.is-invalid {
+      border-color: $danger;
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
+      }
+    }
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:disabled {
+      background-color: $light;
+      color: $text-muted;
+      cursor: not-allowed;
+    }
   }
-}
 
-// ============================================================================
-// BUTTONS
-// ============================================================================
-
-.btn {
-  font-weight: $font-weight-semibold;
-  transition: $transition-base;
-  border-radius: $radius-md;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: $shadow-md;
+  .form-control-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
   }
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  .form-control-sm {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.85rem;
   }
-}
 
-.btn-outline-primary {
-  border-color: $primary;
-  color: $primary;
-
-  &:hover:not(:disabled) {
-    background-color: $primary;
-    border-color: $primary;
-    color: $white;
+  textarea.form-control {
+    resize: vertical;
+    min-height: 60px;
   }
-}
 
-.btn-primary {
-  background: linear-gradient(135deg, $primary-light-orange, $primary);
-  border: none;
-  color: $white;
+  // ============================================================================
+  // TABLE STYLES
+  // ============================================================================
 
-  &:hover:not(:disabled) {
-    background: linear-gradient(135deg, $primary, color.mix(black, $primary, 10%));
-    color: $white;
-  }
-}
-
-.btn-danger {
-  background-color: $danger;
-  border: none;
-  color: $white;
-
-  &:hover:not(:disabled) {
-    background-color: color.mix(black, $danger, 10%);
-    color: $white;
-  }
-}
-
-.btn-light {
-  background-color: $light;
-  border: 1px solid $border-color;
-  color: $text-dark;
-
-  &:hover:not(:disabled) {
-    background-color: color.mix(black, $light, 5%);
-    border-color: $primary;
-    color: $primary;
-  }
-}
-
-// ============================================================================
-// RESPONSIVE ADJUSTMENTS
-// ============================================================================
-
-@media (max-width: 768px) {
-  .invoice-form-container {
-    padding: $spacing-lg;
+  .table-responsive {
+    overflow-x: auto;
   }
 
   .table {
-    font-size: 0.8rem;
+    margin-bottom: 0;
 
-    thead th,
-    tbody td {
-      padding: $spacing-sm;
+    thead th {
+      background-color: $light;
+      border-top: 2px solid $primary;
+      border-bottom: 2px solid $primary;
+      color: $text-dark;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      padding: $spacing-md;
     }
 
-    th {
-      text-align: center;
+    tbody tr {
+      transition: $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+
+      td {
+        vertical-align: middle;
+        padding: $spacing-md;
+      }
     }
 
     .form-control {
-      min-height: 32px;
-      font-size: 0.75rem;
+      min-height: 35px;
     }
   }
+
+  // ============================================================================
+  // BADGE STYLES
+  // ============================================================================
+
+  .badge {
+    font-weight: $font-weight-bold;
+    padding: 0.35rem 0.6rem;
+
+    &.bg-primary {
+      background: linear-gradient(135deg, $primary-light-orange, $primary) !important;
+      color: $white !important;
+    }
+  }
+
+  // ============================================================================
+  // FORM SWITCH
+  // ============================================================================
+
+  .form-check-input {
+    border-color: $primary;
+    cursor: pointer;
+    width: 1.5rem;
+    height: 1rem;
+
+    &:checked {
+      background-color: $primary;
+      border-color: $primary;
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+  }
+
+  // ============================================================================
+  // BUTTONS
+  // ============================================================================
 
   .btn {
-    width: 100%;
-    margin-bottom: $spacing-sm;
+    font-weight: $font-weight-semibold;
+    transition: $transition-base;
+    border-radius: $radius-md;
 
-    &:last-child {
-      margin-bottom: 0;
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 
-  .d-flex {
-    flex-direction: column;
-  }
+  .btn-outline-primary {
+    border-color: $primary;
+    color: $primary;
 
-  .row {
-    flex-direction: column;
-
-    .col-md-6 {
-      width: 100% !important;
-      margin-bottom: $spacing-lg;
+    &:hover:not(:disabled) {
+      background-color: $primary;
+      border-color: $primary;
+      color: $white;
     }
   }
-}
+
+  .btn-primary {
+    background: linear-gradient(135deg, $primary-light-orange, $primary);
+    border: none;
+    color: $white;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $primary, color.mix(black, $primary, 10%));
+      color: $white;
+    }
+  }
+
+  .btn-danger {
+    background-color: $danger;
+    border: none;
+    color: $white;
+
+    &:hover:not(:disabled) {
+      background-color: color.mix(black, $danger, 10%);
+      color: $white;
+    }
+  }
+
+  .btn-light {
+    background-color: $light;
+    border: 1px solid $border-color;
+    color: $text-dark;
+
+    &:hover:not(:disabled) {
+      background-color: color.mix(black, $light, 5%);
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  // ============================================================================
+  // RESPONSIVE ADJUSTMENTS
+  // ============================================================================
+
+  @media (max-width: 768px) {
+    .invoice-form-container {
+      padding: $spacing-lg;
+    }
+
+    .table {
+      font-size: 0.8rem;
+
+      thead th,
+      tbody td {
+        padding: $spacing-sm;
+      }
+
+      th {
+        text-align: center;
+      }
+
+      .form-control {
+        min-height: 32px;
+        font-size: 0.75rem;
+      }
+    }
+
+    .btn {
+      width: 100%;
+      margin-bottom: $spacing-sm;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .d-flex {
+      flex-direction: column;
+    }
+
+    .row {
+      flex-direction: column;
+
+      .col-md-6 {
+        width: 100% !important;
+        margin-bottom: $spacing-lg;
+      }
+    }
+  }

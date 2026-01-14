@@ -6,6 +6,7 @@ import { PagingRequestModel } from '../../../core/models/PagingRequestModel.mode
 import { MessageService } from 'primeng/api';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectService } from '../../../core/services/project.service';
+import { AddProject } from './add-project/add-project';
 
 interface Client {
   id: number;
@@ -24,12 +25,16 @@ interface Project {
 
 @Component({
   selector: 'app-client-project-detail',
-  imports: [CommonModule],
+  imports: [CommonModule,AddProject],
   templateUrl: './client-project-detail.html',
   styleUrl: './client-project-detail.scss',
   providers: [MessageService],
 })
 export class ClientProjectDetail {
+  visible = false;
+  isEdit = false;
+  selectedInvoice!: any;
+
   clientService = inject(ClientService);
   projectService = inject(ProjectService);
   route = inject(ActivatedRoute);
@@ -89,6 +94,7 @@ export class ClientProjectDetail {
     this.selectedClient;
     this.clientId = this.route.snapshot.paramMap.get('clientId');
     this.loadClients();
+    this.loadProjects();
   }
   get selectedClient(): Client | undefined {
     debugger;
@@ -139,13 +145,38 @@ export class ClientProjectDetail {
     });
   }
   
+
+    /**
+   * Open drawer for new client
+   */
+  openNew(): void {
+    debugger;
+    this.isEdit = false;
+    this.visible = true;
+  }
+
+  /**
+   * Open drawer for edit
+   */
+  editClient(invoice: any): void {
+    this.isEdit = true;
+    this.selectedInvoice = { ...invoice };
+    this.visible = true;
+  }
+    /**
+   * After save callback
+   */
+  onSaved(): void {
+    this.visible = false;
+    // this.loadMeetings();
+  }
   /**
    * Load projects from API with pagination
    */
   loadProjects(): void {
     this.loading = true;
 
-    this.clientService.getAll(this.pagingRequest).subscribe({
+    this.projectService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
         debugger;
         if (res.succeeded) {
