@@ -1,0 +1,149 @@
+<div class="px-3 py-3 invoice-form-container">
+  <form [formGroup]="projectForm">
+
+    <!-- FORM HEADER -->
+    <div class="d-none form-header mb-5">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <i class="bi bi-folder-plus text-primary" style="font-size: 2rem"></i>
+        <div>
+          <h4 class="fw-bold mb-0 text-dark">
+            {{ isEdit ? 'Edit Project' : 'Add Project' }}
+          </h4>
+          <p class="text-muted mb-0">Create and manage projects</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT INFORMATION -->
+    <div class="mb-4">
+      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+        <h6 class="fw-bold text-primary mb-0">
+          <i class="bi bi-info-circle me-2"></i> Project Information
+        </h6>
+      </div>
+
+      <div class="card-body px-4">
+        <div class="row">
+
+          <!-- PROJECT NAME -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-folder text-primary me-2"></i>
+              Project Name <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="name"
+              placeholder="Project name"
+            />
+          </div>
+
+          <!-- DURATION -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-clock text-primary me-2"></i>
+              Duration <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="duration"
+              placeholder="e.g. 3 Months"
+            />
+          </div>
+
+          <!-- START DATE -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-calendar-event text-primary me-2"></i>
+              Start Date <span class="text-danger">*</span>
+            </label>
+            <input
+              type="date"
+              class="form-control form-control-lg"
+              formControlName="startDate"
+            />
+          </div>
+
+          <!-- COMPLETION DATE -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-calendar-check text-primary me-2"></i>
+              Completion Date <span class="text-danger">*</span>
+            </label>
+            <input
+              type="date"
+              class="form-control form-control-lg"
+              formControlName="completionDate"
+            />
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="col-12 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-card-text text-primary me-2"></i>
+              Description
+            </label>
+            <textarea
+              rows="2"
+              class="form-control"
+              formControlName="description"
+              placeholder="Project description"
+            ></textarea>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT GRID -->
+    <!-- <div class="card shadow-sm border-0 rounded-4 mb-4">
+      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+        <h6 class="fw-bold text-primary mb-0">
+          <i class="bi bi-table me-2"></i> Projects
+        </h6>
+      </div>
+
+      <div class=" card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Duration</th>
+                <th>Start Date</th>
+                <th>Completion Date</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of projects; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td class="fw-semibold">{{ p.name }}</td>
+                <td>{{ p.duration }}</td>
+                <td>{{ p.startDate | date: 'dd MMM yyyy' }}</td>
+                <td>{{ p.completionDate | date: 'dd MMM yyyy' }}</td>
+                <td>{{ p.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- ACTIONS -->
+    <div class="d-flex gap-3 justify-content-end">
+      <button type="button" class="btn btn-light border px-5" (click)="reset()">
+        <i class="bi bi-arrow-clockwise me-2"></i>
+        Reset
+      </button>
+      <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
+        <i class="bi bi-check-circle me-2"></i>
+        Save Project
+      </button>
+    </div>
+
+  </form>
+</div>

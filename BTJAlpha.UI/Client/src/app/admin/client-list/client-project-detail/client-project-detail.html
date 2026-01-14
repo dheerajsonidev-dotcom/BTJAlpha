@@ -1,13 +1,13 @@
 <div class="container-fluid py-4">
 
   <!-- Header -->
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class=" d-flex justify-content-between align-items-center mb-3">
     <h4 class="fw-bold mb-0">
       <i class="bi bi-folder2-open text-primary me-2"></i>
       Client Projects
     </h4>
 
-    <button class="btn btn-primary" (click)="addProject()">
+    <button class="btn btn-primary" (click)="openNew()">
       <i class="bi bi-plus-circle me-1"></i>
       Add Project
     </button>
@@ -25,7 +25,7 @@
 
         <div class="col-md-5">
           <small class="text-muted">Address</small>
-          <div>{{ client?.address }}</div>
+          <div>{{ client?.name }}</div>
         </div>
 
         <div class="col-md-3">
@@ -51,18 +51,18 @@
             <th class="ps-4">Project Name</th>
             <th>Description</th>
             <th>Price</th>
-            <th class="text-center" style="width:120px;">Action</th>
+            <!-- <th class="text-center" style="width:120px;">Action</th> -->
           </tr>
         </thead>
 
         <tbody>
 
           <!-- PROJECT ROWS -->
-          <tr *ngFor="let project of clientProjects">
+          <tr *ngFor="let project of projects">
             <td class="ps-4 fw-semibold">{{ project.name }}</td>
             <td class="text-muted">{{ project.description }}</td>
-            <td>${{ project.price }}</td>
-            <td class="text-center">
+            <td>${{ project.duration }}</td>
+            <!-- <td class="text-center">
               <button
                 class="btn btn-sm btn-light border me-1"
                 (click)="viewProject(project)">
@@ -74,11 +74,11 @@
                 (click)="deleteProject(project)">
                 <i class="bi bi-trash"></i>
               </button>
-            </td>
+            </td> -->
           </tr>
 
           <!-- EMPTY STATE -->
-          <tr *ngIf="clientProjects.length === 0">
+          <tr *ngIf="projects.length === 0">
             <td colspan="4" class="text-center py-5 text-muted">
               <i class="bi bi-folder-x fs-1 d-block mb-2"></i>
               No projects currently
@@ -90,5 +90,63 @@
 
     </div>
   </div>
+
+  <!-- PopUp -->
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  [class.show]="visible"
+  [style.display]="visible ? 'block' : 'none'">
+
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 1000px;">
+    <div class="modal-content client-modal">
+
+      <!-- Header -->
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div class="d-flex flex-column">
+          <div>
+            <i
+              class="bi"
+              [class.bi-plus-circle]="!isEdit"
+              [class.bi-pencil-square]="isEdit">
+            </i>
+            <span class="fw-bold">
+              {{ isEdit ? 'Edit Project' : 'Add New Project' }}
+            </span>
+
+          </div>
+         <p class="text-white-50 mb-0">Fill in the information below</p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="visible = false">
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0">
+        <app-add-project
+          *ngIf="visible"
+          [invoice]="selectedInvoice"
+          [isEdit]="isEdit"
+          (saved)="loadClients()"
+          (closed)="visible = false">
+        </app-add-project>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Blur Backdrop -->
+<div
+  class="modal-backdrop-blur"
+  *ngIf="visible"
+  (click)="visible = false">
+</div>
 
 </div>

@@ -1,0 +1,185 @@
+import { CommonModule } from '@angular/common';
+import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
+import { ClientService } from '../../../core/services/client.service';
+import { MeetingService } from '../../../core/services/meeting.srvice';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { Router } from 'express';
+import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
+// import { EventEmitter } from 'stream';
+
+@Component({
+  selector: 'app-add-meeting',
+  imports: [ReactiveFormsModule,CommonModule,ButtonModule],
+  providers: [
+    ConfirmationService, // ✅ FIX
+    MessageService, // ✅ FIX
+  ],
+  templateUrl: './add-meeting.html',
+  styleUrl: './add-meeting.scss',
+})
+export class AddMeeting {
+    meetingSerivce = inject(MeetingService);
+    private cdr = inject(ChangeDetectorRef);
+    private confirm = inject(ConfirmationService);
+    private toast = inject(MessageService);
+    private router = inject(Router);
+    clients1: any;
+  loading = false;
+  
+    // Pagination
+    pageIndex = 0;
+    pageSize = 10;
+    totalRecords = 0;
+    // Pagination + filter state
+    pagingRequest: PagingRequestModel = {
+      pageNumber: 1,
+      pageSize: 10,
+    };
+
+  // private fb = inject(FormBuilder);
+  // private meetingService = inject(meetingService);
+    @Input() invoice: any | null = null;
+  @Input() isEdit = false;
+
+  @Output() saved = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
+
+ meetingForm: FormGroup;
+
+  // Dummy dropdown data
+  clients = [
+    { id: 'c1', name: 'ABC Company' },
+    { id: 'c2', name: 'XYZ Seller' },
+  ];
+
+  projects = [
+    { id: 'p1', clientId: 'c1', name: 'Invoice System' },
+    { id: 'p2', clientId: 'c1', name: 'Admin Dashboard' },
+    { id: 'p3', clientId: 'c2', name: 'E-commerce App' },
+  ];
+
+  filteredProjects: any[] = [];
+
+  // Grid data (Meeting entity based)
+  meetings = [
+    {
+      title: 'Invoice Review',
+      client: 'ABC Company',
+      project: 'Invoice System',
+      meetingType: 'Invoice',
+      meetingDate: '2026-01-16',
+      status: 'Scheduled',
+      participants: 'Client, Accounts',
+    },
+    {
+      title: 'Payment Follow-up',
+      client: 'XYZ Seller',
+      project: 'E-commerce App',
+      meetingType: 'Payment',
+      meetingDate: '2026-01-18',
+      status: 'Pending',
+      participants: 'Finance Team',
+    },
+  ];
+
+  constructor(private fb: FormBuilder) {
+    this.meetingForm = this.fb.group({
+      clientId: ['', Validators.required],
+      projectId: ['', Validators.required],
+      title: ['', Validators.required],
+      description: [''],
+      meetingType: ['', Validators.required],
+      meetingDate: ['', Validators.required],
+      location: [''],
+      meetingLink: [''],
+      status: ['Scheduled'],
+      notes: [''],
+      participants: ['', Validators.required],
+      isFollowUpRequired: [false],
+      followUpDate: [''],
+    });
+  }
+
+  // onClientChange(clientId: string) {
+  //   this.filteredProjects = this.projects.filter(p => p.clientId === clientId);
+  //   this.meetingForm.patchValue({ projectId: '' });
+    
+  // }
+
+  // submit() {
+  //   if (this.meetingForm.invalid) {
+  //     this.meetingForm.markAllAsTouched();
+  //     return;
+  //   }
+
+  //   console.log('Meeting payload:', this.meetingForm.value);
+  // }
+
+  get pendingMeetingsCount(): number {
+    return this.meetings.filter(m => m.status === 'Pending').length;
+  };
+
+  onClientChange(event: Event) {
+  const select = event.target as HTMLSelectElement;
+  const clientId = select.value;
+
+  this.filteredProjects = this.projects.filter(
+    p => p.clientId === clientId
+  );
+
+  this.meetingForm.patchValue({ projectId: '' });
+};
+
+ get f() {
+    return this.meetingForm.controls;
+  };
+
+  submit() {
+    debugger
+    if (this.meetingForm.invalid) {
+      this.meetingForm.markAllAsTouched();
+      return;
+    }
+
+    this.loading = true;
+
+    // Ensure hex code has # prefix before sending to API
+    let payload = { ...this.meetingForm.value } as any;
+    // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
+    //   payload.hexCode = '#' + payload.hexCode;
+    // }
+
+    const request$ = this.isEdit
+      ? this.meetingSerivce.update(payload)
+      : this.meetingSerivce.create(payload);
+
+    request$.subscribe({
+      next: () => {
+        this.toast.add({
+          severity: 'success',
+          summary: 'Success',
+          detail: `Invoice ${this.isEdit ? 'updated' : 'created'} successfully`,
+        });
+        this.saved.emit();
+        this.close(); // Close drawer handled by parent via event
+      },
+      error: (err) => {
+        console.error(err);
+        this.toast.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to save invoice',
+        });
+        this.loading = false;
+      },
+    });
+  }
+
+  close() {
+    this.meetingForm.reset();
+    this.closed.emit();
+  }
+
+}

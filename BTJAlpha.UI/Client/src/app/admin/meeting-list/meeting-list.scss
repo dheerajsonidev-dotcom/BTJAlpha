@@ -1,0 +1,49 @@
+// New way (looks directly in the configured paths)
+@use '../../../../public/styles/variables' as *;
+
+// ============================================================================
+// PAGE HEADER
+// ============================================================================
+
+.page-header {
+  background: linear-gradient(135deg, rgba($primary-light-orange, 0.1), rgba($primary, 0.05));
+  padding: $spacing-xl;
+  border-radius: $radius-xl;
+  border-left: 4px solid $primary;
+
+  h2 {
+    color: $primary-dark;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================================================
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    text-align: center;
+
+    button {
+      width: 100%;
+      margin-top: $spacing-lg;
+    }
+  }
+}
+
+
+.modal-backdrop-blur {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1040;
+}
+
+.modal {
+  z-index: 1050;
+}
+
+
