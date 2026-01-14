@@ -28,7 +28,7 @@
         <tbody>
           <tr *ngFor="let client of clients1">
             <td class="ps-4 fw-semibold">
-              {{ client.company }}
+              {{ client.companyName }}
             </td>
 
             <td class="text-muted">
@@ -78,7 +78,7 @@
 </div>
 
 <!-- PopUp -->
-<p-dialog
+<!-- <p-dialog
   [(visible)]="visible"
   [modal]="true"
   [closable]="true"
@@ -106,4 +106,58 @@
   >
   </app-add-client>
 </p-dialog>
+ -->
 
+
+
+ <!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  [class.show]="visible"
+  [style.display]="visible ? 'block' : 'none'">
+
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 500px;">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <i
+            class="bi"
+            [class.bi-plus-circle]="!isEdit"
+            [class.bi-pencil-square]="isEdit">
+          </i>
+          <span class="fw-bold fs-5">
+            {{ isEdit ? 'Edit Client' : 'Add New Client' }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          (click)="visible = false">
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0" style="overflow: auto;">
+        <app-add-client
+          *ngIf="visible"
+          [invoice]="selectedInvoice"
+          [isEdit]="isEdit"
+          (saved)="loadClients()"
+          (closed)="visible = false">
+        </app-add-client>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Blur Backdrop -->
+<div
+  class="modal-backdrop-blur"
+  *ngIf="visible"
+  (click)="visible = false">
+</div>

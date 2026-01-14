@@ -19,7 +19,7 @@
             <th class="ps-4">Item Name</th>
             <th>Item Detail</th>
             <th>Price</th>
-            <!-- <th class="text-center pe-4">Action</th> -->
+            <th class="text-center pe-4">Action</th>
           </tr>
         </thead>
 
@@ -37,14 +37,14 @@
               {{ client.price }}
             </td>
 
-            <!-- <td class="text-center pe-4">
+            <td class="text-center pe-4">
               <button
                 class="btn btn-sm btn-outline-primary px-3 d-inline-flex align-items-center gap-2"
                 routerLink="/admin/invoice">
-                <i class="bi bi-send"></i>
-                Send Invoice
+               <i class="bi bi-eye text-primary"></i>
+                <!-- Send Invoice  -->
               </button>
-            </td> -->
+            </td>
           </tr>
 
           <!-- Empty State -->
@@ -64,7 +64,7 @@
 
 
 <!-- PopUp -->
-<p-dialog
+<!-- <p-dialog
   [(visible)]="visible"
   [modal]="true"
   [closable]="true"
@@ -88,4 +88,58 @@
     (closed)="visible = false"
   >
   </app-invoice>
-</p-dialog>
+</p-dialog> -->
+
+
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  [class.show]="visible"
+  [style.display]="visible ? 'block' : 'none'">
+
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 800px;">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <i
+            class="bi"
+            [class.bi-plus-circle]="!isEdit"
+            [class.bi-pencil-square]="isEdit">
+          </i>
+          <span class="fw-bold fs-5">
+            {{ isEdit ? 'Edit Invoice' : 'Add New Invoice' }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          (click)="visible = false">
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0">
+        <app-invoice
+          *ngIf="visible"
+          [invoice]="selectedInvoice"
+          [isEdit]="isEdit"
+          (saved)="loadInvoices()"
+          (closed)="visible = false">
+        </app-invoice>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Blur Backdrop -->
+<div
+  class="modal-backdrop-blur"
+  *ngIf="visible"
+  (click)="visible = false">
+</div>

@@ -1,20 +1,15 @@
-<div class="bg-light rounded-4 border p-5">
+<div class="bg-light p-5">
   <form [formGroup]="invoiceForm">
 
+ 
     <div class="row mb-3">
-      <div class="d-flex">
-
-        <i class="bi h-2" [class.bi-plus-circle]="true"></i>
-         <label class="h-2 fw-semibold">Add Inovice</label>
-      </div>
-
 
       <div class="col-md-4">
         <label class="form-label fw-semibold">Choose Client</label>
 
         <select
           class="form-select"
-          formControlName="clientName">
+          formControlName="name">
 
           <option value="">Select Client...</option>
 
@@ -30,17 +25,15 @@
         </small>
       </div>
 
-    </div>
 
-    <div class="row mb-3">
       <div class="col-md-4">
-        <label>Invoice No</label>
-        <input class="form-control" formControlName="invoiceNo" />
+        <label class="form-label fw-semibold">Invoice No</label>
+        <input class="form-control" formControlName="service" />
       </div>
 
       <div class="col-md-4">
-        <label>Invoice Date</label>
-        <input type="date" class="form-control" formControlName="invoiceDate" />
+        <label class="form-label fw-semibold">Invoice Date</label>
+        <input type="date" class="form-control" formControlName="date" />
       </div>
 
       <!-- <div class="col-md-4">
@@ -51,78 +44,89 @@
 
     <hr />
 
-    <table class="table table-bordered">
-      <thead class="table-light">
-        <tr>
-          <th>Project Name</th>
-          <th>Project Details</th>
-          <!-- <th>HRS/QTY</th> -->
-          <th>Price</th>
-          <th>GST</th>
-          <th></th>
-          <!-- <th></th> -->
-        </tr>
-      </thead>
+    <table class="table table-bordered align-middle">
+  <thead class="table-light">
+    <tr>
+      <th style="width: 20%">Project Name</th>
+      <th style="width: 30%">Project Details</th>
+      <th style="width: 15%">Price</th>
+      <th style="width: 5%">GST</th>
+      <th style="width: 10%"></th>
+    </tr>
+  </thead>
 
-      <tbody formArrayName="items">
-        <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
-          <td>
-            <input class="form-control" formControlName="name" />
-          </td>
-          <td>
-            <!-- <input class="form-control" formControlName="detail" /> -->
-            <textarea
-            rows="1"
-            class="form-control"
-            formControlName="detail">
-          </textarea>
-          </td>
-          <!-- <td>
-            <input type="number" class="form-control"
-                   formControlName="qty"
-                   (input)="calculateSubtotal(i)" />
-          </td> -->
-          <!-- <td>
-            <input type="number" class="form-control"
-                   formControlName="rate"
-                   (input)="calculateSubtotal(i)" />
-          </td> -->
+  <tbody formArrayName="invoiceItems">
+    <tr
+      *ngFor="let item of invoiceItems.controls; let i = index"
+      [formGroupName]="i"
+    >
+      <!-- Project Name -->
+      <td>
+        <input
+          class="form-control"
+          formControlName="service"
+          placeholder="Project name"
+        />
+      </td>
 
-           <td>
-            <input class="form-control" formControlName="rate" />
-          </td>
-          <td>
-          
-        <td>
-          <div class="form-check form-switch">
-            <input
-              type="checkbox"
-              class="form-check-input"
-              [formControlName]="'isActive'"
-            />
-            <label class="form-check-label">
-              {{ items.at(i).get('isActive')?.value ? 'Yes' : 'No' }}
-            </label>
-          </div>
-        </td>
+      <!-- Project Details -->
+      <td>
+        <textarea
+          rows="1"
+          class="form-control"
+          formControlName="detail"
+          placeholder="Details">
+        </textarea>
+      </td>
 
+      <!-- Price -->
+      <td>
+        <input
+          type="number"
+          class="form-control"
+          formControlName="cost"
+          placeholder="0"
+        />
+      </td>
 
-          
-          <td>
-            <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
-              <i class="bi bi-trash"></i>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <!-- GST -->
+      <td class="text-center">
+        <div class="me-5 form-check form-switch">
+          <input
+            type="checkbox"
+          />
+          <!-- <label class="form-check-label ms-2">
+            {{ invoiceItems.at(i).get('isActive')?.value ? 'Yes' : 'No' }}
+          </label> -->
+        </div>
+      </td>
+
+      <!-- Delete -->
+      <td class="text-center">
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          (click)="removeItem(i)"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 <div class="d-flex justify-content-between">
     <button type="button" class="btn btn-outline-primary" (click)="addItem()">
       <i class="bi bi-plus-circle"></i> Add Item
     </button>
     <div>
-        <label for="">Grand Total</label>
-        <input class="form-control" formControlName="subtotal" />
+        <label for="" class="me-3">Grand Total</label>
+        <input
+         [value]="getGrandTotal()"
+          class="rounded"
+          type="number"
+          placeholder="0"
+        />
     </div>
 
 </div>

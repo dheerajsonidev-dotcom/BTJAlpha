@@ -93,6 +93,11 @@ export class InvoiceList {
     this.visible = true;
   }
 
+
+  ngOnInit(){
+    this.loadInvoices();
+  };
+
     /**
    * After save callback
    */

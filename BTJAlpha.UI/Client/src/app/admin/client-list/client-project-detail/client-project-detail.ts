@@ -82,7 +82,7 @@ ngOnInit(){
   this.selectedClient;
    this.clientId = history.state?.clientId;
    this.loadClients();
-}
+};
   get selectedClient(): Client | undefined {
     debugger;
     return this.clients.find(c => c.id === this.selectedClientId);
