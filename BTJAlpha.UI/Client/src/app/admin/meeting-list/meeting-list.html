@@ -1,0 +1,138 @@
+<div class="invoice-form-container">
+
+      <!-- Page Header -->
+  <div class="page-header d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h2 class="fw-bold mb-2 text-dark">
+        <i class="bi bi-receipt-cutoff text-primary me-2" style="font-size: 1.8rem"></i>
+        Meetings Management
+      </h2>
+      <p class="text-muted mb-0">View and manage all meetings</p>
+    </div>
+    <button class="btn btn-primary btn-lg px-4 d-flex align-items-center gap-2" (click)="openNew()">
+      <i class="bi bi-plus-circle"></i>
+      <span>Create Meeting</span>
+    </button>
+  </div>
+
+
+  <!-- PAGE HEADER -->
+  <div class="form-header mb-5 d-none">
+    <div class="d-flex align-items-center gap-3">
+      <i class="bi bi-calendar-event text-primary" style="font-size: 2rem"></i>
+      <div>
+        <h4 class="fw-bold mb-0">Meetings Management</h4>
+        <p class="text-muted mb-0">Manage client meetings</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER CARD -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-header bg-light py-3 px-4">
+      <h6 class="fw-bold text-primary mb-0">
+        <i class="bi bi-funnel me-2"></i> Filters
+      </h6>
+    </div>
+
+    <div class="card-body p-4">
+      <div class="row">
+        <!-- CLIENT DROPDOWN -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">Select Client</label>
+          <select
+            class="form-select form-select-lg"
+            [(ngModel)]="selectedClientId"
+          >
+            <option [ngValue]="null">Select Client...</option>
+            <option *ngFor="let c of clients" [ngValue]="c.id">
+              {{ c.name }}
+            </option>
+          </select>
+        </div>
+
+        <!-- PROJECT DROPDOWN -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">Select Project</label>
+          <select
+            class="form-select form-select-lg"
+            [(ngModel)]="selectedProjectId"
+            [disabled]="!selectedClientId"
+          >
+            <option [ngValue]="null">Select Project...</option>
+            <option *ngFor="let p of filteredProjects" [ngValue]="p.id">
+              {{ p.name }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEETING TABLE -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-header bg-light py-3 px-4">
+      <h6 class="fw-bold text-primary mb-0">
+        <i class="bi bi-table me-2"></i> Meetings
+      </h6>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let m of meetings; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ m.title }}</td>
+              <td>{{ m.client }}</td>
+              <td>{{ m.project }}</td>
+              <td>{{ m.date }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-warning text-dark': m.status === 'Pending',
+                    'bg-success': m.status === 'Completed'
+                  }"
+                >
+                  {{ m.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDING MEETINGS -->
+  <div class="row">
+    <div class="col-md-6 ms-auto">
+      <div class="card shadow-sm border-0 rounded-4 bg-light">
+        <div class="card-body p-4">
+          <label class="form-label fw-bold">
+            <i class="bi bi-clock-history text-primary me-2"></i>
+            Pending Meetings
+          </label>
+          <input
+            type="text"
+            class="form-control form-control-lg fw-bold text-end"
+            [value]="pendingMeetingsCount"
+            readonly
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

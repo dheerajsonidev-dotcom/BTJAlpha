@@ -223,15 +223,60 @@
 
 
 
+// .modal-backdrop-blur {
+//   position: fixed;
+//   inset: 0;
+//   background: rgba(0, 0, 0, 0.35);
+//   backdrop-filter: blur(6px);
+//   -webkit-backdrop-filter: blur(6px);
+//   z-index: 1040;
+// }
+
+// .modal {
+//   z-index: 1050;
+// }
+
+
+
+/* Blur overlay */
 .modal-backdrop-blur {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 1040;
 }
 
+/* Modal layering */
 .modal {
   z-index: 1050;
+}
+
+/* Modal shell */
+.client-modal {
+  border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  animation: scaleIn 0.25s ease;
+}
+
+/* Header */
+.client-modal-header {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #f6a43b, #f59e0b);
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+/* Animation */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }

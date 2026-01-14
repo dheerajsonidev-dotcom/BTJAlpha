@@ -21,7 +21,7 @@
 .login-wrapper {
   width: 100%;
   max-width: 1000px;
-  min-height: 560px;
+  // min-height: 100%;
   background: $white;
   border-radius: $radius-xl;
   overflow: hidden;
@@ -41,12 +41,13 @@
 }
 
 .login-left {
-  background: linear-gradient(180deg, $primary-light-orange, $primary);
+  background: linear-gradient(180deg,  rgba(30, 58, 138, 1) ,  rgba(30, 58, 138, 1));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: $spacing-xl;
   color: $white;
+  // height: 100vh
 
   h2 {
     font-weight: $font-weight-bold;

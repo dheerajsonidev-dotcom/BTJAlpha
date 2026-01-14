@@ -25,7 +25,7 @@
 
         <div class="col-md-5">
           <small class="text-muted">Address</small>
-          <div>{{ client?.address }}</div>
+          <div>{{ client?.name }}</div>
         </div>
 
         <div class="col-md-3">
@@ -51,7 +51,7 @@
             <th class="ps-4">Project Name</th>
             <th>Description</th>
             <th>Price</th>
-            <th class="text-center" style="width:120px;">Action</th>
+            <!-- <th class="text-center" style="width:120px;">Action</th> -->
           </tr>
         </thead>
 
@@ -62,7 +62,7 @@
             <td class="ps-4 fw-semibold">{{ project.name }}</td>
             <td class="text-muted">{{ project.description }}</td>
             <td>${{ project.price }}</td>
-            <td class="text-center">
+            <!-- <td class="text-center">
               <button
                 class="btn btn-sm btn-light border me-1"
                 (click)="viewProject(project)">
@@ -74,7 +74,7 @@
                 (click)="deleteProject(project)">
                 <i class="bi bi-trash"></i>
               </button>
-            </td>
+            </td> -->
           </tr>
 
           <!-- EMPTY STATE -->

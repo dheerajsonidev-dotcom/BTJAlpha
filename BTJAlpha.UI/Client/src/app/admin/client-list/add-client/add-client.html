@@ -1,7 +1,7 @@
 <div class="add-client-container">
-  <div class="card shadow-lg rounded-4 border-0 overflow-hidden">
+  <div class=" rounded-4 overflow-hidden">
     <!-- Card Header -->
-    <div class="card-header bg-gradient-primary text-white py-4">
+    <div class="d-none card-header bg-gradient-primary text-white py-4">
       <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
         <i class="bi bi-plus-circle"></i>
         <span>Add New Client</span>
@@ -10,7 +10,7 @@
     </div>
 
     <!-- Card Body -->
-    <div class="card-body p-5">
+    <div class="card-body px-3">
       <form [formGroup]="clientForm" (ngSubmit)="submit()">
         <!-- Row 1: Company Name -->
         <div class="row mb-4">
@@ -114,9 +114,9 @@
         </div>
 
         <!-- Form Actions -->
-        <div class="row mt-5">
+        <div class="row mt-3">
           <div class="col-12">
-            <div class="d-flex gap-3 justify-content-end">
+            <div class="d-flex gap-3 justify-content-center">
               <button type="button" class="btn btn-light border px-4" (click)="close()">
                 <i class="bi bi-x-circle me-2"></i>
                 Cancel

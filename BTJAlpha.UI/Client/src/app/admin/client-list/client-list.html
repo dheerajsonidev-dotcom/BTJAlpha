@@ -104,7 +104,7 @@
                     <i class="bi bi-eye"></i>
                     <span class="d-none d-lg-inline">View</span>
                   </button>
-                  <button
+                  <!-- <button
                     type="button"
                     class="btn btn-outline-danger px-3 d-inline-flex align-items-center gap-1"
                     (click)="deleteClient(client)"
@@ -112,7 +112,7 @@
                   >
                     <i class="bi bi-trash"></i>
                     <span class="d-none d-lg-inline">Delete</span>
-                  </button>
+                  </button> -->
                 </div>
               </td>
             </tr>
@@ -158,31 +158,60 @@
 </div>
 
 <!-- PopUp -->
-<p-dialog
-  [(visible)]="visible"
-  [modal]="true"
-  [closable]="true"
-  [dismissableMask]="true"
-  [draggable]="false"
-  [resizable]="false"
-  header="{{ isEdit ? 'Edit Client' : 'Add New Client' }}"
-  [style]="{ width: '500px' }"
-  [contentStyle]="{ overflow: 'auto' }"
-  [baseZIndex]="10000"
->
-  <!-- <ng-template pTemplate="header">
-    <div class="d-flex align-items-center gap-2">
-      <i class="bi" [class.bi-plus-circle]="!isEdit" [class.bi-pencil-square]="isEdit"></i>
-      <span class="fw-bold fs-5">{{ isEdit ? 'Edit Client' : 'Add New Client' }}</span>
-    </div>
-  </ng-template> -->
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  [class.show]="visible"
+  [style.display]="visible ? 'block' : 'none'">
 
-  <app-add-client
-    *ngIf="visible"
-    [invoice]="selectedInvoice"
-    [isEdit]="isEdit"
-    (saved)="loadClients()"
-    (closed)="visible = false"
-  >
-  </app-add-client>
-</p-dialog>
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+    <div class="modal-content client-modal">
+
+      <!-- Header -->
+      <div class="client-modal-header d-flex justify-content-between align-items-center">
+        <div class="d-flex flex-column">
+          <div class="">
+            <i
+              class="bi"
+              [class.bi-plus-circle]="!isEdit"
+              [class.bi-pencil-square]="isEdit">
+            </i>
+            <span class="fw-bold">
+              {{ isEdit ? 'Edit Client' : 'Add New Client' }}
+            </span>
+
+          </div>
+         <p class="text-white-50 mb-0">Fill in the information below</p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="visible = false">
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0">
+        <app-add-client
+          *ngIf="visible"
+          [invoice]="selectedInvoice"
+          [isEdit]="isEdit"
+          (saved)="loadClients()"
+          (closed)="visible = false">
+        </app-add-client>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Blur Backdrop -->
+<div
+  class="modal-backdrop-blur"
+  *ngIf="visible"
+  (click)="visible = false">
+</div>
+
