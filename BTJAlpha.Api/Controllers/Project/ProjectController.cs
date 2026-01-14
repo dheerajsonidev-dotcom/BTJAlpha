@@ -15,7 +15,7 @@ public class ProjectController : BaseApiController<ProjectController>
 
     [HttpPost("get-all")]
     //[Authorize(Roles = RoleConstant.Administrator)] // Both can see themes (User needs it for dropdowns maybe)
-    public async Task<IActionResult> GetAll([FromBody] GetAllProjectQuery request)
+    public async Task<IActionResult> GetAll([FromBody] GetProjectQuery request)
     {
         return Ok(await _mediator.Send(request));
     }

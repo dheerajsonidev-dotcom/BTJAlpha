@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BTJAAlpha.Application.Responses.Invoice;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
+using BTJAlpha.Application.Features.Meetings.Command.Create;
 using BTJAlpha.Application.Features.Projects.Command.Create;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
@@ -13,6 +14,7 @@ using BTJAlpha.Appplication.Features.Clients.Command.Update;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 
@@ -26,7 +28,7 @@ public class EntitiesProfile : Profile
         #endregion
 
         #region Project
-        CreateMap<CreateProjectCommand, Project>();
+        CreateMap<CreateMeetingCommand, Project>();
         #endregion
 
         #region Client
@@ -71,6 +73,11 @@ public class EntitiesProfile : Profile
 
         CreateMap<InvoiceItem, InvoiceItemResponse>();
         CreateMap<PaginatedResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
+        #endregion
+
+        #region Meeting
+        CreateMap<CreateMeetingCommand, Meeting>();
+        CreateMap<CreateMeetingCommand, Project>();
         #endregion
     }
 }

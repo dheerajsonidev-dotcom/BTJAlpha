@@ -1,7 +1,7 @@
 ﻿using BTJAlpha.Domain.Entities.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using YourProject.Domain.Entities.Meetings;
+using BTJAlpha.Domain.Entities.Meetings;
 
 namespace BTJAlpha.Persistance.Extensions
 {

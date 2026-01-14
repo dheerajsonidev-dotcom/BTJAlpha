@@ -9,13 +9,13 @@ using MediatR;
 
 namespace BTJAlpha.Application.Features.Projects.Queries.GetAll;
 
-public class GetAllProjectQuery
+public class GetProjectQuery
     : PagedRequest, IRequest<Result<PaginatedResult<ProjectResponse>>>
 {
 }
 
 public class GetAllProjectQueryHandler
-    : IRequestHandler<GetAllProjectQuery, Result<PaginatedResult<ProjectResponse>>>
+    : IRequestHandler<GetProjectQuery, Result<PaginatedResult<ProjectResponse>>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -29,7 +29,7 @@ public class GetAllProjectQueryHandler
     }
 
     public async Task<Result<PaginatedResult<ProjectResponse>>> Handle(
-        GetAllProjectQuery request,
+        GetProjectQuery request,
         CancellationToken ct)
     {
         try

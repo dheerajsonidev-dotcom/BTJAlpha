@@ -1,11 +1,9 @@
 ﻿using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Projects;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
-namespace YourProject.Domain.Entities.Meetings;
+
+namespace BTJAlpha.Domain.Entities.Meetings;
 
 public class Meeting : FullAuditableEntity<Guid>
 {
