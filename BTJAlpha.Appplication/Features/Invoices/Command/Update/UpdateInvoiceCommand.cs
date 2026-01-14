@@ -1,6 +1,6 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Invoice;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 
@@ -34,8 +34,6 @@ public class UpdateInvoiceCommandHandler
                 return Result<Guid>.Fail("Invoice not found.");
 
             invoice.InvoiceNumber = request.Name;
-            invoice.Service = request.Service;
-            invoice.InvoiceDate = request.Date;
 
             repo.Update(invoice);
             await _unitOfWork.SaveAsync(ct);

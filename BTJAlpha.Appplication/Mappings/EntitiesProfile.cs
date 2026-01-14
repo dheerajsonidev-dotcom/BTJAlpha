@@ -2,7 +2,6 @@
 using BTJAAlpha.Application.Responses.Invoice;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
 using BTJAlpha.Application.Features.Meetings.Command.Create;
-using BTJAlpha.Application.Features.Projects.Command.Create;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 using BTJAlpha.Application.Responses.Clients;
@@ -13,7 +12,7 @@ using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Appplication.Features.Clients.Command.Update;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;

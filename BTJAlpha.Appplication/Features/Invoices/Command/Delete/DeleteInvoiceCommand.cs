@@ -1,5 +1,5 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 

@@ -60,12 +60,6 @@ public class UpdateProjectCommandHandler
 
             project.Description = request.Description;
 
-            project.Duration = request.Duration;
-
-            project.StartDate = request.StartDate;
-
-            project.CompletionDate = request.CompletionDate;
-
             repo.Update(project);
 
             await _unitOfWork.SaveAsync(ct);

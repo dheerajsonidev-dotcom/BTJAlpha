@@ -3,13 +3,12 @@ using BTJAlpha.Application.Interfaces.Common;
 using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Persistance.Extensions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using BTJAlpha.Domain.Entities.Meetings;
 
 namespace BTJAlpha.Persistance.Contexts;
 public class ApplicationDbContext : AuditableContext

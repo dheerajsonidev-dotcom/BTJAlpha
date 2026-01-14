@@ -1,5 +1,4 @@
 ﻿using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
-using BTJAlpha.Domain.Entities.Invoice;
 
 namespace BTJAAlpha.Application.Responses.Invoice;
 

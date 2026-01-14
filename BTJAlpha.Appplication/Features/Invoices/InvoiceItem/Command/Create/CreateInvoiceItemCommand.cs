@@ -1,8 +1,7 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Invoice;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 

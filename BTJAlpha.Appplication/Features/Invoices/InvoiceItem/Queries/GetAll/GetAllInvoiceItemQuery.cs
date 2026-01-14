@@ -3,7 +3,7 @@ using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
 using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 

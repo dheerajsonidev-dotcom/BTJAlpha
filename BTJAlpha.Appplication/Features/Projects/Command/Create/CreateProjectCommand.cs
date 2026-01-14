@@ -41,8 +41,6 @@ public class CreateProjectCommandHandler
                 return Result<Guid>.Fail($"Project '{request.Name}' already exists.");
 
             var project = _mapper.Map<Project>(request);
-            project.Id = Guid.NewGuid();
-            project.IsActive = true;
 
             await repo.AddAsync(project);
             await _unitOfWork.SaveAsync(ct);

@@ -53,20 +53,6 @@ public class UpdateMeetingCommandHandler
             meeting.ClientId = request.ClientId;
 
             meeting.Title = request.Title;
-            meeting.Description = request.Description;
-            meeting.MeetingType = request.MeetingType;
-            meeting.MeetingDate = request.MeetingDate;
-
-            meeting.Location = request.Location;
-            meeting.MeetingLink = request.MeetingLink;
-
-            meeting.Status = request.Status;
-
-            meeting.Notes = request.Notes;
-            meeting.IsFollowUpRequired = request.IsFollowUpRequired;
-            meeting.FollowUpDate = request.FollowUpDate;
-
-            meeting.Participants = request.Participants;
 
             // 🔹 Save
             repo.Update(meeting);

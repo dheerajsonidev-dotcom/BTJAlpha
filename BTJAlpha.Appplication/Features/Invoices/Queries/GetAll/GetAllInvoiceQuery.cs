@@ -1,15 +1,12 @@
 ﻿using AutoMapper;
+using BTJAAlpha.Application.Responses.Invoice;
 using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
-using BTJAlpha.Application.Responses.Invoice;
-using BTJAlpha.Domain.Entities.Invoice;
+using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using BTJAlpha.Application.Interfaces.Persistence;
-using BTJAlpha.Application.Requests.Common;
-using BTJAAlpha.Application.Responses.Invoice;
 
 namespace BTJAlpha.Application.Features.Invoices.Queries.GetAll;
 

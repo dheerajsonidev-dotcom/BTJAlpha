@@ -1,6 +1,6 @@
 ﻿using BTJAlpha.Domain.Entities.BaseEntity;
 
-namespace BTJAlpha.Domain.Entities.Invoice;
+namespace BTJAlpha.Domain.Entities.Invoices;
 
 public class InvoiceItem : FullAuditableEntity<Guid>
 {
