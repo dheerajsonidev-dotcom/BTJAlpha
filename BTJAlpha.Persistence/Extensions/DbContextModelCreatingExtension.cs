@@ -1,6 +1,7 @@
 ﻿using BTJAlpha.Domain.Entities.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using YourProject.Domain.Entities.Meetings;
 
 namespace BTJAlpha.Persistance.Extensions
 {
@@ -41,6 +42,16 @@ namespace BTJAlpha.Persistance.Extensions
             });
             #endregion
 
+
+            builder.Entity<Meeting>().HasOne(x => x.Project)
+       .WithMany()
+       .HasForeignKey(x => x.ProjectId)
+       .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Meeting>().HasOne(x => x.Client)
+                   .WithMany()
+                   .HasForeignKey(x => x.ClientId)
+                   .OnDelete(DeleteBehavior.Restrict);
 
             foreach (var entityType in builder.Model.GetEntityTypes())
             {
