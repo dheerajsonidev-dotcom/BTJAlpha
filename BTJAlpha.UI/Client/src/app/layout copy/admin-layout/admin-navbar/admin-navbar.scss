@@ -1,0 +1,144 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+// ============================================================================
+// NAVBAR STYLES
+// ============================================================================
+
+.navbar {
+  border-bottom: 3px solid $primary;
+  padding: $spacing-md $spacing-lg;
+
+  .navbar-brand {
+    color: $primary-dark !important;
+    font-weight: $font-weight-bold;
+    font-size: 1.25rem;
+
+    &:hover {
+      color: $primary !important;
+    }
+  }
+
+  .input-group {
+    border-radius: $radius-md;
+    overflow: hidden;
+
+    .form-control {
+      border: 1px solid $border-color;
+      padding: 0.5rem 0.75rem;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: none;
+      }
+
+      &::placeholder {
+        color: $text-muted;
+      }
+    }
+
+    .btn-primary {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+}
+
+// ============================================================================
+// DROPDOWN STYLES
+// ============================================================================
+
+.dropdown {
+  .btn {
+    transition: $transition-base;
+    border: 1px solid $border-color !important;
+
+    &:hover {
+      background-color: color.mix(black, $light, 5%);
+    }
+
+    i {
+      font-size: 1.25rem;
+    }
+  }
+
+  .dropdown-menu {
+    border: none;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    border-top: 3px solid $primary;
+
+    .dropdown-header {
+      background-color: rgba($primary, 0.05);
+      color: $primary-dark;
+      font-weight: $font-weight-bold;
+      padding: $spacing-md;
+      border-bottom: 1px solid $border-color;
+    }
+
+    .dropdown-item {
+      padding: $spacing-md;
+      color: $text-dark;
+      transition: $transition-base;
+      border-bottom: 1px solid $border-color;
+
+      &:last-of-type {
+        border-bottom: none;
+      }
+
+      &:hover,
+      &:focus {
+        background-color: rgba($primary, 0.05);
+        color: $primary;
+      }
+
+      i {
+        margin-right: $spacing-sm;
+      }
+
+      &.text-danger:hover {
+        background-color: rgba($danger, 0.05);
+        color: $danger;
+      }
+    }
+
+    .dropdown-divider {
+      margin: $spacing-sm 0;
+      border-color: $border-color;
+    }
+  }
+}
+
+// ============================================================================
+// BADGE STYLES
+// ============================================================================
+
+.badge {
+  font-weight: $font-weight-bold;
+  padding: 0.35rem 0.5rem;
+
+  &.bg-danger {
+    background-color: $danger !important;
+  }
+
+  &.bg-success {
+    background-color: $success !important;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE NAVBAR
+// ============================================================================
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: $spacing-sm $spacing-md;
+  }
+
+  .input-group {
+    display: none !important;
+  }
+
+  .dropdown-menu {
+    min-width: 280px !important;
+  }
+}

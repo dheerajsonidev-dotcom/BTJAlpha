@@ -1,21 +1,21 @@
-import { CommonModule, NgIf} from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
-import { InvoiceService } from '../../core/services/invoice.service';
+import { InvoiceService } from '../../../core/services/invoice.service';
 import { ButtonModule } from 'primeng/button';
-import { ClientService } from '../../core/services/client.service';
+import { ClientService } from '../../../core/services/client.service';
 
 @Component({
   selector: 'app-add-client',
-  imports: [CommonModule,ReactiveFormsModule,ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './add-client.html',
   styleUrl: './add-client.scss',
 })
 export class AddClient {
-//  clientForm: FormGroup;
+  //  clientForm: FormGroup;
 
-   private fb = inject(FormBuilder);
+  private fb = inject(FormBuilder);
   private clientService = inject(ClientService);
   private toast = inject(MessageService);
 
@@ -26,14 +26,13 @@ export class AddClient {
   @Output() closed = new EventEmitter<void>();
   loading = false;
 
-    clientForm = this.fb.group({
-      company: ['', Validators.required],
-      // address: ['', Validators.required],
-      name: ['madhur', Validators.required],
-      phoneNo: ['1234567890', Validators.required],
-      email: ['', [Validators.required, Validators.email]]
-    });
-  
+  clientForm = this.fb.group({
+    company: ['', Validators.required],
+    // address: ['', Validators.required],
+    name: ['madhur', Validators.required],
+    phoneNo: ['1234567890', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+  });
 
   saveClient() {
     if (this.clientForm.invalid) {
@@ -50,14 +49,14 @@ export class AddClient {
   }
 
   submit() {
-    debugger
+    debugger;
     if (this.clientForm.invalid) {
       this.clientForm.markAllAsTouched();
       return;
     }
 
     this.loading = true;
-    
+
     // Ensure hex code has # prefix before sending to API
     let payload = { ...this.clientForm.value } as any;
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
@@ -67,7 +66,7 @@ export class AddClient {
     const request$ = this.isEdit
       ? this.clientService.update(payload)
       : this.clientService.create(payload);
-debugger;
+    debugger;
     request$.subscribe({
       next: () => {
         this.toast.add({
@@ -94,5 +93,4 @@ debugger;
     this.clientForm.reset();
     this.closed.emit();
   }
-
 }

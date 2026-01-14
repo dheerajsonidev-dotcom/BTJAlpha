@@ -1,0 +1,189 @@
+@use 'sass:color';
+@use 'variables' as *;
+// ============================================================================
+// ADD CLIENT CONTAINER
+// ============================================================================
+
+.add-client-container {
+  padding: $spacing-lg;
+
+  .card {
+    border: 1px solid $border-color;
+    overflow: hidden;
+    transition: $transition-base;
+
+    &:hover {
+      box-shadow: $shadow-lg;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, $primary-light-orange, $primary);
+      color: $white;
+      padding: $spacing-lg;
+      border: none;
+
+      h5 {
+        font-weight: $font-weight-bold;
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      i {
+        font-size: 1.5rem;
+      }
+    }
+
+    .card-body {
+      padding: $spacing-xl;
+      background-color: $white;
+    }
+  }
+}
+
+// ============================================================================
+// FORM CONTROLS
+// ============================================================================
+
+.form-label {
+  color: $text-dark;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+
+  i {
+    color: $primary;
+  }
+
+  .text-danger {
+    color: $danger !important;
+  }
+}
+
+.form-control-lg {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  transition: $transition-base;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+
+  &.is-invalid {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
+    }
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+// ============================================================================
+// ERROR MESSAGES
+// ============================================================================
+
+.text-danger {
+  font-size: 0.85rem;
+  font-weight: $font-weight-normal;
+  color: $danger !important;
+
+  i {
+    margin-right: $spacing-sm;
+  }
+}
+
+// ============================================================================
+// BUTTONS
+// ============================================================================
+
+.btn-light {
+  background-color: $light;
+  border: 1px solid $border-color;
+  color: $text-dark;
+
+  &:hover {
+    background-color: color.mix(black, $light, 5%);
+    border-color: $primary;
+    color: $primary;
+  }
+
+  i {
+    margin-right: $spacing-sm;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, $primary-light-orange, $primary);
+  border: none;
+  color: $white;
+  font-weight: $font-weight-bold;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, $primary, color.mix(black, $primary, 10%));
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    background: $secondary;
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  i {
+    margin-right: $spacing-sm;
+  }
+
+  .spinner-border-sm {
+    width: 1rem !important;
+    height: 1rem !important;
+    margin-right: $spacing-sm;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+
+@media (max-width: 768px) {
+  .add-client-container {
+    padding: $spacing-md;
+
+    .card-body {
+      padding: $spacing-lg;
+    }
+  }
+
+  .row {
+    flex-direction: column;
+
+    .col-md-6 {
+      width: 100% !important;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  .d-flex {
+    flex-direction: column !important;
+
+    .btn {
+      width: 100%;
+      margin-bottom: $spacing-sm;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

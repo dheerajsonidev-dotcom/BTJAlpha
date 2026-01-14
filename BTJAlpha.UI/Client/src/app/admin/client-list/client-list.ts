@@ -5,10 +5,10 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DrawerModule } from 'primeng/drawer';
 import { TableModule } from 'primeng/table';
-import { Invoice } from '../invoice/invoice';
+import { Invoice } from '../invoice-list/invoice/invoice';
 import { DialogModule } from 'primeng/dialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { AddClient } from '../add-client/add-client';
+import { AddClient } from './add-client/add-client';
 import { InvoiceService } from '../../core/services/invoice.service';
 import { PagingRequestModel } from '../../core/models/PagingRequestModel.models';
 import { ClientService } from '../../core/services/client.service';
@@ -16,31 +16,35 @@ import { ClientService } from '../../core/services/client.service';
 
 @Component({
   selector: 'app-client-list',
-  imports: [CommonModule,
+  imports: [
+    CommonModule,
     TableModule,
     ButtonModule,
-    CardModule,RouterLink, RouterLinkActive,
-  DrawerModule, Invoice,DialogModule, AddClient],
-   providers: [
-    ConfirmationService,   // ✅ FIX
-    MessageService      // ✅ FIX
+    CardModule,
+    DrawerModule,
+    DialogModule,
+    AddClient,
+  ],
+  providers: [
+    ConfirmationService, // ✅ FIX
+    MessageService, // ✅ FIX
   ],
   templateUrl: './client-list.html',
   styleUrl: './client-list.scss',
 })
 export class ClientList {
- // Drawer state
+  // Drawer state
   visible = false;
   isEdit = false;
   selectedInvoice!: any;
 
-    loading=false;
-  clientSerivce=inject(ClientService);
- private  cdr = inject(ChangeDetectorRef);
- private confirm=inject(ConfirmationService) ;
-    private toast=inject(MessageService) ;
-    private router = inject(Router);
-  clients1:any;
+  loading = false;
+  clientSerivce = inject(ClientService);
+  private cdr = inject(ChangeDetectorRef);
+  private confirm = inject(ConfirmationService);
+  private toast = inject(MessageService);
+  private router = inject(Router);
+  clients1: any;
 
   // Pagination
   pageIndex = 0;
@@ -52,20 +56,19 @@ export class ClientList {
     pageSize: 10,
   };
 
-
- clients = [
+  clients = [
     {
       id: 1,
       companyName: 'ABC Company',
       address: 'Street 12, New York, USA',
-      email: 'client@abc.com'
+      email: 'client@abc.com',
     },
     {
       id: 2,
       companyName: 'XYZ Seller',
       address: 'Market Road, London, UK',
-      email: 'xyz@seller.com'
-    }
+      email: 'xyz@seller.com',
+    },
   ];
 
   sendInvoice(client: any) {
@@ -73,8 +76,7 @@ export class ClientList {
     alert(`Invoice page for ${client.companyName}`);
   }
 
-
-   /**
+  /**
    * Open drawer for new client
    */
   openNew(): void {
@@ -82,7 +84,7 @@ export class ClientList {
     this.isEdit = false;
     this.selectedInvoice = {
       id: 0,
-      uid:"",
+      uid: '',
       name: '',
       hexCode: '#000000',
       isActive: true,
@@ -99,7 +101,7 @@ export class ClientList {
     this.visible = true;
   }
 
-    /**
+  /**
    * After save callback
    */
   // onSaved(): void {
@@ -108,10 +110,10 @@ export class ClientList {
 
   // }
 
-  ngOnInit(){
+  ngOnInit() {
     this.loadClients();
   }
- /**
+  /**
    * Load clients from API with pagination
    */
   loadClients(): void {
@@ -119,11 +121,11 @@ export class ClientList {
 
     this.clientSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger
-         if(res.succeeded){
-           this.clients1 = res.data.data;
-        this.totalRecords = res.totalRecords;
-         }
+        debugger;
+        if (res.succeeded) {
+          this.clients1 = res.data.data;
+          this.totalRecords = res.totalRecords;
+        }
         this.loading = false;
         this.cdr.detectChanges();
       },
@@ -138,7 +140,7 @@ export class ClientList {
     });
   }
 
-    /**
+  /**
    * Delete client
    */
   deleteClient(client: any): void {
@@ -173,14 +175,8 @@ export class ClientList {
     });
   }
 
-  viewProject(id:any){
+  viewProject(id: any) {
     debugger;
-     this.router.navigate(
-    ['/admin/client-project'],
-    {
-      state: { clientId: id }
-    }
-  );
+    this.router.navigate(['/admin/client-project', id]);
   }
-
 }

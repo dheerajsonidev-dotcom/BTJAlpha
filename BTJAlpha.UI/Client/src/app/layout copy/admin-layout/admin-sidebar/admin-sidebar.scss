@@ -1,13 +1,119 @@
+@use 'variables' as *;
+
+// ============================================================================
+// SIDEBAR CONTENT
+// ============================================================================
+
 .sidebar-content {
-  padding: 1rem;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  .sidebar-header {
+    padding-bottom: $spacing-lg;
+    border-bottom: 2px solid rgba($white, 0.1);
+
+    h6 {
+      color: $white;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+  }
 }
 
-/* Nav styles */
-.nav-link {
-  border-radius: 6px;
+// ============================================================================
+// NAVIGATION STYLES
+// ============================================================================
+
+.nav {
+  flex: 1;
+
+  .nav-item {
+    .nav-link {
+      color: rgba($white, 0.8) !important;
+      padding: 0.75rem $spacing-md;
+      border-radius: $radius-md;
+      transition: $transition-base;
+      font-weight: $font-weight-semibold;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+
+      i {
+        font-size: 1.1rem;
+        min-width: 20px;
+      }
+
+      span {
+        margin-left: $spacing-sm;
+        flex-grow: 1;
+      }
+
+      &:hover {
+        background-color: rgba($white, 0.15);
+        color: $white !important;
+        transform: translateX(4px);
+      }
+
+      &.active {
+        background: linear-gradient(90deg, rgba($primary, 0.8), rgba($primary, 0.4));
+        color: $white !important;
+        border-left: 4px solid $primary-orange;
+        padding-left: calc($spacing-md - 4px);
+
+        i {
+          color: $primary-orange;
+        }
+      }
+
+      &.text-danger {
+        &:hover {
+          background-color: rgba($danger, 0.2);
+          color: #ff6b6b !important;
+        }
+      }
+    }
+  }
 }
 
-.nav-link.active,
-.nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+// ============================================================================
+// DIVIDERS
+// ============================================================================
+
+hr {
+  border-color: rgba($white, 0.15);
+  margin: $spacing-md 0;
+}
+
+// ============================================================================
+// RESPONSIVE SIDEBAR
+// ============================================================================
+
+@media (max-width: 768px) {
+  .sidebar-content {
+    padding: $spacing-md;
+
+    .sidebar-header {
+      padding-bottom: $spacing-md;
+    }
+  }
+
+  .nav-link {
+    padding: 0.6rem $spacing-sm !important;
+    font-size: 0.85rem !important;
+
+    i {
+      font-size: 1rem !important;
+    }
+
+    span {
+      display: none;
+    }
+
+    &.active {
+      border-left: none !important;
+      padding-left: $spacing-sm !important;
+    }
+  }
 }

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { ClientList } from '../../admin/client-list/client-list';
-import { Invoice } from '../../admin/invoice/invoice';
-import { AddClient } from '../../admin/add-client/add-client';
+import { Invoice } from '../../admin/invoice-list/invoice/invoice';
+import { AddClient } from '../../admin/client-list/add-client/add-client';
 import { InvoiceList } from '../../admin/invoice-list/invoice-list';
 import { ClientProjectDetail } from '../../admin/client-list/client-project-detail/client-project-detail';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
@@ -34,18 +34,18 @@ export default [
     title: 'Add Client | Admin',
     component: AddClient,
   },
-   {
-    path: 'client-project',
+  {
+    path: 'client-project/:clientId',
     title: 'Client Projects | Admin',
     component: ClientProjectDetail,
   },
-  
+
   // {
   //   path: 'dashboard',
   //   title: 'Dashboard | Admin',
   //   component: Dashboard,
   // },
-  
+
   // {
   //   path: 'colors',
   //   title: 'Colros | Admin',
@@ -81,5 +81,4 @@ export default [
   //     title: 'Detail Page | Admin',
   //     component: AdminDetailPage,
   //   },
-
 ] as Routes;

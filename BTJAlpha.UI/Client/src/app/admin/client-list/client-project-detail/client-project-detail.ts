@@ -4,6 +4,7 @@ import { debug } from 'node:console';
 import { ClientService } from '../../../core/services/client.service';
 import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 import { MessageService } from 'primeng/api';
+import { ActivatedRoute } from '@angular/router';
 
 interface Client {
   id: number;
@@ -25,35 +26,38 @@ interface Project {
   imports: [CommonModule],
   templateUrl: './client-project-detail.html',
   styleUrl: './client-project-detail.scss',
+  providers: [MessageService],
 })
 export class ClientProjectDetail {
-  clientId:any;
-  clientService=inject(ClientService);
+  clientService = inject(ClientService);
+  route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
+  private toast = inject(MessageService);
+
+  clientId: any;
   pagingRequest: PagingRequestModel = {
     pageNumber: 1,
     pageSize: 10,
   };
-  clientss:any[]=[];
-  client:any;
- private  cdr = inject(ChangeDetectorRef);
- private toast=inject(MessageService); 
- loading = true;
+  clientss: any[] = [];
+  client: any;
 
+  loading = true;
 
-   /** ---------------- CLIENT DATA ---------------- */
+  /** ---------------- CLIENT DATA ---------------- */
   clients: Client[] = [
     {
       id: 1,
       company: 'ABC Company',
       address: 'Street 12, New York, USA',
-      email: 'client@abc.com'
+      email: 'client@abc.com',
     },
     {
       id: 2,
       company: 'XYZ Seller',
       address: 'Market Road, London, UK',
-      email: 'xyz@seller.com'
-    }
+      email: 'xyz@seller.com',
+    },
   ];
 
   /** ---------------- PROJECT DATA ---------------- */
@@ -63,33 +67,33 @@ export class ClientProjectDetail {
       clientId: 1,
       name: 'Website Development',
       description: 'Corporate website with admin panel',
-      price: 1200
+      price: 1200,
     },
     {
       id: 2,
       clientId: 1,
       name: 'SEO Optimization',
       description: 'Google ranking & performance improvement',
-      price: 600
-    }
+      price: 600,
+    },
   ];
 
   /** Selected client (normally from route param) */
   selectedClientId = 1;
 
-ngOnInit(){
-  debugger;
-  this.selectedClient;
-   this.clientId = history.state?.clientId;
-   this.loadClients();
-};
+  ngOnInit() {
+    debugger;
+    this.selectedClient;
+    this.clientId = this.route.snapshot.paramMap.get('clientId');
+    this.loadClients();
+  }
   get selectedClient(): Client | undefined {
     debugger;
-    return this.clients.find(c => c.id === this.selectedClientId);
+    return this.clients.find((c) => c.id === this.selectedClientId);
   }
 
   get clientProjects(): Project[] {
-    return this.projects.filter(p => p.clientId === this.selectedClientId);
+    return this.projects.filter((p) => p.clientId === this.selectedClientId);
   }
 
   addProject() {
@@ -104,7 +108,7 @@ ngOnInit(){
     console.log('Delete project:', project);
   }
 
-/**
+  /**
    * Load clients from API with pagination
    */
   loadClients(): void {
@@ -112,12 +116,12 @@ ngOnInit(){
 
     this.clientService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger
-         if(res.succeeded){
-           this.clientss = res.data.data;
-            this.client = this.clientss.find(c => c.id === this.clientId)!;
-        // this.totalRecords = res.totalRecords;
-         }
+        debugger;
+        if (res.succeeded) {
+          this.clientss = res.data.data;
+          this.client = this.clientss.find((c) => c.id === this.clientId)!;
+          // this.totalRecords = res.totalRecords;
+        }
         this.loading = false;
         this.cdr.detectChanges();
       },
@@ -131,5 +135,4 @@ ngOnInit(){
       },
     });
   }
-
 }

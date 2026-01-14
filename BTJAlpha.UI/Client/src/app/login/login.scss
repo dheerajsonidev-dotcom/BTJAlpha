@@ -1,43 +1,269 @@
-/* only cosmetic touch */
-// .card {
-//   background: #ffffff;
-// }
+@use 'sass:color';
+@use '@/styles/variables' as *;
 
+// ============================================================================
+// LOGIN COMPONENT STYLES
+// ============================================================================
 
-
+.main-div {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 156, 36, 1) 0%,
+    rgba(30, 58, 138, 1) 97%,
+    rgba(30, 58, 138, 1) 69%
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .login-wrapper {
   width: 100%;
   max-width: 1000px;
-  height: 560px;
-  background: #fff;
+  min-height: 560px;
+  background: $white;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-xl;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .login-left {
-  background: linear-gradient(180deg, rgb(238, 176, 83), rgb(251 156 36));
+  background: linear-gradient(180deg, $primary-light-orange, $primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: $spacing-xl;
+  color: $white;
+
+  h2 {
+    font-weight: $font-weight-bold;
+    font-size: 2rem;
+    line-height: 1.4;
+    margin-bottom: $spacing-lg;
+  }
+
+  p {
+    font-size: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
 }
 
 .testimonial {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba($white, 0.15);
   backdrop-filter: blur(6px);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  border: 1px solid rgba($white, 0.25);
+  margin-bottom: $spacing-lg;
+
+  .testimonial-content {
+    p {
+      margin: 0 0 $spacing-md 0;
+      font-style: italic;
+      opacity: 0.95;
+    }
+
+    .stars {
+      color: #ffc107;
+      margin-bottom: $spacing-sm;
+    }
+
+    .author {
+      font-weight: $font-weight-semibold;
+      margin-top: $spacing-sm;
+    }
+  }
 }
+
+// ============================================================================
+// LOGIN FORM STYLES
+// ============================================================================
+
+.login-form {
+  padding: $spacing-xl;
+
+  .form-title {
+    h3 {
+      color: $primary-dark;
+      font-weight: $font-weight-bold;
+      margin-bottom: $spacing-sm;
+      font-size: 1.75rem;
+    }
+
+    p {
+      color: $text-muted;
+      margin-bottom: $spacing-lg;
+      font-size: 0.95rem;
+    }
+  }
+
+  .form-group {
+    margin-bottom: $spacing-lg;
+
+    .form-label {
+      color: $text-dark;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-sm;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      border-radius: $radius-md;
+      overflow: hidden;
+
+      .input-group-text {
+        background-color: $light;
+        border: 1px solid $border-color;
+        border-right: none;
+        color: $primary;
+        padding: $spacing-md;
+      }
+
+      .form-control {
+        border: 1px solid $border-color;
+        border-left: none;
+        padding: 0.65rem 0.75rem;
+        border-radius: 0;
+
+        &:focus {
+          border-color: $primary;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .form-check {
+    margin-bottom: $spacing-lg;
+
+    .form-check-input {
+      border-color: $primary;
+      cursor: pointer;
+      width: 1.25rem;
+      height: 1.25rem;
+
+      &:checked {
+        background-color: $primary;
+        border-color: $primary;
+      }
+    }
+
+    .form-check-label {
+      color: $text-dark;
+      cursor: pointer;
+      margin-left: $spacing-sm;
+      font-weight: $font-weight-normal;
+    }
+  }
+
+  .btn-login {
+    background: linear-gradient(135deg, $primary-light-orange, $primary);
+    border: none;
+    color: $white;
+    font-weight: $font-weight-bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: $radius-md;
+    width: 100%;
+    transition: $transition-base;
+    margin-top: $spacing-md;
+
+    &:hover {
+      background: linear-gradient(135deg, $primary, color.mix(black, $primary, 5%));
+      color: $white;
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      background: $secondary;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .spinner-border {
+      margin-left: $spacing-sm;
+    }
+  }
+
+  .error-message {
+    color: $danger;
+    font-size: 0.85rem;
+    margin-top: $spacing-sm;
+  }
+}
+
+// ============================================================================
+// FORM CONTROLS IN LOGIN
+// ============================================================================
 
 .form-control {
   padding: 0.65rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  transition: $transition-base;
+  font-size: 0.95rem;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
 }
 
-.btn{
-    background-color: rgb(251 156 36);
-    color: white;
+// ============================================================================
+// RESPONSIVE LOGIN
+// ============================================================================
+
+@media (max-width: 992px) {
+  .login-wrapper {
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .login-left {
+    display: none;
+  }
+
+  .login-form {
+    padding: $spacing-lg;
+  }
 }
 
-// .btn:hover{
-//     background-color: white;
-//     border: none;
-// }
+@media (max-width: 576px) {
+  .main-div {
+    padding: $spacing-lg;
+  }
 
-.main-div{
-  background: RGB(251 156 36 );
-background: linear-gradient(180deg, rgba(251, 156, 36, 1) 0%, rgba(30, 58, 138, 1) 97%, rgba(30, 58, 138, 1) 69%);
+  .login-wrapper {
+    border-radius: $radius-lg;
+  }
+
+  .login-form {
+    padding: $spacing-lg;
+
+    .form-title h3 {
+      font-size: 1.5rem;
+    }
+  }
 }

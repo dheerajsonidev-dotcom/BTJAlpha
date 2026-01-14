@@ -1,1 +1,573 @@
-/* You can add global styles to this file, and also import other style files */
+// ============================================================================
+// GLOBAL STYLES
+// ============================================================================
+
+@use 'sass:color';
+
+// Import theme variables
+@use 'variables' as *;
+
+// ============================================================================
+// BOOTSTRAP CUSTOMIZATION
+// ============================================================================
+$primary: $primary-orange;
+$secondary: $secondary;
+$success: $success;
+$danger: $danger;
+$warning: $warning;
+$info: $info;
+$light: $light;
+$dark: $dark;
+
+// Import Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// ============================================================================
+// GLOBAL BASE STYLES
+// ============================================================================
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: $text-dark;
+  background-color: #fff;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+// ============================================================================
+// BUTTON STYLES
+// ============================================================================
+
+.btn {
+  font-weight: $font-weight-semibold;
+  transition: $transition-base;
+  border-radius: $radius-md;
+  padding: 0.5rem 1rem;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, $primary-light-orange, $primary);
+  border: none;
+  color: $white;
+
+  &:hover {
+    background: linear-gradient(135deg, $primary, color.mix(black, $primary, 5%));
+    color: $white;
+  }
+
+  &:active,
+  &.active {
+    background: color.mix(black, $primary, 10%);
+    color: $white;
+  }
+
+  &:disabled {
+    background: $secondary;
+    opacity: 0.6;
+  }
+}
+
+.btn-secondary {
+  background-color: $secondary;
+  border: none;
+  color: $white;
+
+  &:hover {
+    background-color: color.mix(black, $secondary, 10%);
+    color: $white;
+  }
+}
+
+.btn-success {
+  background-color: $success;
+  border: none;
+  color: $white;
+
+  &:hover {
+    background-color: color.mix(black, $success, 10%);
+    color: $white;
+  }
+}
+
+.btn-danger {
+  background-color: $danger;
+  border: none;
+  color: $white;
+
+  &:hover {
+    background-color: color.mix(black, $danger, 10%);
+    color: $white;
+  }
+}
+
+.btn-outline-primary {
+  border-color: $primary;
+  color: $primary;
+
+  &:hover {
+    background-color: $primary;
+    border-color: $primary;
+    color: $white;
+  }
+}
+
+.btn-light {
+  background-color: $light;
+  border: 1px solid $border-color;
+  color: $text-dark;
+
+  &:hover {
+    background-color: color.mix(black, $light, 5%);
+    border-color: color.mix(black, $border-color, 5%);
+    color: $text-dark;
+  }
+}
+
+// ============================================================================
+// CARD STYLES
+// ============================================================================
+
+.card {
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+
+  .card-header {
+    background-color: $light;
+    border-bottom: 2px solid $primary;
+    font-weight: $font-weight-bold;
+    color: $primary-dark;
+  }
+
+  .card-body {
+    padding: $spacing-lg;
+  }
+
+  .card-title {
+    color: $primary-dark;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// ============================================================================
+// FORM CONTROLS
+// ============================================================================
+
+.form-control,
+.form-select {
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 0.65rem 0.75rem;
+  transition: $transition-base;
+  font-size: 0.95rem;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+
+  &:invalid {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
+    }
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.form-label {
+  color: $text-dark;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-sm;
+}
+
+.form-check-input {
+  border-color: $primary;
+  cursor: pointer;
+
+  &:checked {
+    background-color: $primary;
+    border-color: $primary;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+}
+
+// ============================================================================
+// TABLE STYLES
+// ============================================================================
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  thead {
+    th {
+      background-color: $light;
+      color: $text-dark;
+      font-weight: $font-weight-bold;
+      border-bottom: 2px solid $primary;
+      padding: $spacing-md;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+
+      td {
+        padding: $spacing-md;
+        border-bottom: 1px solid $border-color;
+        vertical-align: middle;
+      }
+    }
+  }
+
+  &.table-light {
+    thead th {
+      background-color: $light;
+    }
+  }
+}
+
+// ============================================================================
+// ALERT STYLES
+// ============================================================================
+
+.alert {
+  border: none;
+  border-radius: $radius-lg;
+  border-left: 4px solid;
+
+  &.alert-success {
+    background-color: rgba($success, 0.1);
+    border-left-color: $success;
+    color: color.mix(black, $success, 20%);
+  }
+
+  &.alert-danger {
+    background-color: rgba($danger, 0.1);
+    border-left-color: $danger;
+    color: color.mix(black, $danger, 20%);
+  }
+
+  &.alert-warning {
+    background-color: rgba($warning, 0.1);
+    border-left-color: $warning;
+    color: color.mix(black, $warning, 50%);
+  }
+
+  &.alert-info {
+    background-color: rgba($info, 0.1);
+    border-left-color: $info;
+    color: color.mix(black, $info, 20%);
+  }
+}
+
+// ============================================================================
+// NAV & NAVBAR STYLES
+// ============================================================================
+
+.navbar {
+  border-bottom: 2px solid $primary;
+  background-color: $white;
+  padding: $spacing-md $spacing-lg;
+
+  .navbar-brand {
+    font-weight: $font-weight-bold;
+    color: $primary-dark !important;
+    font-size: 1.25rem;
+  }
+
+  .nav-link {
+    color: $text-dark !important;
+    font-weight: $font-weight-semibold;
+    transition: $transition-base;
+
+    &:hover {
+      color: $primary !important;
+    }
+
+    &.active {
+      color: $primary !important;
+      border-bottom: 3px solid $primary;
+    }
+  }
+}
+
+// ============================================================================
+// MODAL/DIALOG STYLES
+// ============================================================================
+
+.modal-content {
+  border: none;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl;
+
+  .modal-header {
+    background: linear-gradient(135deg, $primary-light-orange, $primary);
+    border: none;
+    color: $white;
+    border-radius: $radius-xl $radius-xl 0 0;
+
+    .btn-close {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  .modal-body {
+    padding: $spacing-xl;
+  }
+
+  .modal-footer {
+    background-color: $light;
+    border-top: 1px solid $border-color;
+    padding: $spacing-lg;
+  }
+}
+
+// PrimeNG Dialog
+::ng-deep {
+  .p-dialog {
+    .p-dialog-content {
+      padding: $spacing-xl;
+    }
+
+    .p-dialog-header {
+      background: linear-gradient(135deg, $primary-light-orange, $primary);
+      border: none;
+      color: $white;
+
+      .p-dialog-title {
+        font-weight: $font-weight-bold;
+      }
+
+      .p-dialog-header-icons {
+        .p-dialog-header-close {
+          color: $white;
+
+          &:hover {
+            background-color: rgba($white, 0.2);
+          }
+        }
+      }
+    }
+  }
+
+  // PrimeNG Button
+  .p-button {
+    &.p-button-primary {
+      background: linear-gradient(135deg, $primary-light-orange, $primary);
+      border: none;
+
+      &:hover {
+        background: color.mix(black, $primary, 10%);
+      }
+    }
+  }
+
+  // PrimeNG Table
+  .p-datatable {
+    .p-datatable-thead > tr > th {
+      background-color: $light;
+      color: $text-dark;
+      font-weight: $font-weight-bold;
+      border-bottom: 2px solid $primary;
+    }
+
+    .p-datatable-tbody > tr:hover {
+      background-color: rgba($primary, 0.05);
+    }
+  }
+}
+
+// ============================================================================
+// BADGES & LABELS
+// ============================================================================
+
+.badge {
+  font-weight: $font-weight-semibold;
+  padding: 0.5rem 0.75rem;
+  border-radius: $radius-md;
+
+  &.bg-primary {
+    background-color: $primary !important;
+  }
+
+  &.bg-success {
+    background-color: $success !important;
+  }
+
+  &.bg-danger {
+    background-color: $danger !important;
+  }
+
+  &.bg-warning {
+    background-color: $warning !important;
+  }
+}
+
+// ============================================================================
+// DROPDOWN STYLES
+// ============================================================================
+
+.dropdown-menu {
+  border: none;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+
+  .dropdown-item {
+    color: $text-dark;
+    transition: $transition-base;
+
+    &:hover,
+    &:active {
+      background-color: rgba($primary, 0.1);
+      color: $primary;
+    }
+
+    &.active {
+      background-color: $primary;
+      color: $white;
+    }
+  }
+
+  .dropdown-divider {
+    border-color: $border-color;
+  }
+
+  .dropdown-header {
+    color: $primary-dark;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+
+.text-primary {
+  color: $primary !important;
+
+  &:hover {
+    color: color.mix(black, $primary, 10%) !important;
+  }
+}
+
+.text-secondary {
+  color: $secondary !important;
+}
+
+.text-muted {
+  color: $text-muted !important;
+}
+
+.bg-light {
+  background-color: $light !important;
+}
+
+.rounded-4 {
+  border-radius: $radius-xl !important;
+}
+
+.shadow-sm {
+  box-shadow: $shadow-sm !important;
+}
+
+.shadow {
+  box-shadow: $shadow-md !important;
+}
+
+.shadow-lg {
+  box-shadow: $shadow-lg !important;
+}
+
+// ============================================================================
+// SCROLLBAR STYLING
+// ============================================================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $light;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary;
+  border-radius: $radius-md;
+
+  &:hover {
+    background: color.mix(black, $primary, 10%);
+  }
+}
+
+// ============================================================================
+// RESPONSIVE UTILITIES
+// ============================================================================
+
+@media (max-width: 768px) {
+  .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .card {
+    margin-bottom: $spacing-lg;
+  }
+
+  .table {
+    font-size: 0.85rem;
+
+    thead th,
+    tbody td {
+      padding: $spacing-sm;
+    }
+  }
+
+  .navbar {
+    padding: $spacing-md;
+  }
+}

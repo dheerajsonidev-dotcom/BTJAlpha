@@ -1,79 +1,75 @@
 <div class="sidebar-content">
-  <h5 class="text-uppercase text-muted mb-3">Admin Panel</h5>
+  <!-- Sidebar Header -->
+  <div class="sidebar-header mb-4">
+    <h6 class="text-uppercase fw-bold text-white mb-0">
+      <i class="bi bi-gear-fill me-2"></i> Admin Menu
+    </h6>
+  </div>
 
-  <ul class="nav nav-pills flex-column gap-1">
-    <li class="nav-item">
-      <a class="nav-link text-white active" href="#" routerLink="/admin/client-list" routerLinkActive="active">
-        <i class="bi bi-person-circle"></i> Clients
-      </a>
-    </li>
-    
-    <li class="nav-item">
-      <a class="nav-link text-white active" href="#" routerLink="/admin/invoice-list" routerLinkActive="active">
-        <i class="bi bi-person-circle"></i> Invoices
-      </a>
-    </li>
-
+  <!-- Main Navigation -->
+  <ul class="nav nav-pills flex-column gap-2">
+    <!-- Dashboard (if needed) -->
     <!-- <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/product" routerLinkActive="active"> <i class="bi bi-box-seam me-2"></i> Products </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/categories" routerLinkActive="active"> <i class="bi bi-tags me-2"></i> Categories </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/brands" routerLinkActive="active"> <i class="bi bi-collection me-2"></i> Brands </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/sizes" routerLinkActive="active">
-        <i class="bi bi-rulers me-2"></i>  Sizes
-      </a>
-    </li> 
-    
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/fabrics" routerLinkActive="active">
-        <i class="bi bi-layers me-2"></i> Fabrics
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#" routerLink="/admin/colors" routerLinkActive="active">
-        <i class="bi bi-palette me-2"></i> Colors
-      </a>
-    </li>
-
-    <hr class="text-secondary" />
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#"> <i class="bi bi-cart-check me-2"></i> Orders </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#"> <i class="bi bi-people me-2"></i> Customers </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#"> <i class="bi bi-percent me-2"></i> Offers </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link text-white" href="#">
-        <i class="bi bi-bar-chart-line me-2"></i> Reports
+      <a class="nav-link text-white" href="#" routerLink="/admin/dashboard" routerLinkActive="active">
+        <i class="bi bi-speedometer2 me-2"></i>
+        <span>Dashboard</span>
       </a>
     </li> -->
 
-    <hr class="text-secondary" />
-
+    <!-- Clients -->
     <li class="nav-item">
-      <a class="nav-link text-white" href="#"> <i class="bi bi-gear me-2"></i> Settings </a>
+      <a
+        class="nav-link text-white"
+        href="#"
+        routerLink="/admin/client-list"
+        routerLinkActive="active"
+      >
+        <i class="bi bi-people-fill me-2"></i>
+        <span>Clients</span>
+      </a>
     </li>
 
-    <li class="nav-item mt-auto">
-      <a class="nav-link text-danger" href="#">
-        <i class="bi bi-box-arrow-right me-2"></i> Logout
+    <!-- Invoices -->
+    <li class="nav-item">
+      <a
+        class="nav-link text-white"
+        href="#"
+        routerLink="/admin/invoice-list"
+        routerLinkActive="active"
+      >
+        <i class="bi bi-receipt-cutoff me-2"></i>
+        <span>Invoices</span>
+      </a>
+    </li>
+
+    <!-- Divider -->
+    <hr class="my-3 border-secondary" />
+
+    <!-- Settings -->
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#">
+        <i class="bi bi-gear me-2"></i>
+        <span>Settings</span>
+      </a>
+    </li>
+
+    <!-- Help -->
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#">
+        <i class="bi bi-question-circle me-2"></i>
+        <span>Help & Support</span>
       </a>
     </li>
   </ul>
+
+  <!-- Divider -->
+  <hr class="my-4 border-secondary" />
+
+  <!-- Logout Button -->
+  <div class="mt-auto">
+    <a class="nav-link text-danger fw-semibold d-flex align-items-center" href="#">
+      <i class="bi bi-box-arrow-right me-2"></i>
+      <span>Logout</span>
+    </a>
+  </div>
 </div>

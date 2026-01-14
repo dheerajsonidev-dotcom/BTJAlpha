@@ -1,31 +1,224 @@
-:host ::ng-deep .p-datatable {
-  border-radius: 12px;
-  overflow: hidden;
+@use 'variables' as *;
+
+// ============================================================================
+// PAGE HEADER
+// ============================================================================
+
+.page-header {
+  background: linear-gradient(135deg, rgba($primary-light-orange, 0.1), rgba($primary, 0.05));
+  padding: $spacing-xl;
+  border-radius: $radius-xl;
+  border-left: 4px solid $primary;
+
+  h2 {
+    color: $primary-dark;
+  }
 }
 
-:host ::ng-deep .p-datatable-thead > tr > th {
-  background: #f8f9fa;
-  font-weight: 600;
+// ============================================================================
+// CARD STYLES
+// ============================================================================
+
+.card {
+  border: 1px solid $border-color;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+
+  .card-header {
+    background-color: $light;
+    border-bottom: 2px solid $primary !important;
+
+    h5 {
+      color: $primary-dark;
+      margin: 0;
+    }
+  }
 }
 
-:host ::ng-deep .p-datatable-tbody > tr:hover {
-  background: #f5f7ff;
+// ============================================================================
+// TABLE RESPONSIVE
+// ============================================================================
+
+.table-responsive {
+  overflow-x: auto;
 }
 
+.table {
+  tbody tr {
+    &:hover {
+      background-color: rgba($primary, 0.05);
+    }
 
+    td {
+      vertical-align: middle;
+    }
+  }
 
-.p-dialog {
-  border-radius: 12px;
+  thead th {
+    background-color: $light;
+    border-top: 2px solid $primary;
+    color: $text-dark;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: $spacing-md;
+  }
 }
 
-.p-dialog-mask {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+// ============================================================================
+// BADGE STYLES
+// ============================================================================
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  font-weight: $font-weight-bold;
+
+  &.bg-light {
+    background-color: rgba($primary, 0.1) !important;
+    color: $primary-dark !important;
+  }
 }
 
-.p-dialog-content {
-  background: #ffffff;
+// ============================================================================
+// AVATAR STYLES
+// ============================================================================
+
+.avatar {
+  font-size: 1rem;
+  font-weight: $font-weight-bold;
+
+  &.bg-primary {
+    background: linear-gradient(135deg, $primary-light-orange, $primary) !important;
+    color: $white !important;
+  }
+}
+
+// ============================================================================
+// BUTTON GROUP
+// ============================================================================
+
+.btn-group-sm {
+  .btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-outline-primary {
+    border-color: $primary;
+    color: $primary;
+
+    &:hover {
+      background-color: $primary;
+      border-color: $primary;
+      color: $white;
+    }
+  }
+
+  .btn-outline-danger {
+    border-color: $danger;
+    color: $danger;
+
+    &:hover {
+      background-color: $danger;
+      border-color: $danger;
+      color: $white;
+    }
+  }
+}
+
+// ============================================================================
+// EMPTY STATE
+// ============================================================================
+
+.text-center {
+  .bi-inbox {
+    color: #ddd;
+  }
+}
+
+// ============================================================================
+// SUMMARY CARDS
+// ============================================================================
+
+.card.bg-light {
+  background-color: rgba($primary, 0.05) !important;
+  border: 1px solid rgba($primary, 0.2);
+
+  h3 {
+    color: $primary;
+  }
+}
+
+// ============================================================================
+// PRIMENG DIALOG STYLES
+// ============================================================================
+
+:host ::ng-deep {
+  .p-dialog {
+    .p-dialog-header {
+      background: linear-gradient(135deg, $primary-light-orange, $primary);
+      border: none;
+      color: $white;
+    }
+
+    .p-dialog-content {
+      background-color: $white;
+    }
+  }
+
+  .p-dialog-mask {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================================================
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    text-align: center;
+
+    button {
+      width: 100%;
+      margin-top: $spacing-lg;
+    }
+  }
+
+  .table {
+    font-size: 0.85rem;
+
+    thead th {
+      padding: $spacing-sm;
+    }
+
+    td {
+      padding: $spacing-sm;
+    }
+  }
+
+  .btn-group-sm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      width: 100%;
+      margin-bottom: $spacing-sm;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
 }
 
 
