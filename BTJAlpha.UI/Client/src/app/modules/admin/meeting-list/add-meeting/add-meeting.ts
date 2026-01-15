@@ -3,9 +3,9 @@ import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } fro
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Router } from 'express';
 import { MeetingService } from '../../../../core/services/meeting.srvice';
 import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
+import { Router } from '@angular/router';
 // import { EventEmitter } from 'stream';
 
 @Component({

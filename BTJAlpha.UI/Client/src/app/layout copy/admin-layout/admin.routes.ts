@@ -17,6 +17,11 @@ import { AddMeeting } from '../../modules/admin/meeting-list/add-meeting/add-mee
 
 export default [
   {
+    path: '',
+    redirectTo: 'client-list',
+    pathMatch: 'full',
+  },
+  {
     path: 'client-list',
     title: 'Client list | Admin',
     component: ClientList,

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
 import { Roles } from '../../../shared/constants/role.constant';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-login',
@@ -11,12 +12,13 @@ import { Roles } from '../../../shared/constants/role.constant';
   imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
+  providers: [MessageService],
 })
 export class Login {
   loginForm!: FormGroup;
   loading = false;
   error = '';
-
+  private toast = inject(MessageService);
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
@@ -67,10 +69,21 @@ export class Login {
         } else {
           this.router.navigate(['/']);
         }
+        this.toast.add({
+          severity: 'success',
+          summary: 'Success',
+          detail: `${res.messages}`,
+        });
       },
-      error: () => {
+      error: (err: any) => {
+        debugger;
         this.loading = false;
         this.error = 'Something went wrong. Please try again.';
+        this.toast.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: `${err.message || 'Login failed'}`,
+        });
       },
     });
   };

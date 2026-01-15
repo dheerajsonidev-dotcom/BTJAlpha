@@ -1,145 +1,120 @@
 <div class="add-client-container">
-  <div class=" rounded-4 overflow-hidden">
-    <!-- Card Header -->
-    <div class="d-none card-header bg-gradient-primary text-white py-4">
-      <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
-        <i class="bi bi-plus-circle"></i>
-        <span>Add New Client</span>
+  <div class="card border-0 shadow-sm">
+    <!-- Header -->
+    <div class="card-header bg-primary bg-gradient text-white py-3 border-0">
+      <h5 class="mb-0">
+        <i class="bi" [ngClass]="isEdit ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i>
+        {{ isEdit ? 'Edit Client Details' : 'Onboard New Client' }}
       </h5>
-      <p class="text-white-50 mb-0 mt-2">Fill in the information below</p>
     </div>
 
-    <!-- Card Body -->
-    <div class="card-body px-3">
+    <div class="card-body p-4">
       <form [formGroup]="clientForm" (ngSubmit)="submit()">
-        <!-- Row 1: Company Name -->
-        <div class="row mb-4">
-          <div class="col-12">
-            <label class="form-label fw-bold text-dark mb-2">
-              <i class="bi bi-building text-primary me-2"></i>
-              Company Name <span class="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              class="form-control form-control-lg"
-              formControlName="company"
-              placeholder="Enter company name (e.g., Acme Corp)"
-              [class.is-invalid]="
-                clientForm.get('company')?.invalid && clientForm.get('company')?.touched
-              "
-            />
-            <small
-              class="text-danger d-block mt-2"
-              *ngIf="clientForm.get('company')?.invalid && clientForm.get('company')?.touched"
-            >
-              <i class="bi bi-exclamation-circle me-1"></i>
-              Company name is required
-            </small>
-          </div>
-        </div>
+        <!-- SECTION 1: Personal Details -->
+        <h6 class="text-primary text-uppercase fw-bold mb-3 small tracking-wider">
+          <i class="bi bi-info-circle me-2"></i>Personal Details
+        </h6>
 
-        <!-- Row 2: Contact Person -->
-        <div class="row mb-4">
-          <div class="col-12">
-            <label class="form-label fw-bold text-dark mb-2">
-              <i class="bi bi-person text-primary me-2"></i>
-              Contact Person <span class="text-danger">*</span>
-            </label>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Contact Person Name</label>
             <input
               type="text"
-              class="form-control form-control-lg"
+              class="form-control"
               formControlName="name"
-              placeholder="Enter contact person name"
-              [class.is-invalid]="
-                clientForm.get('name')?.invalid && clientForm.get('name')?.touched
-              "
+              placeholder="Full name"
             />
-            <small
-              class="text-danger d-block mt-2"
-              *ngIf="clientForm.get('name')?.invalid && clientForm.get('name')?.touched"
-            >
-              <i class="bi bi-exclamation-circle me-1"></i>
-              Contact person name is required
-            </small>
           </div>
-        </div>
-
-        <!-- Row 3: Phone & Email -->
-        <div class="row">
-          <div class="col-md-6 mb-4">
-            <label class="form-label fw-bold text-dark mb-2">
-              <i class="bi bi-telephone text-primary me-2"></i>
-              Phone Number <span class="text-danger">*</span>
-            </label>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Company Name</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="company"
+              placeholder="e.g. BTJ Alpha Tech"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Phone Number</label>
             <input
               type="tel"
-              class="form-control form-control-lg"
-              formControlName="phoneNo"
-              placeholder="Enter phone number"
-              [class.is-invalid]="
-                clientForm.get('phoneNo')?.invalid && clientForm.get('phoneNo')?.touched
-              "
+              class="form-control"
+              formControlName="phoneNumber"
+              placeholder="98XXXXXXXX"
             />
-            <small
-              class="text-danger d-block mt-2"
-              *ngIf="clientForm.get('phoneNo')?.invalid && clientForm.get('phoneNo')?.touched"
-            >
-              <i class="bi bi-exclamation-circle me-1"></i>
-              Valid phone number is required
-            </small>
           </div>
-
-          <div class="col-md-6 mb-4">
-            <label class="form-label fw-bold text-dark mb-2">
-              <i class="bi bi-envelope text-primary me-2"></i>
-              Email Address <span class="text-danger">*</span>
-            </label>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Email Address</label>
             <input
               type="email"
-              class="form-control form-control-lg"
+              class="form-control"
               formControlName="email"
-              placeholder="client@example.com"
-              [class.is-invalid]="
-                clientForm.get('email')?.invalid && clientForm.get('email')?.touched
-              "
+              placeholder="client@company.com"
             />
-            <small
-              class="text-danger d-block mt-2"
-              *ngIf="clientForm.get('email')?.invalid && clientForm.get('email')?.touched"
-            >
-              <i class="bi bi-exclamation-circle me-1"></i>
-              Please enter a valid email address
-            </small>
           </div>
         </div>
 
-        <!-- Form Actions -->
-        <div class="row mt-3">
+        <!-- SECTION 2: Business Address -->
+        <h6 class="text-primary text-uppercase fw-bold mb-3 small tracking-wider">
+          <i class="bi bi-geo-alt me-2"></i>Business Address
+        </h6>
+
+        <div class="row g-3 mb-4">
           <div class="col-12">
-            <div class="d-flex gap-3 justify-content-center">
-              <button type="button" class="btn btn-light border px-4" (click)="close()">
-                <i class="bi bi-x-circle me-2"></i>
-                Cancel
-              </button>
-              <button
-                type="submit"
-                class="btn btn-primary px-5 fw-bold"
-                [disabled]="clientForm.invalid || loading"
-              >
-                <span *ngIf="!loading">
-                  <i class="bi bi-check-circle me-2"></i>
-                  Save Client
-                </span>
-                <span *ngIf="loading">
-                  <span
-                    class="spinner-border spinner-border-sm me-2"
-                    role="status"
-                    aria-hidden="true"
-                  ></span>
-                  Saving...
-                </span>
-              </button>
-            </div>
+            <label class="form-label fw-semibold">Street / Building</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="street"
+              placeholder="123 IT Park, Tower A"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Area / Landmark</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="area"
+              placeholder="Sector 62"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">City</label>
+            <input type="text" class="form-control" formControlName="city" placeholder="Noida" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">State</label>
+            <input type="text" class="form-control" formControlName="state" placeholder="UP" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Pincode</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="pincode"
+              placeholder="201301"
+            />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Country</label>
+            <input type="text" class="form-control" formControlName="country" placeholder="India" />
+          </div>
+        </div>
+
+        <!-- Sticky Footer for Actions -->
+        <div class="sticky-bottom bg-white pt-3 border-top mt-4">
+          <div class="d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-light border px-4" (click)="close()">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary px-5 shadow-sm"
+              [disabled]="clientForm.invalid || loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isEdit ? 'Update Client' : 'Save & Register' }}
+            </button>
           </div>
         </div>
       </form>

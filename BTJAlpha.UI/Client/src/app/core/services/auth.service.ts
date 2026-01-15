@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
@@ -15,21 +15,23 @@ import { environment } from '../../../environments/environment';
   providedIn: 'root',
 })
 export class AuthService {
+  private http = inject(HttpClient);
+  private router = inject(Router);
   private api = environment.baseWebApiUrl;
   private baseUrl = `${this.api}/auth`;
   private readonly TOKEN_KEY = 'token';
 
-  // Use Signals for modern state management
-  currentUser = signal<any | null>(this.getUserFromStorage());
+  // 1. Initialize Signal to NULL (Do not call function here)
+  currentUser = signal<UserModel | null>(null);
 
-  constructor(private http: HttpClient, private router: Router) {}
-
-  register(userData: any) {
-    return this.http.post<any>(`${this.baseUrl}/register`, userData);
+  constructor() {
+    // 2. Load from storage only when the class is created in the browser
+    if (typeof window !== 'undefined' && window.localStorage) {
+      this.currentUser.set(this.getUserFromStorage());
+    }
   }
 
   login(model: any) {
-    debugger
     return this.http.post<any>(`${this.baseUrl}/login`, model).pipe(
       tap((res: any) => {
         if (res.succeeded) {
@@ -46,28 +48,22 @@ export class AuthService {
     this.router.navigate(['/auth/login']);
   }
 
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem(this.TOKEN_KEY);
-  }
-
-  // Get current role safely
-  getRole(): string {
-    return this.currentUser()?.role || '';
-  }
-
   private decodeUser(token: string) {
     try {
-      // Decode JWT payload safely
+      // Decode JWT payload safely (CSR environment)
       const payload = JSON.parse(atob(token.split('.')[1]));
 
-      // Map Identity Claims to your Model
-      // Microsoft Identity usually sends role as: "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
-      // or simply "role". We normalize it here.
       const user = {
-        ...payload,
+        id:
+          payload.sub ||
+          payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'],
+        name: payload.name || payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
+        email:
+          payload.email ||
+          payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'],
         role:
           payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'],
-      };
+      } as UserModel;
 
       this.currentUser.set(user);
     } catch (e) {
@@ -76,12 +72,13 @@ export class AuthService {
   }
 
   private getUserFromStorage(): UserModel | null {
+    if (typeof window === 'undefined') return null;
+
     const token = localStorage.getItem(this.TOKEN_KEY);
     if (!token) return null;
 
     try {
       const payload: any = JSON.parse(atob(token.split('.')[1]));
-
       return {
         id:
           payload.sub ||
@@ -90,7 +87,6 @@ export class AuthService {
         email:
           payload.email ||
           payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'],
-        phone: payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/mobilephone'],
         role:
           payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'],
       };
@@ -99,10 +95,17 @@ export class AuthService {
     }
   }
 
+  getRole(): string {
+    return this.currentUser()?.role || '';
+  }
+
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem(this.TOKEN_KEY);
+  }
+
   hasRole(roles: string[]): boolean {
     return roles.includes(this.getRole());
   }
-
   forgotPassword(email: string) {
     return this.http.post('/api/auth/forgot-password', { email });
   }

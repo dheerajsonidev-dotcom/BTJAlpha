@@ -3,6 +3,7 @@ using BTJAAlpha.Application.Responses.Invoice;
 using BTJAAlpha.Application.Responses.Project;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
 using BTJAlpha.Application.Features.Meetings.Command.Create;
+using BTJAlpha.Application.Requests.Clients;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
@@ -43,12 +44,11 @@ public class EntitiesProfile : Profile
 
         #region Client
         CreateMap<CreateClientCommand, Client>()
-            .ForMember(d => d.Id, opt => opt.Ignore())
-            .ForMember(d => d.Addresses,
-                opt => opt.MapFrom(src => src.Address));
+            .ForMember(d => d.Id, opt => opt.Ignore());
 
-        CreateMap<UpdateClientCommand, Client>()
-            .ForMember(d => d.Addresses, opt => opt.Ignore());
+        CreateMap<CreateAddressRequest, Address>();
+        CreateMap<UpdateClientRequest, Client>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore());
 
         CreateMap<Client, ClientResponse>();
         CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();

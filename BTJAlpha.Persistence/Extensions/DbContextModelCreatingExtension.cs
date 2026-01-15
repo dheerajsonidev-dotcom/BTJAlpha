@@ -45,12 +45,13 @@ namespace BTJAlpha.Persistance.Extensions
                 b.HasOne(x => x.User).WithMany(x => x.UserRoles).HasForeignKey(x => x.UserId);
             });
             #endregion
-            builder.Entity<Client>()
-       .HasMany(c => c.Addresses)
-       .WithOne(a => a.Client)
-       .HasForeignKey(a => a.ClientId)
-       .OnDelete(DeleteBehavior.Cascade); // Delete address if client is deleted
-
+            builder.Entity<Client>(b =>
+            {
+                b.HasOne(c => c.Address)
+                 .WithOne(a => a.Client)
+                 .HasForeignKey<Address>(a => a.ClientId) // Address is the dependent table    
+                 .OnDelete(DeleteBehavior.Cascade);       // If Client is deleted, Address is deleted
+            });
             // 4. Client & Project Relationship
             builder.Entity<Project>()
                 .HasOne(p => p.Client)

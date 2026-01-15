@@ -14,7 +14,7 @@ public class Client : FullAuditableEntity<Guid>
     public bool IsActive { get; set; } = true;
 
     // Relationships
-    public ICollection<Address> Addresses { get; set; } = new List<Address>();
+    public Address Address { get; set; }
     public ICollection<Project> Projects { get; set; } = new List<Project>();
     public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
     public virtual ICollection<Meeting> Meetings { get; set; } = new List<Meeting>();

@@ -23,7 +23,6 @@ import { PagingRequestModel } from '../../../core/models/PagingRequestModel.mode
     CardModule,
     DrawerModule,
     DialogModule,
-    AddClient,
     AddMeeting,
   ],
   providers: [

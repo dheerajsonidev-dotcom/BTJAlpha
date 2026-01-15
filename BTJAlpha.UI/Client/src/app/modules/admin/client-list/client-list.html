@@ -163,55 +163,39 @@
   class="modal fade"
   tabindex="-1"
   [class.show]="visible"
-  [style.display]="visible ? 'block' : 'none'">
-
-  <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+  [style.display]="visible ? 'block' : 'none'"
+>
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 600px">
     <div class="modal-content client-modal">
-
       <!-- Header -->
       <div class="client-modal-header d-flex justify-content-between align-items-center">
         <div class="d-flex flex-column">
           <div>
-            <i
-              class="bi"
-              [class.bi-plus-circle]="!isEdit"
-              [class.bi-pencil-square]="isEdit">
-            </i>
+            <i class="bi" [class.bi-plus-circle]="!isEdit" [class.bi-pencil-square]="isEdit"> </i>
             <span class="fw-bold">
               {{ isEdit ? 'Edit Client' : 'Add New Client' }}
             </span>
-
           </div>
-         <p class="text-white-50 mb-0">Fill in the information below</p>
-
+          <p class="text-white-50 mb-0">Fill in the information below</p>
         </div>
 
-        <button
-          type="button"
-          class="btn-close btn-close-white"
-          (click)="visible = false">
-        </button>
+        <button type="button" class="btn-close btn-close-white" (click)="visible = false"></button>
       </div>
 
       <!-- Body -->
       <div class="modal-body p-0">
         <app-add-client
           *ngIf="visible"
-          [invoice]="selectedInvoice"
+          [clientData]="selectedInvoice"
           [isEdit]="isEdit"
           (saved)="loadClients()"
-          (closed)="visible = false">
+          (closed)="visible = false"
+        >
         </app-add-client>
       </div>
-
     </div>
   </div>
 </div>
 
 <!-- Blur Backdrop -->
-<div
-  class="modal-backdrop-blur"
-  *ngIf="visible"
-  (click)="visible = false">
-</div>
-
+<div class="modal-backdrop-blur" *ngIf="visible" (click)="visible = false"></div>

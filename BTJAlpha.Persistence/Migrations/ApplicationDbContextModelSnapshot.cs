@@ -114,7 +114,8 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClientId");
+                    b.HasIndex("ClientId")
+                        .IsUnique();
 
                     b.ToTable("Addresses");
                 });
@@ -815,8 +816,8 @@ namespace BTJAlpha.Persistence.Migrations
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
                 {
                     b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
-                        .WithMany("Addresses")
-                        .HasForeignKey("ClientId")
+                        .WithOne("Address")
+                        .HasForeignKey("BTJAlpha.Domain.Entities.Clients.Address", "ClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -962,7 +963,7 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.Navigation("Addresses");
+                    b.Navigation("Address");
 
                     b.Navigation("Invoices");
 

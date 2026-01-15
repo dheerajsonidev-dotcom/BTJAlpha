@@ -10,8 +10,6 @@ public class CreateClientRequest
     public string PhoneNumber { get; set; } 
     public string Email { get; set; } 
     
-
-    public List<CreateAddressRequest> Address { get; set; }
-    //public List<ProductImage> Images { get; set; } = new List<ProductImage>();
+   public CreateAddressRequest Address { get; set; }
 
 }
