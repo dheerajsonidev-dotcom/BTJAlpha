@@ -40,19 +40,28 @@
               </small>
             </div>
 
-            <!-- PASSWORD -->
-            <div class="mb-3">
-              <label class="form-label">Password</label>
-              <input
-                type="password"
-                class="form-control"
-                formControlName="password"
-                placeholder="••••••••"
-              />
-              <small class="text-danger" *ngIf="f['password'].touched && f['password'].invalid">
-                Password must be at least 6 characters
-              </small>
-            </div>
+              <!-- PASSWORD -->
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+
+                <div class="input-group">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control"
+                    formControlName="password"
+                    placeholder="••••••••"
+                  />
+
+                  <span class="input-group-text bg-white cursor-pointer" (click)="togglePassword()">
+                    <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+                  </span>
+                </div>
+
+                <small class="text-danger" *ngIf="f['password'].touched && f['password'].invalid">
+                  Password must be at least 6 characters
+                </small>
+              </div>
+
 
             <!-- REMEMBER -->
             <div class="d-flex justify-content-between align-items-center mb-4">

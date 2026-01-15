@@ -73,5 +73,12 @@ export class Login {
         this.error = 'Something went wrong. Please try again.';
       },
     });
-  }
+  };
+
+  showPassword = false;
+
+togglePassword() {
+  this.showPassword = !this.showPassword;
+};
+
 }
