@@ -60,9 +60,9 @@ export class Invoice {
 
   invoiceForm = this.fb.group({
     // id: [0],
-    name: ['', Validators.required],
-    service: ['', Validators.required],
-    date: ['00/00/0000', Validators.required],
+    clientId: ['', Validators.required],
+    // service: ['', Validators.required],
+    IssueDate: ['00/00/0000', Validators.required],
     items: this.fb.array([this.createItem()]),
   });
   // today:any;

@@ -138,35 +138,35 @@ export class InvoiceList {
   /**
    * Delete invocie
    */
-  deleteColor(invoice: any): void {
-    this.confirm.confirm({
-      header: 'Confirm Delete',
-      message: `Are you sure you want to delete "${invoice.name}"?`,
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Delete',
-      rejectLabel: 'Cancel',
-      acceptButtonStyleClass: 'p-button-danger',
-      accept: () => {
-        this.invoiceSerivce.delete(invoice.id).subscribe({
-          next: () => {
-            this.toast.add({
-              severity: 'success',
-              summary: 'Deleted',
-              detail: 'Invoice deleted successfully',
-            });
-            this.loadInvoices();
-          },
-          error: () => {
-            this.toast.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Failed to delete invoice',
-            });
-          },
-        });
-      },
-    });
-  }
+  // deleteColor(invoice: any): void {
+  //   this.confirm.confirm({
+  //     header: 'Confirm Delete',
+  //     message: `Are you sure you want to delete "${invoice.name}"?`,
+  //     icon: 'pi pi-exclamation-triangle',
+  //     acceptLabel: 'Delete',
+  //     rejectLabel: 'Cancel',
+  //     acceptButtonStyleClass: 'p-button-danger',
+  //     accept: () => {
+  //       this.invoiceSerivce.delete(invoice.id).subscribe({
+  //         next: () => {
+  //           this.toast.add({
+  //             severity: 'success',
+  //             summary: 'Deleted',
+  //             detail: 'Invoice deleted successfully',
+  //           });
+  //           this.loadInvoices();
+  //         },
+  //         error: () => {
+  //           this.toast.add({
+  //             severity: 'error',
+  //             summary: 'Error',
+  //             detail: 'Failed to delete invoice',
+  //           });
+  //         },
+  //       });
+  //     },
+  //   });
+  // }
 
   /**
    * Calculate total value of all invoices
