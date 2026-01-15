@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { PagingRequestModel } from '../models/PagingRequestModel.models';
+import { Project } from '../models/admin.model';
 // import { environment } from '../../../../environments/environment';
 // import { PagingRequestModel } from '../../models/PagingRequestModel.models';
 // import { Color } from '@core/models/product.model';
@@ -19,12 +20,12 @@ export class ProjectService {
     return this.http.post<any>(`${this.baseUrl}/get-all`, input);
   }
 
-  create(project: any): Observable<void> {
+  create(project: Project): Observable<void> {
     debugger;
     return this.http.post<void>(`${this.baseUrl}/create`, project);
   }
 
-  update(project: any): Observable<void> {
+  update(project: Project): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/update/${project.id}`, project);
   }
 

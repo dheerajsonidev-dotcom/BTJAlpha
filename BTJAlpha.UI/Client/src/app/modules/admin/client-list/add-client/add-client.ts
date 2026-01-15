@@ -12,6 +12,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ClientService } from '../../../../core/services/client.service';
+import { Client } from '../../../../core/models/admin.model';
 
 @Component({
   selector: 'app-add-client',
@@ -55,7 +56,8 @@ export class AddClient implements OnChanges {
   }
 
   patchForm(data: any) {
-    const mainAddress = data.addresses?.[0] || {};
+    debugger
+    const mainAddress = data.address || {};
     this.clientForm.patchValue({
       id: data.id,
       company: data.company,
@@ -81,28 +83,29 @@ export class AddClient implements OnChanges {
     const val = this.clientForm.value;
 
     // Mapping UI to C# Request Model (Wrapping address in a List)
-    const payload = {
-      id: val.id,
-      name: val.name,
-      company: val.company,
-      phoneNumber: val.phoneNumber,
-      email: val.email,
-      address: [
-        {
-          street: val.street,
-          area: val.area,
-          city: val.city,
-          state: val.state,
-          country: val.country,
-          pincode: val.pincode,
-        },
-      ],
-    };
+   const payload: Client = {
+  id: this.isEdit ? val.id : null,
+  name: val.name,
+  company: val.company ?? null,
+  phoneNumber: val.phoneNumber ?? null,
+  email: val.email ?? null,
+
+  address: {
+    street: val.street,
+    area: val.area,
+    city: val.city,
+    state: val.state,
+    country: val.country,
+    pincode: Number(val.pincode),   // ✅ ensure number
+  },
+}as Client;
+
 
     const request$ = this.isEdit
       ? this.clientService.update(payload)
       : this.clientService.create(payload);
 
+      debugger;
     request$.subscribe({
       next: () => {
         this.toast.add({

@@ -2,7 +2,7 @@
   <form [formGroup]="projectForm">
 
     <!-- FORM HEADER -->
-    <div class="d-none form-header mb-5">
+    <!-- <div class=" form-header mb-5">
       <div class="d-flex align-items-center gap-3 mb-3">
         <i class="bi bi-folder-plus text-primary" style="font-size: 2rem"></i>
         <div>
@@ -12,90 +12,122 @@
           <p class="text-muted mb-0">Create and manage projects</p>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- PROJECT INFORMATION -->
-    <div class="mb-4">
-      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
-        <h6 class="fw-bold text-primary mb-0">
-          <i class="bi bi-info-circle me-2"></i> Project Information
-        </h6>
+    <div class="mb-4" [formGroup]="projectForm">
+  <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+    <h6 class="fw-bold text-primary mb-0">
+      <i class="bi bi-info-circle me-2"></i> Project Information
+    </h6>
+  </div>
+
+  <div class="card-body px-4">
+    <div class="row">
+
+      <!-- PROJECT NAME -->
+      <div class="col-md-4 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-folder text-primary me-2"></i>
+          Project Name <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="name"
+        />
       </div>
 
-      <div class="card-body px-4">
-        <div class="row">
-
-          <!-- PROJECT NAME -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-folder text-primary me-2"></i>
-              Project Name <span class="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              class="form-control form-control-lg"
-              formControlName="name"
-              placeholder="Project name"
-            />
-          </div>
-
-          <!-- DURATION -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-clock text-primary me-2"></i>
-              Duration <span class="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              class="form-control form-control-lg"
-              formControlName="duration"
-              placeholder="e.g. 3 Months"
-            />
-          </div>
-
-          <!-- START DATE -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-calendar-event text-primary me-2"></i>
-              Start Date <span class="text-danger">*</span>
-            </label>
-            <input
-              type="date"
-              class="form-control form-control-lg"
-              formControlName="startDate"
-            />
-          </div>
-
-          <!-- COMPLETION DATE -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-calendar-check text-primary me-2"></i>
-              Completion Date <span class="text-danger">*</span>
-            </label>
-            <input
-              type="date"
-              class="form-control form-control-lg"
-              formControlName="completionDate"
-            />
-          </div>
-
-          <!-- DESCRIPTION -->
-          <div class="col-12 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-card-text text-primary me-2"></i>
-              Description
-            </label>
-            <textarea
-              rows="2"
-              class="form-control"
-              formControlName="description"
-              placeholder="Project description"
-            ></textarea>
-          </div>
-
-        </div>
+      <!-- START DATE -->
+      <div class="col-md-4 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar-event text-primary me-2"></i>
+          Start Date <span class="text-danger">*</span>
+        </label>
+        <input
+          type="date"
+          class="form-control form-control-lg"
+          formControlName="startDate"
+        />
       </div>
+
+      <!-- ESTIMATED COMPLETION DATE -->
+      <div class="col-md-4 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar-check text-primary me-2"></i>
+          Estimated Completion Date
+        </label>
+        <input
+          type="date"
+          class="form-control form-control-lg"
+          formControlName="estimatedCompletionDate"
+        />
+      </div>
+
+      <!-- BILLING TYPE -->
+      <div class="col-md-3 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-receipt text-primary me-2"></i>
+          Billing Type <span class="text-danger">*</span>
+        </label>
+        <select
+          class="form-select form-select-lg"
+          formControlName="billingType"
+        >
+          <option [ngValue]="null">Select</option>
+          <option [ngValue]="0">Fixed</option>
+          <option [ngValue]="1">Term Based</option>
+          <option [ngValue]="2">Hourly</option>
+        </select>
+      </div>
+
+      <!-- TOTAL CONTRACT VALUE -->
+      <div class="col-md-3 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-currency-rupee text-primary me-2"></i>
+          Contract Value <span class="text-danger">*</span>
+        </label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="totalContractValue"
+        />
+      </div>
+
+      <!-- CLIENT -->
+      <!-- <div class="col-md-3 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person-badge text-primary me-2"></i>
+          Client <span class="text-danger">*</span>
+        </label>
+        <select
+          class="form-select form-select-lg"
+          formControlName="clientId"
+        >
+          <option [ngValue]="null">Select Client</option>
+          <option *ngFor="let c of clients" [value]="c.id">
+            {{ c.name }}
+          </option>
+        </select>
+      </div> -->
+
+      <!-- DESCRIPTION -->
+      <div class="col-6 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-card-text text-primary me-2"></i>
+          Description
+        </label>
+        <textarea
+          rows="1"
+          class="form-control"
+          formControlName="description"
+        ></textarea>
+      </div>
+
     </div>
+  </div>
+</div>
+
 
     <!-- PROJECT GRID -->
     <!-- <div class="card shadow-sm border-0 rounded-4 mb-4">

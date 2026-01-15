@@ -12,5 +12,5 @@ public class ClientResponse
 
 
     // --- Navigation ---
-    public ICollection<AddressResponse> Addresses { get; set; } = new List<AddressResponse>();
+    public AddressResponse Address { get; set; } = new AddressResponse();
 }

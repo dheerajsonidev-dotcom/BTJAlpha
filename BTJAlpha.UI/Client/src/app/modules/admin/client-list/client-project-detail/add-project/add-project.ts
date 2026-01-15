@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ProjectService } from '../../../../../core/services/project.service';
+import { Project } from '../../../../../core/models/admin.model';
 
 @Component({
   selector: 'app-add-project',
@@ -25,10 +26,12 @@ export class AddProject {
   projectForm: FormGroup;
   constructor(private fb: FormBuilder) {
     this.projectForm = this.fb.group({
+      id: [null],
       name: ['', Validators.required],
-      duration: ['', Validators.required],
+      billingType: ['', Validators.required],
+      totalContractValue: ['', Validators.required],
       startDate: ['', Validators.required],
-      completionDate: ['', Validators.required],
+      estimatedCompletionDate: ['', Validators.required],
       description: [''],
     });
   }
@@ -69,7 +72,7 @@ export class AddProject {
     this.loading = true;
 
     // Ensure hex code has # prefix before sending to API
-    let payload = { ...this.projectForm.value } as any;
+    let payload = { ...this.projectForm.value } as Project;
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;
     // }

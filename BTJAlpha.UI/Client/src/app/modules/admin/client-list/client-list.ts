@@ -80,22 +80,16 @@ export class ClientList {
   openNew(): void {
     debugger;
     this.isEdit = false;
-    this.selectedInvoice = {
-      id: 0,
-      uid: '',
-      name: '',
-      hexCode: '#000000',
-      isActive: true,
-    };
+    
     this.visible = true;
   }
 
   /**
    * Open drawer for edit
    */
-  editClient(invoice: any): void {
+  editClient(client: any): void {
     this.isEdit = true;
-    this.selectedInvoice = { ...invoice };
+    this.selectedInvoice = { ...client };
     this.visible = true;
   }
 
@@ -141,37 +135,37 @@ export class ClientList {
   /**
    * Delete client
    */
-  deleteClient(client: any): void {
-    debugger;
-    this.confirm.confirm({
-      header: 'Confirm Delete',
-      message: `Are you sure you want to delete "${client.name}"?`,
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Delete',
-      rejectLabel: 'Cancel',
-      acceptButtonStyleClass: 'p-button-danger',
-      accept: () => {
-        this.clientSerivce.delete(client.id).subscribe({
-          next: () => {
-            debugger;
-            this.toast.add({
-              severity: 'success',
-              summary: 'Deleted',
-              detail: 'Client deleted successfully',
-            });
-            this.loadClients();
-          },
-          error: () => {
-            this.toast.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: 'Failed to delete client',
-            });
-          },
-        });
-      },
-    });
-  }
+  // deleteClient(client: any): void {
+  //   debugger;
+  //   this.confirm.confirm({
+  //     header: 'Confirm Delete',
+  //     message: `Are you sure you want to delete "${client.name}"?`,
+  //     icon: 'pi pi-exclamation-triangle',
+  //     acceptLabel: 'Delete',
+  //     rejectLabel: 'Cancel',
+  //     acceptButtonStyleClass: 'p-button-danger',
+  //     accept: () => {
+  //       this.clientSerivce.delete(client.id).subscribe({
+  //         next: () => {
+  //           debugger;
+  //           this.toast.add({
+  //             severity: 'success',
+  //             summary: 'Deleted',
+  //             detail: 'Client deleted successfully',
+  //           });
+  //           this.loadClients();
+  //         },
+  //         error: () => {
+  //           this.toast.add({
+  //             severity: 'error',
+  //             summary: 'Error',
+  //             detail: 'Failed to delete client',
+  //           });
+  //         },
+  //       });
+  //     },
+  //   });
+  // }
 
   viewProject(id: any) {
     debugger;

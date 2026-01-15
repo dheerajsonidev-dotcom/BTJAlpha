@@ -51,6 +51,9 @@
               <th class="fw-bold text-dark" style="border-top: 2px solid var(--primary-orange)">
                 Email
               </th>
+              <th class="fw-bold text-dark" style="border-top: 2px solid var(--primary-orange)">
+                Phone Number
+              </th>
               <th
                 class="fw-bold text-dark text-center pe-4"
                 style="border-top: 2px solid var(--primary-orange)"
@@ -74,14 +77,14 @@
                   </div>
                   <div>
                     <p class="fw-semibold mb-0">{{ client.company }}</p>
-                    <small class="text-muted">Client ID: {{ client.id }}</small>
+                    <!-- <small class="text-muted">Client ID: {{ client.id }}</small> -->
                   </div>
                 </div>
               </td>
               <td>
                 <p class="text-muted mb-0">
                   <i class="bi bi-geo-alt me-2"></i>
-                  {{ client.name || 'N/A' }}
+                  {{ client.address.city }},{{ client.address.state }}
                 </p>
               </td>
               <td>
@@ -92,6 +95,12 @@
                   <i class="bi bi-envelope me-1"></i>
                   {{ client.email }}
                 </a>
+              </td>
+              <td>
+               <div>
+                    <p class="fw-semibold mb-0">{{ client.phoneNumber }}</p>
+                    <!-- <small class="text-muted">Client ID: {{ client.id }}</small> -->
+                  </div>
               </td>
               <td class="text-center pe-4">
                 <div class="btn-group btn-group-sm" role="group">
@@ -104,15 +113,15 @@
                     <i class="bi bi-eye"></i>
                     <span class="d-none d-lg-inline">View</span>
                   </button>
-                  <!-- <button
+                 <button
                     type="button"
-                    class="btn btn-outline-danger px-3 d-inline-flex align-items-center gap-1"
-                    (click)="deleteClient(client)"
-                    title="Delete Client"
-                  >
-                    <i class="bi bi-trash"></i>
-                    <span class="d-none d-lg-inline">Delete</span>
-                  </button> -->
+                    class="btn btn-outline-primary px-3 d-inline-flex align-items-center gap-1"
+                    (click)="editClient(client)"
+                    title="Edit Client">
+                    <i class="bi bi-pencil-square"></i>
+                    <span class="d-none d-lg-inline">Edit</span>
+                 </button>
+
                 </div>
               </td>
             </tr>
