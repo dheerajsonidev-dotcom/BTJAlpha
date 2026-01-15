@@ -4,6 +4,7 @@ using BTJAAlpha.Application.Responses.Project;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
 using BTJAlpha.Application.Features.Meetings.Command.Create;
 using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Invoice;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 using BTJAlpha.Application.Requests.Meeting;
 using BTJAlpha.Application.Requests.Project;
@@ -64,22 +65,18 @@ public class EntitiesProfile : Profile
         #endregion
 
         #region Invoice
-        CreateMap<CreateInvoiceCommand, Invoice>()
-            .ForMember(d => d.Id, opt => opt.Ignore())
-            .ForMember(d => d.Items,
-                opt => opt.MapFrom(s => s.InvoiceItems ?? new List<CreateInvoiceItemRequest>()));
+        // Creation
+        CreateMap<CreateInvoiceRequest, Invoice>()
+            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.InvoiceItems));
+        CreateMap<InvoiceItemRequest, InvoiceItem>();
 
-        CreateMap<Invoice, InvoiceResponse>()
-            .ForMember(d => d.Items,
-                opt => opt.MapFrom(s => s.Items));
+        // Update
+        CreateMap<UpdateInvoiceRequest, Invoice>()
+            .ForMember(dest => dest.Items, opt => opt.Ignore()) // Handled manually by sync logic
+            .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()); // Prevent changing INV number
 
-        CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
-
-        CreateMap<CreateInvoiceItemRequest, InvoiceItem>()
-            .ForMember(d => d.Id, opt => opt.Ignore())
-            .ForMember(d => d.InvoiceId, opt => opt.Ignore());
-
-        CreateMap<UpdateInvoiceItemRequest, InvoiceItem>();
+        CreateMap<InvoiceItemRequest, InvoiceItem>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore());
 
         CreateMap<InvoiceItem, InvoiceItemResponse>();
         CreateMap<PaginatedResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();

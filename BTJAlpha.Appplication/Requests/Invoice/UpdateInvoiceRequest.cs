@@ -1,18 +1,9 @@
-﻿using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
+﻿using BTJAlpha.Domain.Enums;
 
 namespace BTJAlpha.Application.Requests.Invoice;
 
-public class UpdateInvoiceRequest
+public class UpdateInvoiceRequest : CreateInvoiceRequest
 {
     public Guid Id { get; set; }
-    public required string Name { get; set; }
-    public string Service { get; set; }
-    public string Date { get; set; }
-
-
-    // --- Navigation ---
-    public List<CreateInvoiceItemRequest> InvoiceItems { get; set; }
-
-
-
+    public InvoiceStatus Status { get; set; }
 }

@@ -8,7 +8,7 @@ using MediatR;
 namespace BTJAlpha.Application.Features.Invoices.InvoiceItems.Command.Create;
 
 public class CreateInvoiceItemCommand
-    : CreateInvoiceItemRequest, IRequest<Result<Guid>>
+    : InvoiceItemRequest, IRequest<Result<Guid>>
 {
 }
 

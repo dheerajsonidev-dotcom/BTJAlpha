@@ -4,13 +4,10 @@ namespace BTJAlpha.Application.Requests.Invoice;
 
 public class CreateInvoiceRequest
 {
-    public Guid? Id { get; set; }
-    public required string Name { get; set; }
-    public string Service { get; set; } 
-    public string Date { get; set; } 
-   
-
-    public List<CreateInvoiceItemRequest> InvoiceItems { get; set; }
-    //public List<ProductImage> Images { get; set; } = new List<ProductImage>();
+    public Guid ClientId { get; set; }
+    public Guid ProjectId { get; set; }
+    public DateTime IssueDate { get; set; } = DateTime.UtcNow;
+    public DateTime DueDate { get; set; }
+    public List<InvoiceItemRequest> InvoiceItems { get; set; } = new();
 
 }
