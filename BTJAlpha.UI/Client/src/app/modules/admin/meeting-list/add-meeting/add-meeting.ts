@@ -2,16 +2,15 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { ClientService } from '../../../core/services/client.service';
-import { MeetingService } from '../../../core/services/meeting.srvice';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Router } from 'express';
-import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
+import { MeetingService } from '../../../../core/services/meeting.srvice';
+import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
 // import { EventEmitter } from 'stream';
 
 @Component({
   selector: 'app-add-meeting',
-  imports: [ReactiveFormsModule,CommonModule,ButtonModule],
+  imports: [ReactiveFormsModule, CommonModule, ButtonModule],
   providers: [
     ConfirmationService, // ✅ FIX
     MessageService, // ✅ FIX
@@ -20,33 +19,33 @@ import { PagingRequestModel } from '../../../core/models/PagingRequestModel.mode
   styleUrl: './add-meeting.scss',
 })
 export class AddMeeting {
-    meetingSerivce = inject(MeetingService);
-    private cdr = inject(ChangeDetectorRef);
-    private confirm = inject(ConfirmationService);
-    private toast = inject(MessageService);
-    private router = inject(Router);
-    clients1: any;
+  meetingSerivce = inject(MeetingService);
+  private cdr = inject(ChangeDetectorRef);
+  private confirm = inject(ConfirmationService);
+  private toast = inject(MessageService);
+  private router = inject(Router);
+  clients1: any;
   loading = false;
-  
-    // Pagination
-    pageIndex = 0;
-    pageSize = 10;
-    totalRecords = 0;
-    // Pagination + filter state
-    pagingRequest: PagingRequestModel = {
-      pageNumber: 1,
-      pageSize: 10,
-    };
+
+  // Pagination
+  pageIndex = 0;
+  pageSize = 10;
+  totalRecords = 0;
+  // Pagination + filter state
+  pagingRequest: PagingRequestModel = {
+    pageNumber: 1,
+    pageSize: 10,
+  };
 
   // private fb = inject(FormBuilder);
   // private meetingService = inject(meetingService);
-    @Input() invoice: any | null = null;
+  @Input() invoice: any | null = null;
   @Input() isEdit = false;
 
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
 
- meetingForm: FormGroup;
+  meetingForm: FormGroup;
 
   // Dummy dropdown data
   clients = [
@@ -105,7 +104,7 @@ export class AddMeeting {
   // onClientChange(clientId: string) {
   //   this.filteredProjects = this.projects.filter(p => p.clientId === clientId);
   //   this.meetingForm.patchValue({ projectId: '' });
-    
+
   // }
 
   // submit() {
@@ -118,26 +117,24 @@ export class AddMeeting {
   // }
 
   get pendingMeetingsCount(): number {
-    return this.meetings.filter(m => m.status === 'Pending').length;
-  };
+    return this.meetings.filter((m) => m.status === 'Pending').length;
+  }
 
   onClientChange(event: Event) {
-  const select = event.target as HTMLSelectElement;
-  const clientId = select.value;
+    const select = event.target as HTMLSelectElement;
+    const clientId = select.value;
 
-  this.filteredProjects = this.projects.filter(
-    p => p.clientId === clientId
-  );
+    this.filteredProjects = this.projects.filter((p) => p.clientId === clientId);
 
-  this.meetingForm.patchValue({ projectId: '' });
-};
+    this.meetingForm.patchValue({ projectId: '' });
+  }
 
- get f() {
+  get f() {
     return this.meetingForm.controls;
-  };
+  }
 
   submit() {
-    debugger
+    debugger;
     if (this.meetingForm.invalid) {
       this.meetingForm.markAllAsTouched();
       return;
@@ -181,5 +178,4 @@ export class AddMeeting {
     this.meetingForm.reset();
     this.closed.emit();
   }
-
 }

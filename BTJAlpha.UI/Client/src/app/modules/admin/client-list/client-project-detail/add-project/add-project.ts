@@ -1,14 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output ,EventEmitter, inject} from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
-import { ClientService } from '../../../../core/services/client.service';
 import { ButtonModule } from 'primeng/button';
-import { ProjectService } from '../../../../core/services/project.service';
+import { ProjectService } from '../../../../../core/services/project.service';
 
 @Component({
   selector: 'app-add-project',
-  imports: [CommonModule,ReactiveFormsModule,ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './add-project.html',
   styleUrl: './add-project.scss',
 })
@@ -17,14 +16,14 @@ export class AddProject {
   private projectService = inject(ProjectService);
   private toast = inject(MessageService);
 
-    @Input() invoice: any | null = null;
+  @Input() invoice: any | null = null;
   @Input() isEdit = false;
   loading = false;
 
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
-    projectForm: FormGroup;
-constructor(private fb: FormBuilder) {
+  projectForm: FormGroup;
+  constructor(private fb: FormBuilder) {
     this.projectForm = this.fb.group({
       name: ['', Validators.required],
       duration: ['', Validators.required],
@@ -40,14 +39,13 @@ constructor(private fb: FormBuilder) {
   //     return;
   //   }
 
-    // console.log('Project payload:', this.projectForm.value);
-  
+  // console.log('Project payload:', this.projectForm.value);
 
   reset() {
     this.projectForm.reset();
   }
 
-    saveClient() {
+  saveClient() {
     if (this.projectForm.invalid) {
       this.projectForm.markAllAsTouched();
       return;
@@ -102,11 +100,8 @@ constructor(private fb: FormBuilder) {
     });
   }
 
-   close() {
+  close() {
     this.projectForm.reset();
     this.closed.emit();
   }
-
 }
-
-

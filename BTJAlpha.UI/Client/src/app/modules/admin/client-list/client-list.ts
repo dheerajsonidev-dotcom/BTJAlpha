@@ -9,10 +9,8 @@ import { Invoice } from '../invoice-list/invoice/invoice';
 import { DialogModule } from 'primeng/dialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { AddClient } from './add-client/add-client';
-import { InvoiceService } from '../../core/services/invoice.service';
-import { PagingRequestModel } from '../../core/models/PagingRequestModel.models';
-import { ClientService } from '../../core/services/client.service';
-// import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ClientService } from '../../../core/services/client.service';
+import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 
 @Component({
   selector: 'app-client-list',

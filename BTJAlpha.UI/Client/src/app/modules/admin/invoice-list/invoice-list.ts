@@ -5,11 +5,11 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DrawerModule } from 'primeng/drawer';
 import { TableModule } from 'primeng/table';
-import { InvoiceService } from '../../core/services/invoice.service';
-import { PagingRequestModel } from '../../core/models/PagingRequestModel.models';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Invoice } from './invoice/invoice';
 import { DialogModule } from 'primeng/dialog';
+import { InvoiceService } from '../../../core/services/invoice.service';
+import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 
 @Component({
   selector: 'app-invoice-list',
@@ -97,12 +97,11 @@ export class InvoiceList {
     this.visible = true;
   }
 
-
-  ngOnInit(){
+  ngOnInit() {
     this.loadInvoices();
-  };
+  }
 
-    /**
+  /**
    * After save callback
    */
   onSaved(): void {

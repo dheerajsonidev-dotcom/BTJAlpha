@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
-import { Login } from './login/login';
-import { Invoice } from './admin/invoice-list/invoice/invoice';
-import { AddClient } from './admin/client-list/add-client/add-client';
-import { ClientList } from './admin/client-list/client-list';
 import { AuthLayout } from './layout copy/auth-layout/auth-layout';
 import { AdminLayout } from './layout copy/admin-layout/admin-layout';
-import { UserLayout } from './layout copy/user-layout/user-layout';
-import { Roles } from './shared/constants/role.constant';
 
 export const routes: Routes = [
   //     { path: 'login', component: Login },

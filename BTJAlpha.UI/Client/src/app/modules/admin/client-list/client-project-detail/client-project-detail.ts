@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { debug } from 'node:console';
-import { ClientService } from '../../../core/services/client.service';
-import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 import { MessageService } from 'primeng/api';
 import { ActivatedRoute } from '@angular/router';
-import { ProjectService } from '../../../core/services/project.service';
 import { AddProject } from './add-project/add-project';
+import { ClientService } from '../../../../core/services/client.service';
+import { ProjectService } from '../../../../core/services/project.service';
+import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
 
 interface Client {
   id: number;
@@ -25,7 +24,7 @@ interface Project {
 
 @Component({
   selector: 'app-client-project-detail',
-  imports: [CommonModule,AddProject],
+  imports: [CommonModule, AddProject],
   templateUrl: './client-project-detail.html',
   styleUrl: './client-project-detail.scss',
   providers: [MessageService],
@@ -46,7 +45,7 @@ export class ClientProjectDetail {
     pageNumber: 1,
     pageSize: 10,
   };
-  projects:any[]=[];
+  projects: any[] = [];
   clients: any[] = [];
   client: any;
 
@@ -144,9 +143,8 @@ export class ClientProjectDetail {
       },
     });
   }
-  
 
-    /**
+  /**
    * Open drawer for new client
    */
   openNew(): void {
@@ -163,7 +161,7 @@ export class ClientProjectDetail {
     this.selectedInvoice = { ...invoice };
     this.visible = true;
   }
-    /**
+  /**
    * After save callback
    */
   onSaved(): void {

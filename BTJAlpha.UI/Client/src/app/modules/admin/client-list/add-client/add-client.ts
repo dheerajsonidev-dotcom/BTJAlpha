@@ -2,9 +2,8 @@ import { CommonModule, NgIf } from '@angular/common';
 import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
-import { InvoiceService } from '../../../core/services/invoice.service';
 import { ButtonModule } from 'primeng/button';
-import { ClientService } from '../../../core/services/client.service';
+import { ClientService } from '../../../../core/services/client.service';
 
 @Component({
   selector: 'app-add-client',

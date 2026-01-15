@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ClientService } from '../../core/services/client.service';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
 import { TableModule } from 'primeng/table';
@@ -10,20 +9,24 @@ import { CardModule } from 'primeng/card';
 import { DrawerModule } from 'primeng/drawer';
 import { DialogModule } from 'primeng/dialog';
 import { AddClient } from '../client-list/add-client/add-client';
-import { PagingRequestModel } from '../../core/models/PagingRequestModel.models';
 import { AddMeeting } from './add-meeting/add-meeting';
+import { ClientService } from '../../../core/services/client.service';
+import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 
 @Component({
   selector: 'app-meeting-list',
-  imports: [FormsModule,CommonModule,
+  imports: [
+    FormsModule,
+    CommonModule,
     TableModule,
     ButtonModule,
     CardModule,
     DrawerModule,
     DialogModule,
     AddClient,
-  AddMeeting],
-   providers: [
+    AddMeeting,
+  ],
+  providers: [
     ConfirmationService, // ✅ FIX
     MessageService, // ✅ FIX
   ],
@@ -31,7 +34,7 @@ import { AddMeeting } from './add-meeting/add-meeting';
   styleUrl: './meeting-list.scss',
 })
 export class MeetingList {
-   // Drawer state
+  // Drawer state
   visible = false;
   isEdit = false;
   selectedInvoice!: any;
@@ -71,9 +74,7 @@ export class MeetingList {
   selectedProjectId: number | null = null;
 
   get filteredProjects() {
-    return this.projects.filter(
-      p => p.clientId === this.selectedClientId
-    );
+    return this.projects.filter((p) => p.clientId === this.selectedClientId);
   }
 
   // ---------------- MEETINGS ----------------
@@ -95,10 +96,10 @@ export class MeetingList {
   ];
 
   get pendingMeetingsCount(): number {
-    return this.meetings.filter(m => m.status === 'Pending').length;
+    return this.meetings.filter((m) => m.status === 'Pending').length;
   }
 
-    ngOnInit() {
+  ngOnInit() {
     this.loadClients();
   }
   /**
@@ -128,7 +129,7 @@ export class MeetingList {
     });
   }
 
-   /**
+  /**
    * Open drawer for new invoice
    */
   openNew(): void {
@@ -143,7 +144,7 @@ export class MeetingList {
     // };
     this.visible = true;
   }
-   /**
+  /**
    * Open drawer for edit
    */
   editClient(invoice: any): void {
@@ -151,14 +152,12 @@ export class MeetingList {
     this.selectedInvoice = { ...invoice };
     this.visible = true;
   }
-    /**
+  /**
    * After save callback
    */
   onSaved(): void {
     this.visible = false;
     // this.loadMeetings();
   }
-  loadMeetings(){
-
-  }
+  loadMeetings() {}
 }

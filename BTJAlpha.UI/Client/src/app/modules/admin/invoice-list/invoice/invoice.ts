@@ -12,17 +12,15 @@ import { CommonModule } from '@angular/common';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { InvoiceService } from '../../../core/services/invoice.service';
-import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 import { Router } from '@angular/router';
-import { ClientService } from '../../../core/services/client.service';
-import { TableModule } from 'primeng/table';
-import { CardModule } from 'primeng/card';
+import { ClientService } from '../../../../core/services/client.service';
+import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
+import { InvoiceService } from '../../../../core/services/invoice.service';
 
 @Component({
   selector: 'app-invoice',
   imports: [ReactiveFormsModule, CommonModule, ButtonModule],
-   providers: [
+  providers: [
     ConfirmationService, // ✅ FIX
     MessageService, // ✅ FIX
   ],
@@ -31,22 +29,22 @@ import { CardModule } from 'primeng/card';
 })
 export class Invoice {
   // invoiceForm!: FormGroup;
-    clientSerivce = inject(ClientService);
-    private cdr = inject(ChangeDetectorRef);
-    private confirm = inject(ConfirmationService);
-    private toast = inject(MessageService);
-    private router = inject(Router);
-    clients1: any;
-  
-    // Pagination
-    pageIndex = 0;
-    pageSize = 10;
-    totalRecords = 0;
-    // Pagination + filter state
-    pagingRequest: PagingRequestModel = {
-      pageNumber: 1,
-      pageSize: 10,
-    };
+  clientSerivce = inject(ClientService);
+  private cdr = inject(ChangeDetectorRef);
+  private confirm = inject(ConfirmationService);
+  private toast = inject(MessageService);
+  private router = inject(Router);
+  clients1: any;
+
+  // Pagination
+  pageIndex = 0;
+  pageSize = 10;
+  totalRecords = 0;
+  // Pagination + filter state
+  pagingRequest: PagingRequestModel = {
+    pageNumber: 1,
+    pageSize: 10,
+  };
 
   private fb = inject(FormBuilder);
   private invoiceService = inject(InvoiceService);
@@ -58,17 +56,17 @@ export class Invoice {
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
   loading = false;
-// lastInvoiceNo:any;
+  // lastInvoiceNo:any;
 
   invoiceForm = this.fb.group({
     // id: [0],
-    name: ['',Validators.required],
-    service: ['',Validators.required],
-      date: ['00/00/0000', Validators.required],
-      items: this.fb.array([this.createItem()]),
+    name: ['', Validators.required],
+    service: ['', Validators.required],
+    date: ['00/00/0000', Validators.required],
+    items: this.fb.array([this.createItem()]),
   });
-// today:any;
-// date:any;
+  // today:any;
+  // date:any;
   ngOnInit(): void {
     // this.createItem();
     //  this.today = new Date();
@@ -141,7 +139,7 @@ export class Invoice {
   }
 
   submit() {
-    debugger
+    debugger;
     if (this.invoiceForm.invalid) {
       this.invoiceForm.markAllAsTouched();
       return;
@@ -186,7 +184,7 @@ export class Invoice {
     this.closed.emit();
   }
 
-   /**
+  /**
    * Load clients from API with pagination
    */
   loadClients(): void {
@@ -212,6 +210,4 @@ export class Invoice {
       },
     });
   }
-
-
 }

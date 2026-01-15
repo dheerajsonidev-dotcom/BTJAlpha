@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../core/services/auth.service';
-import { Roles } from '../shared/constants/role.constant';
+import { AuthService } from '../../../../core/services/auth.service';
+import { Roles } from '../../../../shared/constants/role.constant';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -51,7 +51,7 @@ export class Login {
     this.auth.login(input).subscribe({
       next: (res: { succeeded: boolean; messages: string }) => {
         this.loading = false;
-        debugger
+        debugger;
         if (!res.succeeded) {
           this.error = res.messages || 'Invalid credentials';
           return;
