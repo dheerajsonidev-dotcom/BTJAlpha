@@ -68,7 +68,8 @@ export class Login {
           this.router.navigate(['/']);
         }
       },
-      error: () => {
+      error: (err: any) => {
+        debugger;
         this.loading = false;
         this.error = 'Something went wrong. Please try again.';
       },

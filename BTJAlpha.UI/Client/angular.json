@@ -34,11 +34,8 @@
               }
             ],
             "styles": ["node_modules/bootstrap-icons/font/bootstrap-icons.css", "src/styles.scss"],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            "ssr": false,
+            "allowedCommonJsDependencies": ["browserify-fs", "path-browserify", "buffer"]
           },
           "configurations": {
             "production": {

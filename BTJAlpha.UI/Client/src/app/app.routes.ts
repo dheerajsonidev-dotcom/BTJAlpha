@@ -3,14 +3,6 @@ import { AuthLayout } from './layout copy/auth-layout/auth-layout';
 import { AdminLayout } from './layout copy/admin-layout/admin-layout';
 
 export const routes: Routes = [
-  //     { path: 'login', component: Login },
-  //     { path: 'invoice', component: Invoice },
-  //     { path: 'add-client', component: AddClient },
-  //     { path: 'client-list', component: ClientList },
-
-  //   { path: '**', redirectTo: 'login' },
-  // ***************************************************************************
-
   // 1. Auth Module
   {
     path: 'auth',
