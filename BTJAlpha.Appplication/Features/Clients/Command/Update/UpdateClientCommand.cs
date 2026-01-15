@@ -30,62 +30,19 @@ public class UpdateClientCommandHandler
     {
         try
         {
-            // 1. Fetch Client including Addresses
             var repo = _unitOfWork.Repository<Client>();
-            var client = await repo.Entities()
-                .Include(x => x.Addresses)
-                .FirstOrDefaultAsync(x => x.Id == request.Id, ct);
 
-            if (client == null)
-                return await Result<Guid>.FailAsync("Client not found.");
+            // With OwnsOne, Address is automatically included
+            var client = await repo.GetByIdAsync(request.Id);
+            if (client == null) return await Result<Guid>.FailAsync("Client not found.");
 
-            // 2. Duplicate Email Check (Case-Insensitive & Excluding Current)
-            bool duplicateExists = await repo.Entities()
-                .AnyAsync(x => x.Email.ToLower() == request.Email.ToLower() && x.Id != request.Id, ct);
-
-            if (duplicateExists)
-                return await Result<Guid>.FailAsync($"Another client with email '{request.Email}' already exists.");
-
-            // 3. Map top-level properties (Name, Email, Phone, Company)
+            // Update main properties and the nested Address object
             _mapper.Map(request, client);
 
-            // 4. Manual Address Collection Syncing
-            // A. Remove addresses not present in the request
-            var requestAddressIds = request.Addresses.Where(a => a.Id.HasValue).Select(a => a.Id!.Value).ToList();
-            var addressesToRemove = client.Addresses.Where(a => !requestAddressIds.Contains(a.Id)).ToList();
-          
-            foreach (var addr in addressesToRemove)
-            {
-                client.Addresses.Remove(addr);
-            }
-
-            // B. Update or Add Addresses
-            foreach (var addressReq in request.Addresses)
-            {
-                if (addressReq.Id.HasValue && addressReq.Id != Guid.Empty)
-                {
-                    // Update existing
-                    var existingAddress = client.Addresses.FirstOrDefault(a => a.Id == addressReq.Id);
-                    if (existingAddress != null)
-                    {
-                        _mapper.Map(addressReq, existingAddress);
-                    }
-                }
-                else
-                {
-                    // Add new
-                    var newAddress = _mapper.Map<Address>(addressReq);
-                    newAddress.Id = Guid.NewGuid();
-                    newAddress.ClientId = client.Id;
-                    client.Addresses.Add(newAddress);
-                }
-            }
-
-            // 5. Persistence
              repo.Update(client);
             await _unitOfWork.SaveAsync(ct);
 
-            return await Result<Guid>.SuccessAsync(client.Id, "Client and address details updated successfully.");
+            return await Result<Guid>.SuccessAsync(client.Id, "Client details updated.");
         }
         catch (Exception ex)
         {

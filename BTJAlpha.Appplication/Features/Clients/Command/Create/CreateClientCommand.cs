@@ -34,31 +34,26 @@ public class CreateClientCommandHandler
         {
             var repo = _unitOfWork.Repository<Client>();
 
+            // 1. Check if email exists
             bool exists = await repo.Entities()
-                .AnyAsync(x => x.Email == request.Email, ct);
+                .AnyAsync(x => x.Email.ToLower() == request.Email.ToLower(), ct);
 
             if (exists)
-            {
-                return Result<Guid>.Fail(
-                    $"Client with email '{request.Email}' already exists.");
-            }
+                return await Result<Guid>.FailAsync($"Email '{request.Email}' is already registered.");
 
+            // 2. Map Client and Address
+            // AutoMapper will automatically map request.Address to client.Address 
+            // if your Profile is set up correctly.
             var client = _mapper.Map<Client>(request);
 
             client.Id = Guid.NewGuid();
+            client.IsActive = true;
 
-            foreach (var address in client.Addresses)
-            {
-                address.Id = Guid.NewGuid();       
-                address.ClientId = client.Id;       
-            }
-
+            // 3. Persistence
             await repo.AddAsync(client);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<Guid>.Success(
-                client.Id,
-                "Client created successfully.");
+            return await Result<Guid>.SuccessAsync(client.Id, "Client onboarded successfully.");
         }
         catch (Exception ex)
         {

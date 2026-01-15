@@ -1,5 +1,13 @@
-import { CommonModule, NgIf } from '@angular/common';
-import { Component, inject, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  inject,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -7,89 +15,117 @@ import { ClientService } from '../../../../core/services/client.service';
 
 @Component({
   selector: 'app-add-client',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, ButtonModule],
   templateUrl: './add-client.html',
   styleUrl: './add-client.scss',
 })
-export class AddClient {
-  //  clientForm: FormGroup;
-
+export class AddClient implements OnChanges {
   private fb = inject(FormBuilder);
   private clientService = inject(ClientService);
   private toast = inject(MessageService);
 
-  @Input() invoice: any | null = null;
+  @Input() clientData: any | null = null; // Changed from 'invoice' to 'clientData'
   @Input() isEdit = false;
 
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
+
   loading = false;
 
   clientForm = this.fb.group({
+    id: [null],
     company: ['', Validators.required],
-    // address: ['', Validators.required],
-    name: ['madhur', Validators.required],
-    phoneNo: ['1234567890', Validators.required],
+    name: ['', Validators.required],
+    phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10,15}$')]],
     email: ['', [Validators.required, Validators.email]],
+    // Single address object for UI simplicity, will be mapped to List for API
+    street: ['', Validators.required],
+    area: ['', Validators.required],
+    city: ['', Validators.required],
+    state: ['', Validators.required],
+    country: ['India', Validators.required],
+    pincode: [null, [Validators.required, Validators.pattern('^[0-9]{5,6}$')]],
   });
 
-  saveClient() {
-    if (this.clientForm.invalid) {
-      this.clientForm.markAllAsTouched();
-      return;
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['clientData'] && this.clientData) {
+      this.patchForm(this.clientData);
     }
-
-    console.log('Client Details:', this.clientForm.value);
-    alert('Client details saved successfully!');
   }
 
-  get f() {
-    return this.clientForm.controls;
+  patchForm(data: any) {
+    const mainAddress = data.addresses?.[0] || {};
+    this.clientForm.patchValue({
+      id: data.id,
+      company: data.company,
+      name: data.name,
+      phoneNumber: data.phoneNumber,
+      email: data.email,
+      street: mainAddress.street,
+      area: mainAddress.area,
+      city: mainAddress.city,
+      state: mainAddress.state,
+      country: mainAddress.country,
+      pincode: mainAddress.pincode,
+    });
   }
 
   submit() {
-    debugger;
     if (this.clientForm.invalid) {
       this.clientForm.markAllAsTouched();
       return;
     }
 
     this.loading = true;
+    const val = this.clientForm.value;
 
-    // Ensure hex code has # prefix before sending to API
-    let payload = { ...this.clientForm.value } as any;
-    // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
-    //   payload.hexCode = '#' + payload.hexCode;
-    // }
+    // Mapping UI to C# Request Model (Wrapping address in a List)
+    const payload = {
+      id: val.id,
+      name: val.name,
+      company: val.company,
+      phoneNumber: val.phoneNumber,
+      email: val.email,
+      address: [
+        {
+          street: val.street,
+          area: val.area,
+          city: val.city,
+          state: val.state,
+          country: val.country,
+          pincode: val.pincode,
+        },
+      ],
+    };
 
     const request$ = this.isEdit
       ? this.clientService.update(payload)
       : this.clientService.create(payload);
-    debugger;
+
     request$.subscribe({
       next: () => {
         this.toast.add({
           severity: 'success',
           summary: 'Success',
-          detail: `Invoice ${this.isEdit ? 'updated' : 'created'} successfully`,
+          detail: `Client ${this.isEdit ? 'updated' : 'created'} successfully`,
         });
         this.saved.emit();
-        this.close(); // Close drawer handled by parent via event
+        this.close();
       },
       error: (err) => {
-        console.error(err);
+        this.loading = false;
         this.toast.add({
           severity: 'error',
           summary: 'Error',
-          detail: 'Failed to save invoice',
+          detail: err.error?.messages?.[0] || 'Failed to save client',
         });
-        this.loading = false;
       },
     });
   }
 
   close() {
-    this.clientForm.reset();
+    this.clientForm.reset({ country: 'India' });
     this.closed.emit();
   }
 }

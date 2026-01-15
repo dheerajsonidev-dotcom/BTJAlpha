@@ -39,7 +39,7 @@ public class GetAllClientQueryHandler
             // 1. Base Query with Includes
             var query = _unitOfWork.Repository<Client>()
                 .Entities()
-                .Include(x => x.Addresses)
+                .Include(x => x.Address)
                 .AsNoTracking() // 🚀 CRITICAL: Improves performance for read-only queries
                 .AsQueryable();
 
