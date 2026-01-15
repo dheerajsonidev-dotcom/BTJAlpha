@@ -6,6 +6,7 @@ using BTJAlpha.Application.Requests.Common;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace BTJAlpha.Application.Features.Projects.Queries.GetAll;
 
@@ -35,19 +36,23 @@ public class GetAllProjectQueryHandler
         try
         {
             var query = _unitOfWork.Repository<Project>()
-                .Entities()
-                .AsQueryable();
+           .Entities()
+           .Include(x => x.Client)
+           .AsNoTracking()
+           .AsQueryable();
 
-            if (!string.IsNullOrEmpty(request.StringSearch))
+            // Search Logic
+            if (!string.IsNullOrWhiteSpace(request.StringSearch))
             {
-                query = query.Where(x =>
-                    x.Name.Contains(request.StringSearch));
+                var search = request.StringSearch.ToLower();
+                query = query.Where(x => x.Name.ToLower().Contains(search) ||
+                                         x.Client.Name.ToLower().Contains(search));
             }
 
-            query = query.OrderBy(x => x.Name);
+            query = query.OrderByDescending(x => x.StartDate);
 
             var queryResult = await query
-                .ToPaginatedListAsync(request.PageNumber, request.PageSize);
+             .ToPaginatedListAsync(request.PageNumber, request.PageSize);
 
             var result = _mapper.Map<PaginatedResult<ProjectResponse>>(queryResult);
 

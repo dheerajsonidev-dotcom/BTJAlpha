@@ -36,36 +36,40 @@ public class GetAllClientQueryHandler
     {
         try
         {
-            // Returns all active clients (Soft deleted ones hidden by Global Filter)
+            // 1. Base Query with Includes
             var query = _unitOfWork.Repository<Client>()
                 .Entities()
                 .Include(x => x.Addresses)
+                .AsNoTracking() // 🚀 CRITICAL: Improves performance for read-only queries
                 .AsQueryable();
 
-            // 🔍 Search (by Name, Company, or Email)
-            if (!string.IsNullOrEmpty(request.StringSearch))
+            // 2. 🔍 Robust Search (Name, Company, or Email)
+            if (!string.IsNullOrWhiteSpace(request.StringSearch))
             {
+                var search = request.StringSearch.ToLower().Trim();
                 query = query.Where(x =>
-                    x.Name.Contains(request.StringSearch) ||
-                    x.Company.Contains(request.StringSearch) ||
-                    x.Email.Contains(request.StringSearch));
+                    x.Name.ToLower().Contains(search) ||
+                    x.Company.ToLower().Contains(search) ||
+                    x.Email.ToLower().Contains(search));
             }
 
-            // 🔢 Sort
-            query = query.OrderBy(x => x.Company);
+            // 3. 🔢 Sorting (Newest clients first is usually better for Agencies)
+            query = query.OrderByDescending(x => x.CreatedOn);
 
-            // 📄 Pagination
+            // 4. 📄 Paginate and Map
+            // Using the overload that maps directly during pagination is most efficient
             var queryResult = await query
-                .ToPaginatedListAsync(request.PageNumber, request.PageSize);
+                  .ToPaginatedListAsync(request.PageNumber, request.PageSize);
 
-            var result = _mapper
+            var paginatedResult = _mapper
                 .Map<PaginatedResult<ClientResponse>>(queryResult);
 
-            return Result<PaginatedResult<ClientResponse>>.Success(result);
+            return await Result<PaginatedResult<ClientResponse>>.SuccessAsync(paginatedResult);
         }
         catch (Exception ex)
         {
-            return Result<PaginatedResult<ClientResponse>>.Fail(ex.Message);
+            // Log the actual exception here
+            return await Result<PaginatedResult<ClientResponse>>.FailAsync($"Failed to retrieve clients: {ex.Message}");
         }
     }
 }

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Login } from './login/login/login';
+import { Login } from './login/login';
 // import { Register } from '../../features/auth/register/register';
 // import { Login } from '../../features/auth/login/login';
 

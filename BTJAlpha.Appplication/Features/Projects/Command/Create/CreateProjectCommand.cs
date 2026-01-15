@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Project;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Projects;
+using BTJAlpha.Domain.Enums;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -34,22 +36,23 @@ public class CreateProjectCommandHandler
         {
             var repo = _unitOfWork.Repository<Project>();
 
+            // 1. Unique Check (Per Client)
             bool exists = await repo.Entities()
-                .AnyAsync(x => x.Name == request.Name, ct);
+                .AnyAsync(x => x.Name.ToLower() == request.Name.ToLower() && x.ClientId == request.ClientId, ct);
+            if (exists) return await Result<Guid>.FailAsync("This client already has a project with this name.");
 
-            if (exists)
-                return Result<Guid>.Fail($"Project '{request.Name}' already exists.");
-
+            // 2. Mapping
             var project = _mapper.Map<Project>(request);
+            project.Status = ProjectStatus.InProgress; // Default status
 
             await repo.AddAsync(project);
             await _unitOfWork.SaveAsync(ct);
 
-            return Result<Guid>.Success(project.Id, "Project created successfully.");
+            return await Result<Guid>.SuccessAsync(project.Id, "Project initialized successfully.");
         }
         catch (Exception ex)
         {
-            return Result<Guid>.Fail(ex.Message);
+            return await Result<Guid>.FailAsync(ex.InnerException?.Message ?? ex.Message);
         }
     }
 }

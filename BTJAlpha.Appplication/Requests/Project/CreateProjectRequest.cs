@@ -1,13 +1,15 @@
 ﻿
+using BTJAlpha.Domain.Enums;
+
 namespace BTJAlpha.Application.Requests.Project;
 
 public class CreateProjectRequest
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
     public required string Name { get; set; }
-    public string Duration { get; set; } 
-    public string Description { get; set; } = string.Empty; 
-    public string CompletionDate { get; set; }
-    public string StartDate { get; set; } 
-
+    public string Description { get; set; } = string.Empty;
+    public DateTime StartDate { get; set; }
+    public DateTime? EstimatedCompletionDate { get; set; }
+    public decimal TotalContractValue { get; set; }
+    public BillingType BillingType { get; set; }
+    public Guid ClientId { get; set; }
 }

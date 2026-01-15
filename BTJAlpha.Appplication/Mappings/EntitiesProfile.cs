@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using BTJAAlpha.Application.Responses.Invoice;
+using BTJAAlpha.Application.Responses.Project;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
 using BTJAlpha.Application.Features.Meetings.Command.Create;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
 using BTJAlpha.Application.Requests.Meeting;
+using BTJAlpha.Application.Requests.Project;
 using BTJAlpha.Application.Responses.Clients;
 using BTJAlpha.Application.Responses.Clients.Address;
 using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
@@ -29,7 +31,13 @@ public class EntitiesProfile : Profile
         #endregion
 
         #region Project
-        CreateMap<CreateMeetingCommand, Project>();
+        CreateMap<CreateProjectRequest, Project>();
+        CreateMap<UpdateProjectRequest, Project>();
+
+        CreateMap<Project, ProjectResponse>()
+            .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => src.Client.Name))
+            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+            .ForMember(dest => dest.BillingType, opt => opt.MapFrom(src => src.BillingType.ToString()));
         #endregion
 
         #region Client
@@ -52,6 +60,7 @@ public class EntitiesProfile : Profile
 
         CreateMap<Address, AddressResponse>();
         CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();
+
         #endregion
 
         #region Invoice
