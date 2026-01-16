@@ -13,6 +13,7 @@ namespace BTJAlpha.Application.Features.Projects.Queries.GetAll;
 public class GetProjectQuery
     : PagedRequest, IRequest<Result<PaginatedResult<ProjectResponse>>>
 {
+    public Guid? ClientId { get;set; }
 }
 
 public class GetAllProjectQueryHandler
@@ -40,6 +41,11 @@ public class GetAllProjectQueryHandler
            .Include(x => x.Client)
            .AsNoTracking()
            .AsQueryable();
+
+            if(request.ClientId.HasValue && request.ClientId != Guid.Empty)
+            {
+                query = query.Where(x => x.ClientId == request.ClientId);
+            }
 
             // Search Logic
             if (!string.IsNullOrWhiteSpace(request.StringSearch))
