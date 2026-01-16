@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { MeetingService } from '../../../../core/services/meeting.srvice';
 import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
 import { Router } from '@angular/router';
+import { Meeting } from '../../../../core/models/client.model';
 // import { EventEmitter } from 'stream';
 
 @Component({
@@ -39,7 +40,9 @@ export class AddMeeting {
 
   // private fb = inject(FormBuilder);
   // private meetingService = inject(meetingService);
-  @Input() invoice: any | null = null;
+  @Input() meetingData: any | null = null;
+  @Input() clientId: any | null = null;
+  @Input() projectId: any | null = null;
   @Input() isEdit = false;
 
   @Output() saved = new EventEmitter<void>();
@@ -85,19 +88,19 @@ export class AddMeeting {
 
   constructor(private fb: FormBuilder) {
     this.meetingForm = this.fb.group({
-      clientId: ['', Validators.required],
-      projectId: ['', Validators.required],
+      clientId: [null],
+      projectId: [null],
       title: ['', Validators.required],
-      description: [''],
-      meetingType: ['', Validators.required],
+      meetingType: ['Client', Validators.required],
       meetingDate: ['', Validators.required],
+      suggestedFollowUpDate: ['', Validators.required],
       location: [''],
       meetingLink: [''],
+      meetingSummary: [''],
+      nextSteps: [''],
       status: ['Scheduled'],
-      notes: [''],
       participants: ['', Validators.required],
-      isFollowUpRequired: [false],
-      followUpDate: [''],
+      requiresFollowUp: [false],
     });
   }
 
@@ -133,6 +136,37 @@ export class AddMeeting {
     return this.meetingForm.controls;
   }
 
+
+
+
+ngOnChanges(changes: SimpleChanges): void {
+  if (changes['meetingData'] && this.meetingData) {
+    this.patchMeetingForm(this.meetingData);
+  }
+}
+
+patchMeetingForm(data: any) {
+  this.meetingForm.patchValue({
+    id: data.id,
+    clientId: this.clientId,
+    projectId: this.projectId,
+    title: data.title,
+    meetingType: data.meetingType,
+    meetingDate: data.meetingDate,
+    suggestedFollowUpDate:data.suggestedFollowUpDate,
+    location: data.location,
+    meetingLink: data.meetingLink,
+    meetingSummary: data.meetingSummary,
+    nextSteps: data.nextSteps,
+    status: data.status, // enum number
+    participants: data.participants,
+    requiresFollowUp: data.requiresFollowUp,
+  });
+}
+
+
+
+
   submit() {
     debugger;
     if (this.meetingForm.invalid) {
@@ -143,7 +177,26 @@ export class AddMeeting {
     this.loading = true;
 
     // Ensure hex code has # prefix before sending to API
-    let payload = { ...this.meetingForm.value } as any;
+    const val = this.meetingForm.value;
+
+const payload : Meeting = {
+  id: val.id,
+  clientId: this.clientId,
+  projectId: this.projectId,
+  title: val.title,
+  meetingDate: val.meetingDate,
+  meetingType: val.meetingType,
+  suggestedFollowUpDate: val.requiresFollowUp ? val.suggestedFollowUpDate : null,
+  location: val.location,
+  meetingLink: val.meetingLink,
+  meetingSummary: val.meetingSummary,
+  nextSteps: val.nextSteps,
+  status: val.status, // enum number
+  participants: val.participants,
+  requiresFollowUp: val.requiresFollowUp,
+};
+
+    debugger
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;
     // }

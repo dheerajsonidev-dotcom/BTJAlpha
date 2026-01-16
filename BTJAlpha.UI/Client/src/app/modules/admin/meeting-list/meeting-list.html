@@ -69,52 +69,126 @@
     </div>
   </div>
 
-  <!-- MEETING TABLE -->
-  <div class="card shadow-sm border-0 rounded-4 mb-4">
-    <div class="card-header bg-light py-3 px-4">
-      <h6 class="fw-bold text-primary mb-0">
-        <i class="bi bi-table me-2"></i> Meetings
-      </h6>
-    </div>
-
-    <div class="card-body p-0">
-      <div class="table-responsive">
-        <table class="table table-bordered mb-0">
-          <thead class="table-light">
-            <tr>
-              <th>#</th>
-              <th>Title</th>
-              <th>Client</th>
-              <th>Project</th>
-              <th>Date</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr *ngFor="let m of meetings; let i = index">
-              <td>{{ i + 1 }}</td>
-              <td>{{ m.title }}</td>
-              <td>{{ m.client }}</td>
-              <td>{{ m.project }}</td>
-              <td>{{ m.date }}</td>
-              <td>
-                <span
-                  class="badge"
-                  [ngClass]="{
-                    'bg-warning text-dark': m.status === 'Pending',
-                    'bg-success': m.status === 'Completed'
-                  }"
-                >
-                  {{ m.status }}
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Loading State -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted mt-3">Loading meetings..</p>
       </div>
-    </div>
+
+  <!-- MEETING TABLE -->
+<div *ngIf="!loading && meetings && meetings.length > 0" class="card shadow-sm border-0 rounded-4 mb-4">
+  <div class="card-header bg-light py-3 px-4">
+    <h6 class="fw-bold text-primary mb-0">
+      <i class="bi bi-table me-2"></i> Meetings
+    </h6>
   </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-bordered mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Client</th>
+            <th>Project</th>
+            <!-- <th>Date</th> -->
+            <th>Location</th>
+            <th>Participants</th>
+            <!-- <th>Status</th> -->
+            <!-- <th>Follow-up</th>
+            <th>Summary</th>
+            <th>Next Steps</th> -->
+             <th>
+                Actions
+              </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let m of meetings; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ m.title }}</td>
+
+            <td>{{ m.clientName || '-' }}</td>
+
+            <td>{{ m.projectName || '-' }}</td>
+
+            <!-- <td>{{ m.meetingDate | date: 'dd MMM yyyy' }}</td> -->
+
+            <td>{{ m.location || '-' }}</td>
+
+            <td>{{ m.participants }}</td>
+
+            <!-- <td>
+              <span
+                class="badge"
+              >
+                {{ m.status }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="badge"
+                [class.bg-success]="m.requiresFollowUp"
+                [class.bg-secondary]="!m.requiresFollowUp"
+              >
+                {{ m.requiresFollowUp ? 'Yes' : 'No' }}
+              </span>
+            </td>
+
+            <td>
+              {{ m.meetingSummary || '-' }}
+            </td>
+
+            <td>
+              {{ m.nextSteps || '-' }}
+            </td>-->
+
+             <td class="text-center pe-4">
+                <div class="btn-group btn-group-sm" role="group">
+                   <button
+                    class="btn btn-outline-primary px-3 d-inline-flex align-items-center gap-1"
+                    (click)="viewMeeting(m)"
+                  >
+                    <i class="bi bi-eye"></i>
+                    <span class="d-none d-lg-inline">View</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary px-3 d-inline-flex align-items-center gap-1"
+                    (click)="editMeeting(m)"
+                    title="View Details"
+                  >
+                    <i class="bi bi-eye"></i>
+                    <span class="d-none d-lg-inline">Edit</span>
+                  </button>
+                </div>
+              </td> 
+          </tr>
+        </tbody>
+      </table>
+    </div>
+     <!-- Empty State -->
+      <div *ngIf="!loading && (!meetings || meetings.length === 0)" class="text-center py-5">
+        <div class="mb-4">
+          <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc"></i>
+        </div>
+        <h5 class="text-muted fw-bold">No Meetings Found</h5>
+        <p class="text-muted mb-4">
+          You haven't added any meetings yet. Start by creating a new meeting.
+        </p>
+        <button class="btn btn-primary" (click)="openNew()">
+          <i class="bi bi-plus-circle me-2"></i> Create Your First Meeting
+        </button>
+      </div>
+  </div>
+</div>
+
 
   <!-- PENDING MEETINGS -->
   <div class="row">
@@ -128,13 +202,15 @@
           <input
             type="text"
             class="form-control form-control-lg fw-bold text-end"
-            [value]="pendingMeetingsCount"
             readonly
+            [value]="0"
           />
         </div>
       </div>
     </div>
   </div>
+
+
 </div>
 
 
@@ -178,8 +254,10 @@
       <div class="modal-body p-0">
         <app-add-meeting
           *ngIf="visible"
-          [invoice]="selectedInvoice"
-          [isEdit]="isEdit"
+          [meetingData]="selectedMeeting"
+          [clientId]="null"
+          [projectId]="null"
+          [isEdit]="isEdit"     
           (saved)="loadMeetings()"
           (closed)="visible = false">
         </app-add-meeting>

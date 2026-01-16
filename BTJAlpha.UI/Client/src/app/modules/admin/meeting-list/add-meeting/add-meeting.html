@@ -1,281 +1,149 @@
 <div class="px-3 py-3 invoice-form-container ">
   <form [formGroup]="meetingForm">
 
-    <!-- FORM HEADER -->
-    <div class="d-none form-header mb-5">
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <i class="bi bi-calendar-event text-primary" style="font-size: 2rem"></i>
-        <div>
-          <h4 class="fw-bold mb-0 text-dark">Add Meeting</h4>
-          <p class="text-muted mb-0">Schedule and manage meetings</p>
-        </div>
-      </div>
+   <div class="row">
+
+  <!-- TITLE -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">
+      Meeting Title <span class="text-danger">*</span>
+    </label>
+    <input
+      type="text"
+      class="form-control form-control-lg"
+      formControlName="title"
+      placeholder="Meeting title"
+    />
+  </div>
+
+  <!-- MEETING TYPE -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">
+      Meeting Type <span class="text-danger">*</span>
+    </label>
+    <select class="form-select form-select-lg" formControlName="meetingType">
+      <option value="Client">Client</option>
+      <option value="Internal">Internal</option>
+      <option value="Vendor">Vendor</option>
+      <option value="Invoice">Invoice</option>
+      <option value="Payment">Payment</option>
+      <option value="Review">Review</option>
+    </select>
+  </div>
+
+  <!-- STATUS (ENUM SAFE) -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">Status</label>
+    <select class="form-select form-select-lg" formControlName="status">
+      <option [ngValue]="0">Scheduled</option>
+      <option [ngValue]="1">Completed</option>
+      <option [ngValue]="2">Cancelled</option>
+      <option [ngValue]="3">Needs Rescheduling</option>
+    </select>
+
+  </div>
+
+  <!-- MEETING DATE -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">
+      Meeting Date <span class="text-danger">*</span>
+    </label>
+    <input
+      type="date"
+      class="form-control form-control-lg"
+      formControlName="meetingDate"
+    />
+  </div>
+
+  <!-- SUGGESTED FOLLOW UP DATE -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">Suggested Follow-Up Date</label>
+    <input
+      type="date"
+      class="form-control form-control-lg"
+      formControlName="suggestedFollowUpDate"
+    />
+  </div>
+
+  <!-- LOCATION -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">Location</label>
+    <input
+      class="form-control form-control-lg"
+      formControlName="location"
+      placeholder="Office / Online"
+    />
+  </div>
+
+  <!-- MEETING LINK -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">Meeting Link</label>
+    <input
+      class="form-control form-control-lg"
+      formControlName="meetingLink"
+      placeholder="https://meet..."
+    />
+  </div>
+
+  <!-- REQUIRES FOLLOW UP -->
+  <div class="col-md-4 mb-4 ">
+    <label class="form-label fw-bold">Requires Follow-Up</label>
+    <div class="form-check form-switch d-flex justify-content-center border rounded-3" style="padding: 10.400px 0px 10.400px 0px;">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        formControlName="requiresFollowUp"
+      />
     </div>
+  </div>
 
-    <!-- MEETING INFORMATION -->
-    <div class="mb-4">
-      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
-        <h6 class="fw-bold text-primary mb-0">
-          <i class="bi bi-info-circle me-2"></i> Meeting Information
-        </h6>
-      </div>
+  <!-- PARTICIPANTS -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold">
+      Participants <span class="text-danger">*</span>
+    </label>
+    <input
+      class="form-control form-control-lg"
+      formControlName="participants"
+      placeholder="John, Sarah, Client Team"
+    />
+  </div>
 
-      <div class="card-body px-4">
-        <div class="row">
+  <!-- DESCRIPTION -->
+  <div class="col-md-6 mb-4">
+    <label class="form-label fw-bold">Description</label>
+    <textarea
+      rows="3"
+      class="form-control form-control-lg"
+      formControlName="meetingSummary"
+      placeholder="Meeting discussion summary"
+    ></textarea>
+  </div>
 
-          <!-- CLIENT -->
-          <div class="col-md-4 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-person-check text-primary me-2"></i>
-              Select Client <span class="text-danger">*</span>
-            </label>
-            <select
-              class="form-select form-select-lg"
-              formControlName="clientId"
-              (change)="onClientChange($event)"
+  <!-- NEXT STEPS -->
+  <div class="col-md-6 mb-4">
+    <label class="form-label fw-bold">Next Steps</label>
+    <textarea
+      rows="3"
+      class="form-control"
+      formControlName="nextSteps"
+      placeholder="Action items / next steps"
+    ></textarea>
+  </div>
 
-            >
-              <option value="">Select Client...</option>
-              <option *ngFor="let c of clients" [value]="c.id">
-                {{ c.name }}
-              </option>
-            </select>
-          </div>
-
-          <!-- PROJECT -->
-          <div class="col-md-4 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-folder2-open text-primary me-2"></i>
-              Select Project <span class="text-danger">*</span>
-            </label>
-            <select
-              class="form-select form-select-lg"
-              formControlName="projectId"
-              [disabled]="!filteredProjects.length"
-            >
-              <option value="">Select Project...</option>
-              <option *ngFor="let p of filteredProjects" [value]="p.id">
-                {{ p.name }}
-              </option>
-            </select>
-          </div>
-
-           <!-- TITLE -->
-          <div class="col-md-4 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-card-text text-primary me-2"></i>
-              Meeting Title <span class="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              class="form-control form-control-lg"
-              formControlName="title"
-              placeholder="Meeting title"
-            />
-          </div>
-
-          <!-- MEETING TYPE -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-briefcase text-primary me-2"></i>
-              Meeting Type <span class="text-danger">*</span>
-            </label>
-            <select class="form-select form-select-lg" formControlName="meetingType">
-              <option value="">Select Type...</option>
-              <option>Client</option>
-              <option>Internal</option>
-              <option>Vendor</option>
-              <option>Invoice</option>
-              <option>Payment</option>
-              <option>Review</option>
-            </select>
-          </div>
-
-          <!-- Description -->
-            <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-                <i class="bi bi-card-text text-primary me-2"></i>
-                Description <span class="text-danger">*</span>
-            </label>
-
-            <textarea
-                rows="3"
-                class="form-control form-control-lg description-editor"
-                formControlName="description"
-                placeholder="Enter description..."
-            ></textarea>
-            </div>
-
-         
-
-          <!-- Meeting DATE -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-calendar2 text-primary me-2"></i>
-              Meeting Date <span class="text-danger">*</span>
-            </label>
-            <input type="date" class="form-control form-control-lg" formControlName="meetingDate" />
-          </div>
-          
-          <!-- FollowUp DATE -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-calendar2 text-primary me-2"></i>
-              FollowUp Date <span class="text-danger">*</span>
-            </label>
-            <input type="date" class="form-control form-control-lg" formControlName="followUpDate" />
-          </div>
-
-          <!-- STATUS -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-flag text-primary me-2"></i>
-              Status
-            </label>
-            <select class="form-select form-select-lg" formControlName="status">
-              <option>Scheduled</option>
-              <option>Pending</option>
-              <option>Completed</option>
-            </select>
-          </div>
-
-          <!-- LOCATION -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-geo-alt text-primary me-2"></i>
-              Location
-            </label>
-            <input class="form-control form-control-lg" formControlName="location" />
-          </div>
-
-          <!-- MEETING LINK -->
-          <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-link-45deg text-primary me-2"></i>
-              Meeting Link
-            </label>
-            <input class="form-control form-control-lg" formControlName="meetingLink" />
-          </div>
-
-          <!-- Is FollowUp Required -->
-            <div class="col-md-3 mb-4">
-              <label class="form-label fw-bold">
-                <i class="bi bi-link-45deg text-primary me-2"></i>
-                Is FollowUp Required
-              </label>
-                    <div class="border rounded-3 h-50 p-3 form-check form-switch d-flex align-items-center justify-content-center">
-                      <input
-                        type="checkbox"
-                        class="form-check-input"
-                        [formControlName]="'IsFollowUpRequired'"
-                        style="cursor: pointer"
-                      />
-                    </div>
-             </div>
-
-          <!-- PARTICIPANTS -->
-          <div class="col-md-6 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-people text-primary me-2"></i>
-              Participants <span class="text-danger">*</span>
-            </label>
-            <input class="form-control form-control-lg" formControlName="participants" />
-          </div>
-
-          <!-- NOTES -->
-          <div class="col-6 mb-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-chat-left-text text-primary me-2"></i>
-              Notes
-            </label>
-            <textarea rows="1" class="form-control" formControlName="notes"></textarea>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MEETING GRID -->
-    <div class="d-none card shadow-sm border-0 rounded-4 mb-4">
-      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
-        <h6 class="fw-bold text-primary mb-0">
-          <i class="bi bi-table me-2"></i> Meetings
-        </h6>
-      </div>
-
-      <div class="card-body p-0">
-        <div class="table-responsive">
-          <table class="table table-bordered mb-0">
-            <thead class="table-light">
-              <tr>
-                <th>#</th>
-                <th>Title</th>
-                <th>Client</th>
-                <th>Project</th>
-                <th>Type</th>
-                <th>Date</th>
-                <th>Status</th>
-                <th>Participants</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let m of meetings; let i = index">
-                <td>{{ i + 1 }}</td>
-                <td>{{ m.title }}</td>
-                <td>{{ m.client }}</td>
-                <td>{{ m.project }}</td>
-                <td>{{ m.meetingType }}</td>
-                <td>{{ m.meetingDate | date: 'dd MMM yyyy' }}</td>
-                <td>
-                  <span
-                    class="badge"
-                    [ngClass]="{
-                      'bg-warning text-dark': m.status === 'Pending',
-                      'bg-primary': m.status === 'Scheduled',
-                      'bg-success': m.status === 'Completed'
-                    }"
-                  >
-                    {{ m.status }}
-                  </span>
-                </td>
-                <td>{{ m.participants }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUMMARY -->
-    <div class="d-none row mb-4">
-      <div class="col-md-6 ms-auto">
-        <div class="card shadow-sm border-0 rounded-4 bg-light">
-          <div class="card-body p-4">
-            <label class="form-label fw-bold">
-              <i class="bi bi-clock-history text-primary me-2"></i>
-              Pending Meetings
-            </label>
-            <input
-              type="text"
-              class="form-control form-control-lg text-end fw-bold"
-              [value]="pendingMeetingsCount"
-              readonly
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ACTIONS -->
+  <!-- ACTIONS -->
     <div class="d-flex gap-3 justify-content-end">
       <button type="button" class="btn btn-light border px-5" (click)="meetingForm.reset()">
         <i class="bi bi-arrow-clockwise me-2"></i>
-        Reset
-      </button>
-      <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
-        <i class="bi bi-check-circle me-2"></i>
-        Save Meeting
-      </button>
-    </div>
+          Reset
+       </button> 
+       <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
+          <i class="bi bi-check-circle me-2"></i> 
+          Save Meeting
+        </button>
+     </div>
+
+</div>
 
   </form>
 </div>

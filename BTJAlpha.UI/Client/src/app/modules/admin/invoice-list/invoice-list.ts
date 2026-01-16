@@ -180,4 +180,8 @@ export class InvoiceList {
       return total + price;
     }, 0);
   }
+
+  viewInvoice(invoice: any) {
+    console.log('View invoice:', invoice);
+  }
 }
