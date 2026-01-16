@@ -32,7 +32,7 @@ interface Project {
 export class ClientProjectDetail {
   visible = false;
   isEdit = false;
-  selectedInvoice!: any;
+  selectedProject!: any;
 
   clientService = inject(ClientService);
   projectService = inject(ProjectService);
@@ -158,7 +158,7 @@ export class ClientProjectDetail {
    */
   editClient(invoice: any): void {
     this.isEdit = true;
-    this.selectedInvoice = { ...invoice };
+    this.selectedProject = { ...invoice };
     this.visible = true;
   }
   /**
@@ -178,6 +178,7 @@ export class ClientProjectDetail {
       next: (res) => {
         debugger;
         if (res.succeeded) {
+          // this.client = this.clients.find((c) => c.id === this.clientId)!;
           this.projects = res.data.data;
           // this.client = this.clients.find((c) => c.id === this.clientId)!;
           // this.totalRecords = res.totalRecords;

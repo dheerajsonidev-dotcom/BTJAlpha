@@ -31,5 +31,5 @@ export interface Project {
   estimatedCompletionDate?: string | null;
   totalContractValue: number;           // decimal → number
   billingType: BillingType;             // enum
-  clientId: string;                     // Guid → string
+  clientId?: string | null;                     // Guid → string
 }

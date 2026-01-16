@@ -1,10 +1,26 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, Input, Output, EventEmitter, inject, SimpleChanges } from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ProjectService } from '../../../../../core/services/project.service';
 import { Project } from '../../../../../core/models/admin.model';
+
+export function futureDateValidator(
+  control: AbstractControl
+): ValidationErrors | null {
+  if (!control.value) {
+    return null; // let required validator handle empty
+  }
+
+  const selectedDate = new Date(control.value);
+  const today = new Date();
+
+  // Remove time part for accurate comparison
+  today.setHours(0, 0, 0, 0);
+
+  return selectedDate > today ? null : { notFutureDate: true };
+};
 
 @Component({
   selector: 'app-add-project',
@@ -17,7 +33,8 @@ export class AddProject {
   private projectService = inject(ProjectService);
   private toast = inject(MessageService);
 
-  @Input() invoice: any | null = null;
+  @Input() projectData: any | null = null;
+  @Input() clientId: any | null = null;
   @Input() isEdit = false;
   loading = false;
 
@@ -27,39 +44,46 @@ export class AddProject {
   constructor(private fb: FormBuilder) {
     this.projectForm = this.fb.group({
       id: [null],
+      clientId: [null],
       name: ['', Validators.required],
       billingType: ['', Validators.required],
       totalContractValue: ['', Validators.required],
       startDate: ['', Validators.required],
-      estimatedCompletionDate: ['', Validators.required],
+      estimatedCompletionDate: ['',
+        [Validators.required, futureDateValidator], // ✅ FIX
+     ],
       description: [''],
     });
   }
 
-  // submit() {
-  //   if (this.projectForm.invalid) {
-  //     this.projectForm.markAllAsTouched();
-  //     return;
-  //   }
 
-  // console.log('Project payload:', this.projectForm.value);
 
   reset() {
     this.projectForm.reset();
   }
 
-  saveClient() {
-    if (this.projectForm.invalid) {
-      this.projectForm.markAllAsTouched();
-      return;
-    }
-
-    console.log('Client Details:', this.projectForm.value);
-    alert('Client details saved successfully!');
-  }
-
   get f() {
     return this.projectForm.controls;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['projectData'] && this.projectData) {
+      this.patchForm(this.projectData);
+    }
+  }
+
+  patchForm(data: any) {
+    debugger
+    this.projectForm.patchValue({
+      id: data.id,
+      clientId: this.clientId,
+      name: data.name,
+      billingType: data.billingType,
+      totalContractValue: data.totalContractValue,
+      startDate: data.startDate,
+      estimatedCompletionDate: data.estimatedCompletionDate,
+      description: data.description,
+    });
   }
 
   submit() {
@@ -70,9 +94,20 @@ export class AddProject {
     }
 
     this.loading = true;
-
-    // Ensure hex code has # prefix before sending to API
-    let payload = { ...this.projectForm.value } as Project;
+    const val = this.projectForm.value;
+    
+   // Mapping UI to C# Request Model (Wrapping address in a List)
+    const payload: Project = {
+      id: this.isEdit ? val.id : null,
+      clientId: this.clientId ,
+      name: val.name,
+      billingType: val.billingType ?? null,
+      totalContractValue: val.totalContractValue ?? null,
+      startDate: val.startDate ?? null,
+      estimatedCompletionDate: val.estimatedCompletionDate ?? null,
+      description: val.description ?? null,
+    };
+    // let payload = { ...this.projectForm.value } as Project;
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;
     // }

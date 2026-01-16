@@ -50,7 +50,7 @@ export class AddClient implements OnChanges {
   });
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['clientData'] && this.clientData) {
+    if (changes['clientData'] && this.clientData && this.isEdit) {
       this.patchForm(this.clientData);
     }
   }

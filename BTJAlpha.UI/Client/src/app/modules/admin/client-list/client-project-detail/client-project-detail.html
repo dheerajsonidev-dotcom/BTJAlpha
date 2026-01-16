@@ -131,7 +131,8 @@
       <div class="modal-body p-0">
         <app-add-project
           *ngIf="visible"
-          [invoice]="selectedInvoice"
+          [projectData]="selectedProject"
+          [clientId]="clientId"
           [isEdit]="isEdit"
           (saved)="loadClients()"
           (closed)="visible = false">

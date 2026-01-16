@@ -40,6 +40,8 @@ public class EntitiesProfile : Profile
             .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => src.Client.Name))
             .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
             .ForMember(dest => dest.BillingType, opt => opt.MapFrom(src => src.BillingType.ToString()));
+
+        CreateMap<PaginatedResult<Project>, PaginatedResult<ProjectResponse>>();
         #endregion
 
         #region Client

@@ -62,10 +62,27 @@
           class="form-control form-control-lg"
           formControlName="estimatedCompletionDate"
         />
+
+      <!-- ESTIMATED COMPLETION DATE ERROR -->
+      <div
+        *ngIf="
+          projectForm.get('estimatedCompletionDate')?.touched &&
+          projectForm.get('estimatedCompletionDate')?.errors
+        "
+        class="text-danger small mt-1"
+      >
+        <div *ngIf="projectForm.get('estimatedCompletionDate')?.errors?.['required']">
+          Estimated completion date is required
+        </div>
+
+        <div *ngIf="projectForm.get('estimatedCompletionDate')?.errors?.['notFutureDate']">
+          Estimated completion date must be greater than today
+        </div>
       </div>
+  </div>
 
       <!-- BILLING TYPE -->
-      <div class="col-md-3 mb-4">
+      <div class="col-md-4 mb-4">
         <label class="form-label fw-bold">
           <i class="bi bi-receipt text-primary me-2"></i>
           Billing Type <span class="text-danger">*</span>
@@ -82,7 +99,7 @@
       </div>
 
       <!-- TOTAL CONTRACT VALUE -->
-      <div class="col-md-3 mb-4">
+      <div class="col-md-4 mb-4">
         <label class="form-label fw-bold">
           <i class="bi bi-currency-rupee text-primary me-2"></i>
           Contract Value <span class="text-danger">*</span>
@@ -112,7 +129,7 @@
       </div> -->
 
       <!-- DESCRIPTION -->
-      <div class="col-6 mb-4">
+      <div class="col-4 mb-4">
         <label class="form-label fw-bold">
           <i class="bi bi-card-text text-primary me-2"></i>
           Description
