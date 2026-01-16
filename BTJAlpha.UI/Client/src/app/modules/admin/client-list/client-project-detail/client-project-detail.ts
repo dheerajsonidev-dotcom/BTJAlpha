@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { MessageService } from 'primeng/api';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AddProject } from './add-project/add-project';
 import { ClientService } from '../../../../core/services/client.service';
 import { ProjectService } from '../../../../core/services/project.service';
@@ -33,6 +33,8 @@ export class ClientProjectDetail {
   visible = false;
   isEdit = false;
   selectedProject!: any;
+router=inject(Router);
+
 
   clientService = inject(ClientService);
   projectService = inject(ProjectService);
@@ -44,6 +46,7 @@ export class ClientProjectDetail {
   pagingRequest: PagingRequestModel = {
     pageNumber: 1,
     pageSize: 10,
+    clientId:null,
   };
   projects: any[] = [];
   clients: any[] = [];
@@ -51,70 +54,36 @@ export class ClientProjectDetail {
 
   loading = true;
 
-  /** ---------------- CLIENT DATA ---------------- */
-  // clients: Client[] = [
-  //   {
-  //     id: 1,
-  //     company: 'ABC Company',
-  //     address: 'Street 12, New York, USA',
-  //     email: 'client@abc.com',
-  //   },
-  //   {
-  //     id: 2,
-  //     company: 'XYZ Seller',
-  //     address: 'Market Road, London, UK',
-  //     email: 'xyz@seller.com',
-  //   },
-  // ];
 
-  /** ---------------- PROJECT DATA ---------------- */
-  // projects: Project[] = [
-  //   {
-  //     id: 1,
-  //     clientId: 1,
-  //     name: 'Website Development',
-  //     description: 'Corporate website with admin panel',
-  //     price: 1200,
-  //   },
-  //   {
-  //     id: 2,
-  //     clientId: 1,
-  //     name: 'SEO Optimization',
-  //     description: 'Google ranking & performance improvement',
-  //     price: 600,
-  //   },
-  // ];
-
-  /** Selected client (normally from route param) */
-  selectedClientId = 1;
 
   ngOnInit() {
     debugger;
-    this.selectedClient;
+    // this.selectedClient;
     this.clientId = this.route.snapshot.paramMap.get('clientId');
+    this.pagingRequest.clientId = this.clientId;
     this.loadClients();
     this.loadProjects();
   }
-  get selectedClient(): Client | undefined {
-    debugger;
-    return this.clients.find((c) => c.id === this.selectedClientId);
-  }
+  // get selectedClient(): Client | undefined {
+  //   debugger;
+  //   return this.clients.find((c) => c.id === this.selectedClientId);
+  // }
 
-  get clientProjects(): Project[] {
-    return this.projects.filter((p) => p.clientId === this.selectedClientId);
-  }
+  // get clientProjects(): Project[] {
+  //   return this.projects.filter((p) => p.clientId === this.selectedClientId);
+  // }
 
-  addProject() {
-    alert('Add Project clicked');
-  }
+  // addProject() {
+  //   alert('Add Project clicked');
+  // }
 
-  viewProject(project: Project) {
-    console.log('View project:', project);
-  }
+  // viewProject(project: Project) {
+  //   console.log('View project:', project);
+  // }
 
-  deleteProject(project: Project) {
-    console.log('Delete project:', project);
-  }
+  // deleteProject(project: Project) {
+  //   console.log('Delete project:', project);
+  // }
 
   /**
    * Load clients from API with pagination
@@ -156,9 +125,9 @@ export class ClientProjectDetail {
   /**
    * Open drawer for edit
    */
-  editClient(invoice: any): void {
+  editProject(project: any): void {
     this.isEdit = true;
-    this.selectedProject = { ...invoice };
+    this.selectedProject = { ...project };
     this.visible = true;
   }
   /**
@@ -195,5 +164,15 @@ export class ClientProjectDetail {
         });
       },
     });
+  }
+
+  viewProject(project: any) {
+    debugger;
+      this.router.navigate(
+    ['/admin/view-project', project.id],
+    {
+      state: { project }
+    }
+  );
   }
 }

@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { PagingRequestModel } from '../models/PagingRequestModel.models';
-import { Project } from '../models/admin.model';
+import { Project } from '../models/client.model';
 // import { environment } from '../../../../environments/environment';
 // import { PagingRequestModel } from '../../models/PagingRequestModel.models';
 // import { Color } from '@core/models/product.model';
@@ -26,6 +26,7 @@ export class ProjectService {
   }
 
   update(project: Project): Observable<void> {
+    debugger
     return this.http.put<void>(`${this.baseUrl}/update/${project.id}`, project);
   }
 

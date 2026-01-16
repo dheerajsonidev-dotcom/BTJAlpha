@@ -4,7 +4,7 @@ import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validatio
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ProjectService } from '../../../../../core/services/project.service';
-import { Project } from '../../../../../core/models/admin.model';
+import { Project } from '../../../../../core/models/client.model';
 
 export function futureDateValidator(
   control: AbstractControl
@@ -67,7 +67,7 @@ export class AddProject {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['projectData'] && this.projectData) {
+    if (changes['projectData'] && this.projectData && this.isEdit) {
       this.patchForm(this.projectData);
     }
   }
@@ -78,13 +78,29 @@ export class AddProject {
       id: data.id,
       clientId: this.clientId,
       name: data.name,
-      billingType: data.billingType,
+      billingType: this.mapBillingType(data.billingType),
       totalContractValue: data.totalContractValue,
-      startDate: data.startDate,
-      estimatedCompletionDate: data.estimatedCompletionDate,
+      startDate: this.toDateInput(data.startDate),
+      estimatedCompletionDate: this.toDateInput(data.estimatedCompletionDate),
       description: data.description,
     });
+  };
+
+  mapBillingType(value: string): number | null {
+  switch (value) {
+    case 'Fixed': return 0;
+    case 'TermBased': return 1;
+    case 'Hourly': return 2;
+    default: return null;
   }
+};
+
+toDateInput(value: string | null): string | null {
+  if (!value) return null;
+  return value.split('T')[0]; // "2026-01-30"
+};
+
+
 
   submit() {
     debugger;
@@ -107,6 +123,8 @@ export class AddProject {
       estimatedCompletionDate: val.estimatedCompletionDate ?? null,
       description: val.description ?? null,
     };
+
+    debugger
     // let payload = { ...this.projectForm.value } as Project;
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;

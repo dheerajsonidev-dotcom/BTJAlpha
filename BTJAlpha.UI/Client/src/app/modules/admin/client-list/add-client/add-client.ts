@@ -12,7 +12,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ClientService } from '../../../../core/services/client.service';
-import { Client } from '../../../../core/models/admin.model';
+import { Client } from '../../../../core/models/client.model';
 
 @Component({
   selector: 'app-add-client',

@@ -5,6 +5,7 @@ export interface PagingRequestModel  {
     stringSearch?: string;
     sortOrder?: string;
     sortColumn?: string;
+    clientId?: string | null;
 }
 
 export interface PagingResponseModel {
