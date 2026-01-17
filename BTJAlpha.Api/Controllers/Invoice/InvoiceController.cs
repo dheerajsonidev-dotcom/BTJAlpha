@@ -1,8 +1,10 @@
 ﻿using BTJAlpha.Api.Controllers;
 using BTJAlpha.Application.Features.Invoices.Command.Create;
 using BTJAlpha.Application.Features.Invoices.Command.Delete;
+using BTJAlpha.Application.Features.Invoices.Command.Download;
 using BTJAlpha.Application.Features.Invoices.Command.Update;
 using BTJAlpha.Application.Features.Invoices.Queries.GetAll;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static BTJAlpha.Shared.Constants.Common.ApplicationConstants;
@@ -41,5 +43,20 @@ public class InvoiceController : BaseApiController<InvoiceController>
     //{
     //    return Ok(await _mediator.Send(new DeleteInvoiceCommand { Id = id }));
     //}
+
+    [HttpPost("download")]
+    public async Task<IActionResult> Download([FromBody] DownloadInvoiceCommand command)
+    {
+        var result = await _mediator.Send(command);
+
+        if (!result.Succeeded)
+            return BadRequest(result.Messages);
+
+        return File(
+            result.Data,
+            "application/pdf",
+            $"Invoice_{DateTime.Now:yyyyMMdd}.pdf"
+        );
+    }
 
 }
