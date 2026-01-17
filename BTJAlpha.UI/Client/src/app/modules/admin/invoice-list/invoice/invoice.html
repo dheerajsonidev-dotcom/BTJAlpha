@@ -27,13 +27,13 @@
             </label>
             <select
               class="form-select form-select-lg"
-              formControlName="name"
+              formControlName="clientId"
               [class.is-invalid]="
-                invoiceForm.get('name')?.invalid && invoiceForm.get('name')?.touched
+                invoiceForm.get('clientId')?.invalid && invoiceForm.get('clientId')?.touched
               "
             >
               <option value="">Select Client...</option>
-              <option *ngFor="let client of clients1" [value]="client.companyName">
+              <option *ngFor="let client of clients1" [value]="client.id">
                 {{ client.name }}
               </option>
             </select>
@@ -49,6 +49,33 @@
 
           <div class="col-md-4 mb-4">
             <label class="form-label fw-bold text-dark mb-2">
+              <i class="bi bi-person-check text-primary me-2"></i>
+              Select Project <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select form-select-lg"
+              formControlName="projectId"
+              [class.is-invalid]="
+                invoiceForm.get('projectId')?.invalid && invoiceForm.get('projectId')?.touched
+              "
+            >
+              <option value="">Select Project...</option>
+              <option *ngFor="let project of projects" [value]="project.id">
+                {{ project.name }}
+              </option>
+            </select>
+            <small
+              class="text-danger d-block mt-2"
+              *ngIf="
+                invoiceForm.get('projectId')?.touched && invoiceForm.get('projectId')?.invalid
+              "
+            >
+              <i class="bi bi-exclamation-circle me-1"></i> Project is required
+            </small>
+          </div>
+
+          <!-- <div class="col-md-4 mb-4">
+            <label class="form-label fw-bold text-dark mb-2">
               <i class="bi bi-hash text-primary me-2"></i>
               Invoice Number
             </label>
@@ -58,14 +85,14 @@
               formControlName="service"
               placeholder="Enter Invoice Number"
             />
-          </div>
+          </div> -->
 
           <div class="col-md-4 mb-4">
             <label class="form-label fw-bold text-dark mb-2">
               <i class="bi bi-calendar2 text-primary me-2"></i>
               Invoice Date
             </label>
-            <input type="date" class="form-control form-control-lg" formControlName="date" />
+            <input type="date" class="form-control form-control-lg" formControlName="issueDate" />
           </div>
         </div>
       </div>
@@ -82,14 +109,14 @@
             <thead class="table-light">
               <tr>
                 <th class="text-center" style="width: 40px">#</th>
-                <th>Project Name</th>
-                <th>Project Details</th>
-                <th class="text-end">Price</th>
-                <th class="text-center" style="width: 80px">Active</th>
+                <th>Service Name</th>
+                <th>Service Detail</th>
+                <th class="text-end">Cost</th>
+                <!-- <th class="text-center" style="width: 80px">Active</th> -->
                 <th class="text-center" style="width: 60px">Action</th>
               </tr>
             </thead>
-            <tbody formArrayName="items">
+            <tbody formArrayName="invoiceItems">
               <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
                 <td class="text-center align-middle">
                   <span class="badge bg-primary">{{ i + 1 }}</span>
@@ -99,7 +126,7 @@
                     type="text"
                     class="form-control form-control-sm"
                     formControlName="service"
-                    placeholder="Project name"
+                    placeholder="Service name"
                   />
                 </td>
                 <td>
@@ -107,7 +134,7 @@
                     rows="1"
                     class="form-control form-control-sm"
                     formControlName="detail"
-                    placeholder="Project details"
+                    placeholder="Service detail"
                   >
                   </textarea>
                 </td>
@@ -116,11 +143,11 @@
                     type="number"
                     class="form-control form-control-sm text-end"
                     formControlName="cost"
-                    placeholder="0.00"
-                    step="0.01"
+                    placeholder="0"
+                    step="1"
                   />
-                </td>
-                <td class="text-center align-middle">
+                <!-- </td> -->
+                <!-- <td class="text-center align-middle"> -->
                   <div class="form-check form-switch d-flex justify-content-center">
                     <!-- <input
                       type="checkbox"
@@ -128,11 +155,11 @@
                       [formControlName]="'isActive'"
                       style="cursor: pointer"
                     /> -->
-                    <input
+                    <!-- <input
                       type="checkbox"
                        class="form-check-input"
                       style="cursor: pointer"
-                    />
+                    /> -->
                   </div>
                 </td>
                 <td class="text-center align-middle">

@@ -14,6 +14,7 @@ public class GetAllMeetingsQuery
     : PagedRequest, IRequest<Result<PaginatedResult<MeetingResponse>>>
 {
     public Guid? ClientId { get; set; }
+    public Guid? ProjectId { get; set; }
     public string? Status { get; set; }
 }
 
@@ -58,6 +59,9 @@ public class GetAllMeetingsQueryHandler
             // 2. FILTER: Specific Client or Status
             if (request.ClientId.HasValue && request.ClientId != Guid.Empty)
                 query = query.Where(x => x.ClientId == request.ClientId);
+
+            if (request.ProjectId.HasValue && request.ProjectId != Guid.Empty)
+                query = query.Where(x => x.ProjectId == request.ProjectId);
 
             if (!string.IsNullOrEmpty(request.Status))
                 query = query.Where(x => x.Status.ToString() == request.Status);

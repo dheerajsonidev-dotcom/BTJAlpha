@@ -77,6 +77,10 @@ public class EntitiesProfile : Profile
             .ForMember(dest => dest.Items, opt => opt.Ignore()) // Handled manually by sync logic
             .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()); // Prevent changing INV number
 
+
+        CreateMap<Invoice, InvoiceResponse>();
+        CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
+
         CreateMap<InvoiceItemRequest, InvoiceItem>()
             .ForMember(dest => dest.Id, opt => opt.Ignore());
 
@@ -99,6 +103,9 @@ public class EntitiesProfile : Profile
     .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => src.Client != null ? src.Client.Name : string.Empty))
     .ForMember(dest => dest.ProjectName, opt => opt.MapFrom(src => src.Project != null ? src.Project.Name : string.Empty))
     .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()));
+
+
+        CreateMap<PaginatedResult<Meeting>, PaginatedResult<MeetingResponse>>();
         #endregion
     }
 }

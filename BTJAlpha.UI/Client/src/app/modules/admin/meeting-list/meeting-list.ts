@@ -12,6 +12,7 @@ import { AddClient } from '../client-list/add-client/add-client';
 import { AddMeeting } from './add-meeting/add-meeting';
 import { ClientService } from '../../../core/services/client.service';
 import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
+import { MeetingService } from '../../../core/services/meeting.srvice';
 
 @Component({
   selector: 'app-meeting-list',
@@ -36,15 +37,17 @@ export class MeetingList {
   // Drawer state
   visible = false;
   isEdit = false;
-  selectedInvoice!: any;
+  selectedMeeting!: any;
 
   loading = false;
   clientSerivce = inject(ClientService);
+  meetingSerivce = inject(MeetingService);
   private cdr = inject(ChangeDetectorRef);
   // private confirm = inject(ConfirmationService);
   private toast = inject(MessageService);
   private router = inject(Router);
   clients: any;
+  meetings: any;
 
   // Pagination
   pageIndex = 0;
@@ -77,29 +80,30 @@ export class MeetingList {
   }
 
   // ---------------- MEETINGS ----------------
-  meetings = [
-    {
-      title: 'Requirement Discussion',
-      client: 'ABC Company',
-      project: 'Invoice System',
-      date: '2026-01-15',
-      status: 'Pending',
-    },
-    {
-      title: 'UI Review',
-      client: 'XYZ Seller',
-      project: 'E-commerce App',
-      date: '2026-01-10',
-      status: 'Completed',
-    },
-  ];
+  // meetings = [
+  //   {
+  //     title: 'Requirement Discussion',
+  //     client: 'ABC Company',
+  //     project: 'Invoice System',
+  //     date: '2026-01-15',
+  //     status: 'Pending',
+  //   },
+  //   {
+  //     title: 'UI Review',
+  //     client: 'XYZ Seller',
+  //     project: 'E-commerce App',
+  //     date: '2026-01-10',
+  //     status: 'Completed',
+  //   },
+  // ];
 
-  get pendingMeetingsCount(): number {
-    return this.meetings.filter((m) => m.status === 'Pending').length;
-  }
+  // get pendingMeetingsCount(): number {
+  //   return this.meetings.filter((m) => m.status === 'Pending').length;
+  // }
 
   ngOnInit() {
     this.loadClients();
+    this.loadMeetings();
   }
   /**
    * Load clients from API with pagination
@@ -134,21 +138,14 @@ export class MeetingList {
   openNew(): void {
     debugger;
     this.isEdit = false;
-    // this.selectedInvoice = {
-    //   id: 0,
-    //   uid: '',
-    //   name: '',
-    //   hexCode: '#000000',
-    //   isActive: true,
-    // };
     this.visible = true;
   }
   /**
    * Open drawer for edit
    */
-  editClient(invoice: any): void {
+  editMeeting(invoice: any): void {
     this.isEdit = true;
-    this.selectedInvoice = { ...invoice };
+    this.selectedMeeting = { ...invoice };
     this.visible = true;
   }
   /**
@@ -158,5 +155,32 @@ export class MeetingList {
     this.visible = false;
     // this.loadMeetings();
   }
-  loadMeetings() {}
+  loadMeetings() {
+        this.loading = true;
+
+    this.meetingSerivce.getAll(this.pagingRequest).subscribe({
+      next: (res) => {
+        debugger;
+        if (res.succeeded) {
+          this.meetings = res.data.data;
+          this.totalRecords = res.totalRecords;
+        }
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loading = false;
+        this.toast.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to load colors',
+        });
+      },
+    });
+  }
+  viewMeeting(meeting: any): void {
+    this.router.navigate(['/admin/view-meetings', meeting.id], {
+      state: { meeting }
+    });
+  };
 }

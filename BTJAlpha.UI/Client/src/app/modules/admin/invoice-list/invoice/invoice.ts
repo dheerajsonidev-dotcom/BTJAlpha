@@ -16,6 +16,8 @@ import { Router } from '@angular/router';
 import { ClientService } from '../../../../core/services/client.service';
 import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
 import { InvoiceService } from '../../../../core/services/invoice.service';
+import { InvoiceModel } from '../../../../core/models/client.model';
+import { ProjectService } from '../../../../core/services/project.service';
 
 @Component({
   selector: 'app-invoice',
@@ -30,11 +32,13 @@ import { InvoiceService } from '../../../../core/services/invoice.service';
 export class Invoice {
   // invoiceForm!: FormGroup;
   clientSerivce = inject(ClientService);
+  projectSerivce = inject(ProjectService);
   private cdr = inject(ChangeDetectorRef);
   private confirm = inject(ConfirmationService);
   private toast = inject(MessageService);
   private router = inject(Router);
   clients1: any;
+  projects: any;
 
   // Pagination
   pageIndex = 0;
@@ -58,55 +62,59 @@ export class Invoice {
   loading = false;
   // lastInvoiceNo:any;
 
-  invoiceForm = this.fb.group({
-    // id: [0],
-    name: ['', Validators.required],
+
+
+invoiceForm = this.fb.group({
+  id: [null as string | null],
+  clientId: [null as string | null],
+  projectId: [null as string | null],
+
+  issueDate: [null as Date | null, Validators.required],
+  dueDate: [new Date(0) as Date | null],
+
+  invoiceItems: this.fb.array<FormGroup>([
+    this.createItem()
+  ])
+});
+
+createItem(): FormGroup {
+  return this.fb.group({
+    id: [null],
     service: ['', Validators.required],
-    date: ['00/00/0000', Validators.required],
-    items: this.fb.array([this.createItem()]),
+    detail: ['', Validators.required],
+    cost: [0, [Validators.required, Validators.min(0)]],
   });
+}
+
+
   // today:any;
   // date:any;
   ngOnInit(): void {
-    // this.createItem();
-    //  this.today = new Date();
-    //  this.date = new Date();
-    // dueDate.setDate(today.getDate() + 15);
-
-    // this.lastInvoiceNo = Number(localStorage.getItem('invoiceNo')) || 12344;
-    // this.newInvoiceNo = this.lastInvoiceNo + 1;
-    // localStorage.setItem('invoiceNo', newInvoiceNo.toString());
-
-    // this.invoiceForm = this.fb.group({
-    //   invoiceNo: [{ value: newInvoiceNo, disabled: true }],
-    //   invoiceDate: [this.formatDate(today), Validators.required],
-    //   // dueDate: [this.formatDate(dueDate), Validators.required],
-    //   items: this.fb.array([this.createItem()]),
-    // });
+   
     this.loadClients();
-  }
+    // 🔥 Listen when client changes
+  this.invoiceForm.get('clientId')?.valueChanges.subscribe((clientId) => {
+    if (clientId) {
+      // reset project when client changes
+      this.invoiceForm.patchValue({ projectId: null });
+
+      this.loadProjects();
+    } else {
+      this.projects = [];
+    }
+  });
+  };
 
   get items(): FormArray {
-    return this.invoiceForm.get('items') as FormArray;
+    return this.invoiceForm.get('invoiceItems') as FormArray;
   }
 
-  clients = [
-    { id: 1, companyName: 'ABC Company' },
-    { id: 2, companyName: 'XYZ Seller' },
-    { id: 3, companyName: 'Global Tech' },
-  ];
+  // clients = [
+  //   { id: 1, companyName: 'ABC Company' },
+  //   { id: 2, companyName: 'XYZ Seller' },
+  //   { id: 3, companyName: 'Global Tech' },
+  // ];
 
-  createItem(): FormGroup {
-    return this.fb.group({
-      service: ['', Validators.required],
-      detail: ['', Validators.required],
-      // clientName: ['', Validators.required],
-      // qty: [1, Validators.required],
-      cost: ['', Validators.required],
-      // subtotal: [{ value: 0, disabled: true }],
-      // isActive: [false],
-    });
-  }
 
   addItem() {
     this.items.push(this.createItem());
@@ -116,27 +124,47 @@ export class Invoice {
     this.items.removeAt(index);
   }
 
-  // calculateSubtotal(index: number) {
-  //   const item = this.items.at(index);
-  //   const qty = item.get('qty')?.value;
-  //   const rate = item.get('rate')?.value;
-  //   item.get('subtotal')?.setValue(qty * rate);
-  // }
-
-  // formatDate(): string {
-  //   return this.date.toISOString().split('T')[0];
-  // }
-  //  invoiceNumber(): string {
-  //   return this.lastInvoiceNo;
-  // }
-
-  // submit() {
-  //   console.log(this.invoiceForm.getRawValue());
-  // }
 
   get f() {
     return this.invoiceForm.controls;
   }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    debugger
+  if (changes['invoice'] && this.invoice) {
+    this.patchInvoiceForm(this.invoice);
+
+  }
+  debugger
+}
+
+patchInvoiceForm(data: InvoiceModel) {
+  // Patch main invoice fields
+  this.invoiceForm.patchValue({
+    id: this.isEdit ? data.id : null,
+    clientId: data.clientId ?? null,
+    projectId: data.projectId ?? null,
+    issueDate: data.issueDate ? new Date(data.issueDate) : null,
+    dueDate: data.dueDate ? new Date(data.dueDate) : null
+  });
+
+  // ✅ CLEAR existing FormArray items first
+  this.items.clear();
+
+  // ✅ PUSH into FormArray (NOT into this.invoice)
+  data.items?.forEach(item => {
+    this.items.push(
+      this.fb.group({
+        id: [item.id ?? null],
+        service: [item.service, Validators.required],
+        detail: [item.detail, Validators.required],
+        cost: [item.cost, [Validators.required, Validators.min(0)]],
+      })
+    );
+  });
+}
+
+
 
   submit() {
     debugger;
@@ -148,7 +176,32 @@ export class Invoice {
     this.loading = true;
 
     // Ensure hex code has # prefix before sending to API
-    let payload = { ...this.invoiceForm.value } as any;
+    this.loading = true;
+
+  const val = this.invoiceForm.value;
+
+  const payload: InvoiceModel = {
+    clientId: val.clientId,
+    projectId: val.projectId,
+
+    // ✅ Convert Date → ISO string (MANDATORY)
+    issueDate: val.issueDate
+      ? new Date(val.issueDate).toISOString()
+      : '',
+
+    dueDate: val.dueDate
+      ? new Date(val.dueDate).toISOString()
+      : null,
+
+    items: val.invoiceItems?.map((item: any) => ({
+      id: item.id ?? null,
+      service: item.service,
+      detail: item.detail,
+      cost: Number(item.cost)
+    }))
+  };
+  debugger
+
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;
     // }
@@ -210,4 +263,34 @@ export class Invoice {
       },
     });
   }
+
+  /**
+   * Load projects from API with pagination
+   */
+  loadProjects(): void {
+    debugger
+    this.loading = true;
+    this.pagingRequest.clientId = this.invoiceForm.value.clientId;
+    this.projectSerivce.getAll(this.pagingRequest).subscribe({
+      next: (res) => {
+        debugger;
+        if (res.succeeded) {
+          this.projects = res.data.data;
+          this.totalRecords = res.totalRecords;
+          debugger
+        }
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loading = false;
+        this.toast.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to load colors',
+        });
+      },
+    });
+  }
+
 }

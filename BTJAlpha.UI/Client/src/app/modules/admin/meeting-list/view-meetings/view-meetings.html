@@ -1,0 +1,146 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-people-fill text-primary fs-5"></i>
+      <h6 class="fw-bold text-primary mb-0">Meeting Information</h6>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="text-muted mt-3">Loading meeting details...</p>
+    </div>
+
+    <!-- VIEW MODE -->
+    <div *ngIf="!loading && meeting" class="row g-4">
+
+      <!-- TITLE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-card-heading text-primary me-2"></i>
+          Title
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.title }}
+        </div>
+      </div>
+
+      <!-- MEETING DATE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar-event text-primary me-2"></i>
+          Meeting Date
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.meetingDate | date:'dd-MM-yyyy, hh:mm a' }}
+        </div>
+      </div>
+
+      <!-- LOCATION -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-geo-alt text-primary me-2"></i>
+          Location
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.location || '-' }}
+        </div>
+      </div>
+
+      <!-- CLIENT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-building text-primary me-2"></i>
+          Client
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.clientName || '-' }}
+        </div>
+      </div>
+
+      <!-- PROJECT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-folder text-primary me-2"></i>
+          Project
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.projectName || '-' }}
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-flag text-primary me-2"></i>
+          Status
+        </label>
+        <div>
+          <span
+            class="badge px-3 py-2"
+            [ngClass]="{
+              'bg-success': meeting.status === 'Completed',
+              'bg-warning text-dark': meeting.status === 'Pending',
+              'bg-info': meeting.status === 'Scheduled',
+              'bg-secondary': meeting.status === 'Cancelled'
+            }"
+          >
+            {{ meeting.status }}
+          </span>
+        </div>
+      </div>
+
+      <!-- PARTICIPANTS -->
+      <div class="col-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person-lines-fill text-primary me-2"></i>
+          Participants
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.participants }}
+        </div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="col-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-journal-text text-primary me-2"></i>
+          Description
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.meetingSummary || '-' }}
+        </div>
+      </div>
+
+      <!-- NEXT STEPS -->
+      <div class="col-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-arrow-right-circle text-primary me-2"></i>
+          Next Steps
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ meeting.nextSteps || '-' }}
+        </div>
+      </div>
+
+      <!-- FOLLOW UP -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-bell text-primary me-2"></i>
+          Requires Follow-Up
+        </label>
+        <div class="view-field  p-2 rounded">
+          <span
+            class="badge px-3 py-2"
+            [ngClass]="meeting.requiresFollowUp ? 'bg-success' : 'bg-danger'"
+          >
+            {{ meeting.requiresFollowUp ? 'Yes' : 'No' }}
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

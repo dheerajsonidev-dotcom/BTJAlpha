@@ -9,7 +9,7 @@ public class Invoice : FullAuditableEntity<Guid>
 {
     public string InvoiceNumber { get; set; }
     public DateTime IssueDate { get; set; }
-    public DateTime DueDate { get; set; }
+    public DateTime? DueDate { get; set; }
     public InvoiceStatus Status { get; set; }
 
     public Guid ClientId { get; set; }

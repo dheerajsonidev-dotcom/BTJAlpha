@@ -7,6 +7,7 @@ import { ClientProjectDetail } from '../../modules/admin/client-list/client-proj
 import { MeetingList } from '../../modules/admin/meeting-list/meeting-list';
 import { AddMeeting } from '../../modules/admin/meeting-list/add-meeting/add-meeting';
 import { ViewProject } from '../../modules/admin/client-list/client-project-detail/add-project/view-project/view-project';
+import { ViewMeetings } from '../../modules/admin/meeting-list/view-meetings/view-meetings';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -51,6 +52,11 @@ export default [
     path: 'view-project/:clientId',
     title: 'Project Detail | Admin',
     component: ViewProject,
+  },
+  {
+    path: 'view-meetings/:meetingId',
+    title: 'Meetings Details | Admin',
+    component: ViewMeetings,
   },
   {
     path: 'meeting-list',
