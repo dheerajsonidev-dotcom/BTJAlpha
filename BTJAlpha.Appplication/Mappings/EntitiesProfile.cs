@@ -59,7 +59,9 @@ public class EntitiesProfile : Profile
             .ForMember(d => d.Id, opt => opt.Ignore())
             .ForMember(d => d.ClientId, opt => opt.Ignore());
 
-        CreateMap<UpdateAddressRequest, Address>();
+        CreateMap<UpdateAddressRequest, Address>()
+             .ForMember(d => d.Id, opt => opt.Ignore())
+            .ForMember(d => d.ClientId, opt => opt.Ignore());
 
         CreateMap<Address, AddressResponse>();
         CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();

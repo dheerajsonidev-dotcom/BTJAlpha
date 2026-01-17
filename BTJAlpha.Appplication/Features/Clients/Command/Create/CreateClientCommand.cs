@@ -46,7 +46,6 @@ public class CreateClientCommandHandler
             // if your Profile is set up correctly.
             var client = _mapper.Map<Client>(request);
 
-            client.Id = Guid.NewGuid();
             client.IsActive = true;
 
             // 3. Persistence

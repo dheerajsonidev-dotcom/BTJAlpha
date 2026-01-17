@@ -33,7 +33,7 @@ public class UpdateClientCommandHandler
             var repo = _unitOfWork.Repository<Client>();
 
             // With OwnsOne, Address is automatically included
-            var client = await repo.GetByIdAsync(request.Id);
+            var client = await repo.Entities().Include(x=>x.Address).FirstOrDefaultAsync(x=>x.Id==request.Id);
             if (client == null) return await Result<Guid>.FailAsync("Client not found.");
 
             // Update main properties and the nested Address object

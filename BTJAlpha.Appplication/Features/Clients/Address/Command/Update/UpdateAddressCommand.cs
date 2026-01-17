@@ -33,7 +33,7 @@ public class UpdateAddressCommandHandler
             if (address == null)
                 return Result<Guid>.Fail("Address not found.");
 
-            address.ClientId = request.ClientId;
+            //address.ClientId = request.ClientId;
             address.Street = request.Street;
             address.Area = request.Area;
             address.City = request.City;
