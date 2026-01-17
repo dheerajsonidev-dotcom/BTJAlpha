@@ -6,6 +6,7 @@ export interface PagingRequestModel  {
     sortOrder?: string;
     sortColumn?: string;
     clientId?: string | null;
+    projectId?: string | null;
 }
 
 export interface PagingResponseModel {

@@ -13,6 +13,7 @@ import { AddMeeting } from './add-meeting/add-meeting';
 import { ClientService } from '../../../core/services/client.service';
 import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 import { MeetingService } from '../../../core/services/meeting.srvice';
+import { ProjectService } from '../../../core/services/project.service';
 
 @Component({
   selector: 'app-meeting-list',
@@ -42,12 +43,14 @@ export class MeetingList {
   loading = false;
   clientSerivce = inject(ClientService);
   meetingSerivce = inject(MeetingService);
+  projectSerivce = inject(ProjectService);
   private cdr = inject(ChangeDetectorRef);
   // private confirm = inject(ConfirmationService);
   private toast = inject(MessageService);
   private router = inject(Router);
   clients: any;
   meetings: any;
+  projects: any;
 
   // Pagination
   pageIndex = 0;
@@ -66,18 +69,18 @@ export class MeetingList {
   // ];
 
   // ---------------- PROJECTS ----------------
-  projects = [
-    { id: 1, clientId: 1, name: 'Invoice System' },
-    { id: 2, clientId: 1, name: 'Admin Dashboard' },
-    { id: 3, clientId: 2, name: 'E-commerce App' },
-  ];
+  // projects = [
+  //   { id: 1, clientId: 1, name: 'Invoice System' },
+  //   { id: 2, clientId: 1, name: 'Admin Dashboard' },
+  //   { id: 3, clientId: 2, name: 'E-commerce App' },
+  // ];
 
-  selectedClientId: number | null = null;
-  selectedProjectId: number | null = null;
+  selectedClientId: string | null = null;
+  selectedProjectId: string | null = null;
 
-  get filteredProjects() {
-    return this.projects.filter((p) => p.clientId === this.selectedClientId);
-  }
+  // get filteredProjects() {
+  //   return this.projects.filter((p) => p.clientId === this.selectedClientId);
+  // }
 
   // ---------------- MEETINGS ----------------
   // meetings = [
@@ -103,7 +106,7 @@ export class MeetingList {
 
   ngOnInit() {
     this.loadClients();
-    this.loadMeetings();
+    // this.loadMeetings();
   }
   /**
    * Load clients from API with pagination
@@ -156,8 +159,10 @@ export class MeetingList {
     // this.loadMeetings();
   }
   loadMeetings() {
-        this.loading = true;
-
+    this.loading = true;
+    this.pagingRequest.clientId = this.selectedClientId;
+    this.pagingRequest.projectId = this.selectedProjectId;
+    debugger
     this.meetingSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
         debugger;
@@ -183,4 +188,62 @@ export class MeetingList {
       state: { meeting }
     });
   };
+
+  /**
+   * Load projects from API with pagination
+   */
+  loadProjects( clientId:any): void {
+    debugger
+    this.loading = true;
+    this.pagingRequest.clientId = clientId;
+    debugger
+    this.projectSerivce.getAll(this.pagingRequest).subscribe({
+      next: (res) => {
+        debugger;
+        if (res.succeeded) {
+          this.projects = res.data.data;
+          this.totalRecords = res.totalRecords;
+          debugger
+        }
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loading = false;
+        this.toast.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to load colors',
+        });
+      },
+    });
+  }
+
+//   selectedClientId: number | null = null;
+// selectedProjectId: number | null = null;
+// projects: any[] = [];
+
+onClientChange(clientId: string | null) {
+  if (clientId) {
+    // reset project selection
+    this.selectedProjectId = null;
+    this.selectedClientId = clientId;
+
+    // load projects for selected client
+    this.loadProjects(clientId);
+  } else {
+    // clear projects if client is deselected
+    this.projects = [];
+    this.selectedProjectId = null;
+  }
+}
+
+onProjectChange(projectId: string | null) {
+  if (projectId) {
+    this.selectedProjectId = projectId;
+    this.loadMeetings();
+  }
+}
+
+
 }

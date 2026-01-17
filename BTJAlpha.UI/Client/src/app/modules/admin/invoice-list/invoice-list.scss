@@ -202,3 +202,13 @@
 .modal {
   z-index: 1050;
 }
+
+
+/* PrimeNG dialog blur effect */
+.p-component-overlay {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+

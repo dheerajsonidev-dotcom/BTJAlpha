@@ -91,10 +91,17 @@
         </button>
 
         <button
-          class="btn btn-sm btn-outline-warning"
+          class="btn btn-sm btn-outline-warning me-2"
           (click)="editInvoice(invoice)"
         >
           <i class="bi bi-pencil"></i>
+        </button>
+        
+        <button
+          class="btn btn-sm btn-outline-warning"
+          (click)="generatePdf(invoice)"
+        >
+        <i class="bi bi-file-earmark-pdf"></i>
         </button>
       </td>
     </tr>
@@ -195,8 +202,6 @@
   </app-invoice>
 </p-dialog> -->
 
-
-
 <!-- Modal -->
 <div
   class="modal fade"
@@ -246,6 +251,12 @@
     </div>
   </div>
 </div>
+<!-- <p-confirmDialog
+  appendTo="body"
+  [modal]="true"
+  [style]="{ width: '600px', minHeight: '240px' , background:'white'}">
+</p-confirmDialog> -->
+
 
 <!-- Blur Backdrop -->
 <div
@@ -253,3 +264,5 @@
   *ngIf="visible"
   (click)="visible = false">
 </div>
+
+

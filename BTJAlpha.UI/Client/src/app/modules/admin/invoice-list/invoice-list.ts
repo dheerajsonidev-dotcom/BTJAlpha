@@ -10,7 +10,13 @@ import { Invoice } from './invoice/invoice';
 import { DialogModule } from 'primeng/dialog';
 import { InvoiceService } from '../../../core/services/invoice.service';
 import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import "primeicons/primeicons.css";
+// import * as bootstrap from 'bootstrap';
 
+// import { Component } from '@angular/core';
+
+declare var bootstrap: any;
 @Component({
   selector: 'app-invoice-list',
   imports: [
@@ -21,6 +27,7 @@ import { PagingRequestModel } from '../../../core/models/PagingRequestModel.mode
     DrawerModule,
     Invoice,
     DialogModule,
+     ConfirmDialogModule
   ],
   providers: [
     ConfirmationService, // ✅ FIX
@@ -184,4 +191,21 @@ export class InvoiceList {
   viewInvoice(invoice: any) {
     console.log('View invoice:', invoice);
   }
+
+
+generatePdf(invoice: any) {
+  const addGst = confirm('Do you want to add GST to this invoice?');
+
+  if (addGst) {
+    console.log('YES - Add GST');
+  } else {
+    console.log('NO - Without GST');
+  }
+
+  // Call backend / PDF logic here
+}
+
+
+
+
 }
