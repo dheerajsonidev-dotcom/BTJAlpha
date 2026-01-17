@@ -18,4 +18,6 @@ public class MeetingResponse
     public string? NextSteps { get; set; }
     public bool RequiresFollowUp { get; set; }
     public string Participants { get; set; }
+    public DateTime? SuggestedFollowUpDate { get; set; }
+    public string? MeetingLink { get; set; }
 }

@@ -1,0 +1,128 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-receipt text-warning fs-5"></i>
+      <h6 class="fw-bold text-warning mb-0">Invoice Information</h6>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted mt-3">Loading invoice...</p>
+    </div>
+
+    <!-- Invoice Details -->
+    <div *ngIf="!loading && invoice" class="row g-4">
+
+      <!-- INVOICE NAME -->
+      <!-- <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-file-earmark-text text-warning me-2"></i>
+          Invoice Name
+        </label>
+        <div class="view-field border-0">
+          {{ invoice.name }}
+        </div>
+      </div> -->
+
+      <!-- SERVICE -->
+      <!-- <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-briefcase text-warning me-2"></i>
+          Service
+        </label>
+        <div class="view-field border-0">
+          {{ invoice.service || '-' }}
+        </div>
+      </div> -->
+
+      <!-- CLIENT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person text-warning me-2"></i>
+          Client
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ invoice.clientName }}
+        </div>
+      </div>
+
+      <!-- PROJECT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-folder text-warning me-2"></i>
+          Project
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ invoice.projectName }}
+        </div>
+      </div>
+
+      <!-- ISSUE DATE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar-event text-warning me-2"></i>
+          Issue Date
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ invoice.issueDate | date:'dd-MM-yyyy' }}
+        </div>
+      </div>
+
+      <!-- ITEMS TABLE -->
+      <div class="col-12">
+        <label class="form-label fw-bold mb-3">
+          <i class="bi bi-list-ul text-warning me-2"></i>
+          Invoice Items
+        </label>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Service</th>
+                <th>Detail</th>
+                <th class="text-end">Cost</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of invoice.items; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.service }}</td>
+                <td>{{ item.detail || '-' }}</td>
+                <td class="text-end fw-semibold">
+                  ₹{{ item.cost | number:'1.0-2' }}
+                </td>
+              </tr>
+
+              <!-- Empty Items -->
+              <tr *ngIf="invoice.items?.length === 0">
+                <td colspan="4" class="text-center text-muted py-3">
+                  No invoice items found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TOTAL -->
+      <!-- <div class="col-md-4 ms-auto">
+        <label class="form-label fw-bold">
+          <i class="bi bi-currency-rupee text-warning me-2"></i>
+          Total Amount
+        </label>
+        <div class="view-field border-0 fw-bold fs-5 text-success">
+          ₹{{ getTotalAmount() | number:'1.0-2' }}
+        </div>
+      </div> -->
+
+    </div>
+  </div>
+</div>

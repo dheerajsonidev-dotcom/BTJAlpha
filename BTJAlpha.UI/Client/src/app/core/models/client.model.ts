@@ -65,7 +65,7 @@ export interface InvoiceModel {
   clientId?: string | null;          // Guid
   projectId?: string | null;         // Guid
 
-  issueDate: string;         // ISO Date string
+  issueDate: string |Date|null;         // ISO Date string
   dueDate?: string | null;   // Nullable Date
 
   items: InvoiceItemModel[]|undefined;

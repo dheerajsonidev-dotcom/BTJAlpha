@@ -38,3 +38,8 @@ export interface DashboardFilters{
     from? : null;
     to? : null;
 }
+
+export interface PDFmodel{
+    clientId?: string | null; 
+    isGstIncluded : boolean;
+}

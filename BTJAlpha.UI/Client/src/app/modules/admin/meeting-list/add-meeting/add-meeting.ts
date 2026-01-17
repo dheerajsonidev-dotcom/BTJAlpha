@@ -51,40 +51,40 @@ export class AddMeeting {
   meetingForm: FormGroup;
 
   // Dummy dropdown data
-  clients = [
-    { id: 'c1', name: 'ABC Company' },
-    { id: 'c2', name: 'XYZ Seller' },
-  ];
+  // clients = [
+  //   { id: 'c1', name: 'ABC Company' },
+  //   { id: 'c2', name: 'XYZ Seller' },
+  // ];
 
-  projects = [
-    { id: 'p1', clientId: 'c1', name: 'Invoice System' },
-    { id: 'p2', clientId: 'c1', name: 'Admin Dashboard' },
-    { id: 'p3', clientId: 'c2', name: 'E-commerce App' },
-  ];
+  // projects = [
+  //   { id: 'p1', clientId: 'c1', name: 'Invoice System' },
+  //   { id: 'p2', clientId: 'c1', name: 'Admin Dashboard' },
+  //   { id: 'p3', clientId: 'c2', name: 'E-commerce App' },
+  // ];
 
   filteredProjects: any[] = [];
 
   // Grid data (Meeting entity based)
-  meetings = [
-    {
-      title: 'Invoice Review',
-      client: 'ABC Company',
-      project: 'Invoice System',
-      meetingType: 'Invoice',
-      meetingDate: '2026-01-16',
-      status: 'Scheduled',
-      participants: 'Client, Accounts',
-    },
-    {
-      title: 'Payment Follow-up',
-      client: 'XYZ Seller',
-      project: 'E-commerce App',
-      meetingType: 'Payment',
-      meetingDate: '2026-01-18',
-      status: 'Pending',
-      participants: 'Finance Team',
-    },
-  ];
+  // meetings = [
+  //   {
+  //     title: 'Invoice Review',
+  //     client: 'ABC Company',
+  //     project: 'Invoice System',
+  //     meetingType: 'Invoice',
+  //     meetingDate: '2026-01-16',
+  //     status: 'Scheduled',
+  //     participants: 'Client, Accounts',
+  //   },
+  //   {
+  //     title: 'Payment Follow-up',
+  //     client: 'XYZ Seller',
+  //     project: 'E-commerce App',
+  //     meetingType: 'Payment',
+  //     meetingDate: '2026-01-18',
+  //     status: 'Pending',
+  //     participants: 'Finance Team',
+  //   },
+  // ];
 
   constructor(private fb: FormBuilder) {
     this.meetingForm = this.fb.group({
@@ -119,15 +119,15 @@ export class AddMeeting {
   //   console.log('Meeting payload:', this.meetingForm.value);
   // }
 
-  get pendingMeetingsCount(): number {
-    return this.meetings.filter((m) => m.status === 'Pending').length;
-  }
+  // get pendingMeetingsCount(): number {
+  //   return this.meetings.filter((m) => m.status === 'Pending').length;
+  // }
 
   onClientChange(event: Event) {
     const select = event.target as HTMLSelectElement;
     const clientId = select.value;
 
-    this.filteredProjects = this.projects.filter((p) => p.clientId === clientId);
+    // this.filteredProjects = this.projects.filter((p) => p.clientId === clientId);
 
     this.meetingForm.patchValue({ projectId: '' });
   }
@@ -141,6 +141,7 @@ export class AddMeeting {
 
 ngOnChanges(changes: SimpleChanges): void {
   if (changes['meetingData'] && this.meetingData) {
+    debugger
     this.patchMeetingForm(this.meetingData);
   }
 }
@@ -152,19 +153,43 @@ patchMeetingForm(data: any) {
     projectId: this.projectId,
     title: data.title,
     meetingType: data.meetingType,
-    meetingDate: data.meetingDate,
-    suggestedFollowUpDate:data.suggestedFollowUpDate,
+    meetingDate: this.toDateInput(data.meetingDate),
+    suggestedFollowUpDate: this.toDateInput(data.suggestedFollowUpDate),
     location: data.location,
     meetingLink: data.meetingLink,
     meetingSummary: data.meetingSummary,
     nextSteps: data.nextSteps,
-    status: data.status, // enum number
+    status: this.mapStatus(data.status), // enum number
     participants: data.participants,
     requiresFollowUp: data.requiresFollowUp,
   });
-}
+};
 
+ mapStatus(value: string): number | null {
+  switch (value) {
+    case 'Scheduled': return 0;
+    case 'Completed': return 1;
+    case 'Cancelled': return 2;
+    case 'NeedsRescheduling': return 2;
+    default: return null;
+  }
+};
+//  mapMeetingType(value: string): string | null {
+//   switch (value) {
+//     case 'Client': return 'Client';
+//     case 'Internal': return 'Internal';
+//     case 'Vendor': return 'Vendor';
+//     case 'Invoice': return 'Invoice';
+//     case 'Payment': return 'Payment';
+//     case 'Review': return 'Review';
+//     default: return null;
+//   }
+// };
 
+toDateInput(value: string | null): string | null {
+  if (!value) return null;
+  return value.split('T')[0]; // "2026-01-30"
+};
 
 
   submit() {
@@ -179,22 +204,22 @@ patchMeetingForm(data: any) {
     // Ensure hex code has # prefix before sending to API
     const val = this.meetingForm.value;
 
-const payload : Meeting = {
-  id: val.id,
-  clientId: this.clientId,
-  projectId: this.projectId,
-  title: val.title,
-  meetingDate: val.meetingDate,
-  meetingType: val.meetingType,
-  suggestedFollowUpDate: val.requiresFollowUp ? val.suggestedFollowUpDate : null,
-  location: val.location,
-  meetingLink: val.meetingLink,
-  meetingSummary: val.meetingSummary,
-  nextSteps: val.nextSteps,
-  status: val.status, // enum number
-  participants: val.participants,
-  requiresFollowUp: val.requiresFollowUp,
-};
+    const payload : Meeting = {
+      id: val.id,
+      clientId: this.clientId,
+      projectId: this.projectId,
+      title: val.title,
+      meetingDate: val.meetingDate,
+      meetingType: val.meetingType,
+      suggestedFollowUpDate: val.requiresFollowUp ? val.suggestedFollowUpDate : null,
+      location: val.location,
+      meetingLink: val.meetingLink,
+      meetingSummary: val.meetingSummary,
+      nextSteps: val.nextSteps,
+      status: val.status, // enum number
+      participants: val.participants,
+      requiresFollowUp: val.requiresFollowUp,
+    };
 
     debugger
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {

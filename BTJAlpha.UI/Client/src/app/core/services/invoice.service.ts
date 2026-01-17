@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { PagingRequestModel } from '../models/PagingRequestModel.models';
+import { PagingRequestModel, PDFmodel } from '../models/PagingRequestModel.models';
 // import { environment } from '../../../../environments/environment';
 // import { PagingRequestModel } from '../../models/PagingRequestModel.models';
 // import { Color } from '@core/models/product.model';
@@ -31,4 +31,10 @@ export class InvoiceService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  download(values: PDFmodel) {
+  return this.http.post(`${this.baseUrl}/download`,values,{ responseType: 'blob' }
+  );
+}
+
 }

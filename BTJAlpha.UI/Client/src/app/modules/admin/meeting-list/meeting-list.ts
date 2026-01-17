@@ -61,20 +61,7 @@ export class MeetingList {
     pageNumber: 1,
     pageSize: 10,
   };
-
-  // ---------------- CLIENTS ----------------
-  // clients = [
-  //   { id: 1, name: 'ABC Company' },
-  //   { id: 2, name: 'XYZ Seller' },
-  // ];
-
-  // ---------------- PROJECTS ----------------
-  // projects = [
-  //   { id: 1, clientId: 1, name: 'Invoice System' },
-  //   { id: 2, clientId: 1, name: 'Admin Dashboard' },
-  //   { id: 3, clientId: 2, name: 'E-commerce App' },
-  // ];
-
+  
   selectedClientId: string | null = null;
   selectedProjectId: string | null = null;
 

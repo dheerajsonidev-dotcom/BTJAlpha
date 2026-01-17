@@ -53,6 +53,7 @@
               Select Project <span class="text-danger">*</span>
             </label>
             <select
+            [disabled]="!selectedClientId"
               class="form-select form-select-lg"
               formControlName="projectId"
               [class.is-invalid]="
