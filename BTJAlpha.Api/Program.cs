@@ -4,6 +4,7 @@ using BTJAlpha.Infrastructure.Extensions;
 using BTJAlpha.Persistance.Extensions;
 using Microsoft.AspNetCore.Http.Features;
 using System.Text.Json.Serialization;
+using QuestPDF.Infrastructure;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -54,6 +55,8 @@ builder.Services.RegisterSwagger();
 
 
 var app = builder.Build();
+
+QuestPDF.Settings.License = LicenseType.Community;
 
 app.MigrateDatabase();
 

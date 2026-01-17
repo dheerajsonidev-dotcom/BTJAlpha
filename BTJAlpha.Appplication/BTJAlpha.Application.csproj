@@ -12,6 +12,7 @@
 		<PackageReference Include="MediatR" Version="12.2.0" />
 		<!--<PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.0.0" />-->
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.1" />
+		<PackageReference Include="QuestPDF" Version="2025.12.3" />
 	</ItemGroup>
 
   <ItemGroup>
