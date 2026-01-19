@@ -80,7 +80,9 @@ public class EntitiesProfile : Profile
             .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()); // Prevent changing INV number
 
 
-        CreateMap<Invoice, InvoiceResponse>();
+        CreateMap<Invoice, InvoiceResponse>()
+            .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => src.Client.Name))
+            .ForMember(dest => dest.ProjectName, opt => opt.MapFrom(src => src.Project.Name));
         CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
 
         CreateMap<InvoiceItemRequest, InvoiceItem>()
