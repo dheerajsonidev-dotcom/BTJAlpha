@@ -71,14 +71,14 @@ public class EntitiesProfile : Profile
         #region Invoice
         // Creation
         CreateMap<CreateInvoiceRequest, Invoice>()
-            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.InvoiceItems));
-        CreateMap<InvoiceItemRequest, InvoiceItem>();
+            .ForMember(dest => dest.Items, opt => opt.Ignore());
+        //CreateMap<InvoiceItemRequest, InvoiceItem>();
 
         // Update
         CreateMap<UpdateInvoiceRequest, Invoice>()
             .ForMember(dest => dest.Items, opt => opt.Ignore()) // Handled manually by sync logic
-            .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()); // Prevent changing INV number
-
+            .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()) // Prevent changing INV number
+             .ForMember(dest => dest.Id, opt => opt.Ignore());
 
         CreateMap<Invoice, InvoiceResponse>()
             .ForMember(dest => dest.ClientName, opt => opt.MapFrom(src => src.Client.Name))
@@ -86,7 +86,8 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<Invoice>, PaginatedResult<InvoiceResponse>>();
 
         CreateMap<InvoiceItemRequest, InvoiceItem>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore());
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(d => d.InvoiceId, o => o.Ignore());
         //by madhur start
         CreateMap<UpdateInvoiceItemRequest, InvoiceItem>()
             .ForMember(dest => dest.Id, opt => opt.Ignore());
