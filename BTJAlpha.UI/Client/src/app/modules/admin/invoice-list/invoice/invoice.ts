@@ -105,7 +105,7 @@ createItem(): FormGroup {
   });
   };
 
-  get items(): FormArray {
+  get invoiceItems(): FormArray {
     return this.invoiceForm.get('invoiceItems') as FormArray;
   }
 
@@ -117,11 +117,11 @@ createItem(): FormGroup {
 
 
   addItem() {
-    this.items.push(this.createItem());
+    this.invoiceItems.push(this.createItem());
   }
 
   removeItem(index: number) {
-    this.items.removeAt(index);
+    this.invoiceItems.removeAt(index);
   }
 
 
@@ -130,8 +130,8 @@ createItem(): FormGroup {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    debugger
-  if (changes['invoice'] && this.invoice) {
+    // debugger
+  if (changes['invoice'] && this.invoice && this.isEdit) {
     this.patchInvoiceForm(this.invoice);
 
   }
@@ -147,22 +147,31 @@ toDateInput(value: Date | string  | null): Date| string | null {
 
 
 patchInvoiceForm(data: InvoiceModel) {
-  // Patch main invoice fields
   this.invoiceForm.patchValue({
     id: this.isEdit ? data.id : null,
     clientId: data.clientId ?? null,
-    projectId: data.projectId ?? null,
-    issueDate:  this.toDateInput(data.issueDate) ?? null,
+    projectId: null, // 👈 TEMP clear
+    issueDate: this.toDateInput(data.issueDate) ?? null,
     dueDate: data.dueDate ? new Date(data.dueDate) : null
   });
-  
 
-  // ✅ CLEAR existing FormArray items first
-  this.items.clear();
+  // ✅ Load projects for selected client
+  if (data.clientId) {
+    this.selectedClientId = data.clientId;
+    this.loadProjects();
 
-  // ✅ PUSH into FormArray (NOT into this.invoice)
-  data.items?.forEach(item => {
-    this.items.push(
+    // ✅ Patch project AFTER projects load
+    setTimeout(() => {
+      this.invoiceForm.patchValue({
+        projectId: data.projectId ?? null
+      });
+    });
+  }
+
+  // Reset invoice items
+  this.invoiceItems.clear();
+  data.invoiceItems?.forEach(item => {
+    this.invoiceItems.push(
       this.fb.group({
         id: [item.id ?? null],
         service: [item.service, Validators.required],
@@ -172,6 +181,7 @@ patchInvoiceForm(data: InvoiceModel) {
     );
   });
 }
+
 
 
 
@@ -202,7 +212,7 @@ patchInvoiceForm(data: InvoiceModel) {
       ? new Date(val.dueDate).toISOString()
       : null,
 
-    items: val.invoiceItems?.map((item: any) => ({
+    invoiceItems: val.invoiceItems?.map((item: any) => ({
       id: item.id ?? null,
       service: item.service,
       detail: item.detail,
