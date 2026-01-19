@@ -61,20 +61,7 @@ export class MeetingList {
     pageNumber: 1,
     pageSize: 10,
   };
-
-  // ---------------- CLIENTS ----------------
-  // clients = [
-  //   { id: 1, name: 'ABC Company' },
-  //   { id: 2, name: 'XYZ Seller' },
-  // ];
-
-  // ---------------- PROJECTS ----------------
-  // projects = [
-  //   { id: 1, clientId: 1, name: 'Invoice System' },
-  //   { id: 2, clientId: 1, name: 'Admin Dashboard' },
-  //   { id: 3, clientId: 2, name: 'E-commerce App' },
-  // ];
-
+  
   selectedClientId: string | null = null;
   selectedProjectId: string | null = null;
 
@@ -106,7 +93,7 @@ export class MeetingList {
 
   ngOnInit() {
     this.loadClients();
-    // this.loadMeetings();
+    this.loadMeetings();
   }
   /**
    * Load clients from API with pagination
@@ -228,11 +215,13 @@ onClientChange(clientId: string | null) {
     // reset project selection
     this.selectedProjectId = null;
     this.selectedClientId = clientId;
+    this.loadMeetings();
 
     // load projects for selected client
     this.loadProjects(clientId);
   } else {
     // clear projects if client is deselected
+    this.loadMeetings();
     this.projects = [];
     this.selectedProjectId = null;
   }

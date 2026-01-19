@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DrawerModule } from 'primeng/drawer';
@@ -9,7 +9,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { Invoice } from './invoice/invoice';
 import { DialogModule } from 'primeng/dialog';
 import { InvoiceService } from '../../../core/services/invoice.service';
-import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
+import { PagingRequestModel, PDFmodel } from '../../../core/models/PagingRequestModel.models';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import "primeicons/primeicons.css";
 // import * as bootstrap from 'bootstrap';
@@ -47,6 +47,7 @@ export class InvoiceList {
   private cdr = inject(ChangeDetectorRef);
   private confirm = inject(ConfirmationService);
   private toast = inject(MessageService);
+  router=inject(Router);
   invocies: any;
 
   // Pagination
@@ -143,39 +144,6 @@ export class InvoiceList {
   }
 
   /**
-   * Delete invocie
-   */
-  // deleteColor(invoice: any): void {
-  //   this.confirm.confirm({
-  //     header: 'Confirm Delete',
-  //     message: `Are you sure you want to delete "${invoice.name}"?`,
-  //     icon: 'pi pi-exclamation-triangle',
-  //     acceptLabel: 'Delete',
-  //     rejectLabel: 'Cancel',
-  //     acceptButtonStyleClass: 'p-button-danger',
-  //     accept: () => {
-  //       this.invoiceSerivce.delete(invoice.id).subscribe({
-  //         next: () => {
-  //           this.toast.add({
-  //             severity: 'success',
-  //             summary: 'Deleted',
-  //             detail: 'Invoice deleted successfully',
-  //           });
-  //           this.loadInvoices();
-  //         },
-  //         error: () => {
-  //           this.toast.add({
-  //             severity: 'error',
-  //             summary: 'Error',
-  //             detail: 'Failed to delete invoice',
-  //           });
-  //         },
-  //       });
-  //     },
-  //   });
-  // }
-
-  /**
    * Calculate total value of all invoices
    */
   getTotalValue(): number {
@@ -188,24 +156,54 @@ export class InvoiceList {
     }, 0);
   }
 
-  viewInvoice(invoice: any) {
-    console.log('View invoice:', invoice);
-  }
-
 
 generatePdf(invoice: any) {
   const addGst = confirm('Do you want to add GST to this invoice?');
 
-  if (addGst) {
-    console.log('YES - Add GST');
-  } else {
-    console.log('NO - Without GST');
-  }
+  // if (addGst) {
+  //   console.log('YES - Add GST');
+  // } else {
+  //   console.log('NO - Without GST');
+  // }
 
+ let values : PDFmodel={
+  clientId:invoice.clientId,
+  isGstIncluded:addGst,
+ };
   // Call backend / PDF logic here
-}
+  debugger
+  this.invoiceSerivce.download(values).subscribe({
+  next: (blob: Blob) => {
+    debugger
+    const url = window.URL.createObjectURL(blob);
 
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'invoice.pdf';
+    a.click();
 
+    // window.URL.revokeObjectURL(url);
+    window.open(window.URL.createObjectURL(blob));
 
+  },
+  error: () => {
+    this.toast.add({
+      severity: 'error',
+      summary: 'Error',
+      detail: 'Failed to download PDF',
+    });
+  }
+});
+};
+
+  viewInvoice(invoice: any) {
+    debugger;
+      this.router.navigate(
+    ['/admin/view-invoice', invoice.id],
+    {
+      state: { invoice }
+    }
+  );
+  }
 
 }

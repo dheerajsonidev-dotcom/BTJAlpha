@@ -39,7 +39,7 @@ export class Invoice {
   private router = inject(Router);
   clients1: any;
   projects: any;
-
+  selectedClientId: string | null = null;
   // Pagination
   pageIndex = 0;
   pageSize = 10;
@@ -69,7 +69,7 @@ invoiceForm = this.fb.group({
   clientId: [null as string | null],
   projectId: [null as string | null],
 
-  issueDate: [null as Date | null, Validators.required],
+  issueDate: [null as Date| string | null, Validators.required],
   dueDate: [new Date(0) as Date | null],
 
   invoiceItems: this.fb.array<FormGroup>([
@@ -97,7 +97,7 @@ createItem(): FormGroup {
     if (clientId) {
       // reset project when client changes
       this.invoiceForm.patchValue({ projectId: null });
-
+      this.selectedClientId=clientId;
       this.loadProjects();
     } else {
       this.projects = [];
@@ -136,7 +136,15 @@ createItem(): FormGroup {
 
   }
   debugger
+};
+
+toDateInput(value: Date | string  | null): Date| string | null {
+  if (!value) return null;
+
+  const date = new Date(value);
+  return date.toISOString().split('T')[0]; // "2026-01-30"
 }
+
 
 patchInvoiceForm(data: InvoiceModel) {
   // Patch main invoice fields
@@ -144,9 +152,10 @@ patchInvoiceForm(data: InvoiceModel) {
     id: this.isEdit ? data.id : null,
     clientId: data.clientId ?? null,
     projectId: data.projectId ?? null,
-    issueDate: data.issueDate ? new Date(data.issueDate) : null,
+    issueDate:  this.toDateInput(data.issueDate) ?? null,
     dueDate: data.dueDate ? new Date(data.dueDate) : null
   });
+  
 
   // ✅ CLEAR existing FormArray items first
   this.items.clear();
