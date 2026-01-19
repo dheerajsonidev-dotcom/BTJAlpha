@@ -11,7 +11,7 @@ public class UpdateMeetingRequest
     public string Title { get; set; } = null!;
     public string? MeetingSummary { get; set; } // Matches Entity
     public string? NextSteps { get; set; }      // Matches Entity
-
+    public string MeetingType { get; set; } = "Client";
     public MeetingStatus Status { get; set; }   // Use Enum for safety
     public DateTime MeetingDate { get; set; }
 

@@ -93,7 +93,7 @@ export class MeetingList {
 
   ngOnInit() {
     this.loadClients();
-    // this.loadMeetings();
+    this.loadMeetings();
   }
   /**
    * Load clients from API with pagination
@@ -215,11 +215,13 @@ onClientChange(clientId: string | null) {
     // reset project selection
     this.selectedProjectId = null;
     this.selectedClientId = clientId;
+    this.loadMeetings();
 
     // load projects for selected client
     this.loadProjects(clientId);
   } else {
     // clear projects if client is deselected
+    this.loadMeetings();
     this.projects = [];
     this.selectedProjectId = null;
   }

@@ -20,4 +20,5 @@ public class MeetingResponse
     public string Participants { get; set; }
     public DateTime? SuggestedFollowUpDate { get; set; }
     public string? MeetingLink { get; set; }
+    public string MeetingType { get; set; } 
 }

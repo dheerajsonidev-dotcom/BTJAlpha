@@ -85,7 +85,10 @@ public class EntitiesProfile : Profile
 
         CreateMap<InvoiceItemRequest, InvoiceItem>()
             .ForMember(dest => dest.Id, opt => opt.Ignore());
-
+        //by madhur start
+        CreateMap<UpdateInvoiceItemRequest, InvoiceItem>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore());
+        //by madhur end
         CreateMap<InvoiceItem, InvoiceItemResponse>();
         CreateMap<PaginatedResult<InvoiceItem>, PaginatedResult<InvoiceItemResponse>>();
         #endregion
