@@ -26,6 +26,5 @@ public class Meeting : FullAuditableEntity<Guid>
     public MeetingStatus Status { get; set; } = MeetingStatus.Scheduled;
     public bool RequiresFollowUp { get; set; } // checkbox: "Do we need another meeting?"
     public DateTime? SuggestedFollowUpDate { get; set; }
-
     public string? Participants { get; set; } // Simple comma-separated list
 }

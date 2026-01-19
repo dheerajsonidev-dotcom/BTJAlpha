@@ -140,7 +140,7 @@ export class AddMeeting {
 
 
 ngOnChanges(changes: SimpleChanges): void {
-  if (changes['meetingData'] && this.meetingData) {
+  if (changes['meetingData'] && this.meetingData && this.isEdit) {
     debugger
     this.patchMeetingForm(this.meetingData);
   }

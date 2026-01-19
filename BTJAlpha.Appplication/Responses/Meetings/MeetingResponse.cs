@@ -1,4 +1,6 @@
-﻿namespace BTJAlpha.Application.Responses.Meetings;
+﻿using BTJAlpha.Domain.Enums;
+
+namespace BTJAlpha.Application.Responses.Meetings;
 
 public class MeetingResponse
 {
@@ -6,7 +8,7 @@ public class MeetingResponse
     public string Title { get; set; }
     public DateTime MeetingDate { get; set; }
     public string Location { get; set; }
-    public string Status { get; set; }
+    public MeetingStatus Status { get; set; } = MeetingStatus.Scheduled;
 
     // Linked Data for the UI Table
     public Guid? ClientId { get; set; }
@@ -19,6 +21,6 @@ public class MeetingResponse
     public bool RequiresFollowUp { get; set; }
     public string Participants { get; set; }
     public DateTime? SuggestedFollowUpDate { get; set; }
-    public string? MeetingLink { get; set; }
-    public string MeetingType { get; set; } 
+    //public string? MeetingLink { get; set; }
+    //public string MeetingType { get; set; } 
 }
