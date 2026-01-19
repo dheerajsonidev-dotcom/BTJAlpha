@@ -71,12 +71,12 @@ public class EntitiesProfile : Profile
         #region Invoice
         // Creation
         CreateMap<CreateInvoiceRequest, Invoice>()
-            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.InvoiceItems));
+            .ForMember(dest => dest.InvoiceItems, opt => opt.MapFrom(src => src.InvoiceItems));
         CreateMap<InvoiceItemRequest, InvoiceItem>();
 
         // Update
         CreateMap<UpdateInvoiceRequest, Invoice>()
-            .ForMember(dest => dest.Items, opt => opt.Ignore()) // Handled manually by sync logic
+            .ForMember(dest => dest.InvoiceItems, opt => opt.Ignore()) // Handled manually by sync logic
             .ForMember(dest => dest.InvoiceNumber, opt => opt.Ignore()); // Prevent changing INV number
 
 

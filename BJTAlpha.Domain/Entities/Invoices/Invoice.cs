@@ -17,9 +17,9 @@ public class Invoice : FullAuditableEntity<Guid>
     public Guid ProjectId { get; set; }
     public Project Project { get; set; }
 
-    public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();
+    public ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>();
     public ICollection<Payment> Payments { get; set; } = new List<Payment>();
 
-    public decimal TotalAmount => Items.Sum(x => x.Cost);
+    public decimal TotalAmount => InvoiceItems.Sum(x => x.Cost);
     public decimal AmountPaid => Payments.Sum(x => x.AmountReceived);
 }

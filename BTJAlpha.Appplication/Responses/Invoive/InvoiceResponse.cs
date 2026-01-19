@@ -20,5 +20,5 @@ public class InvoiceResponse
 
    
     // --- Navigation ---
-    public virtual ICollection<InvoiceItemResponse> Items { get; set; } = new List<InvoiceItemResponse>();
+    public virtual ICollection<InvoiceItemResponse> InvoiceItems { get; set; } = new List<InvoiceItemResponse>();
 }

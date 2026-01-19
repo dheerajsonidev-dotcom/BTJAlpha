@@ -35,7 +35,7 @@ public class UpdateInvoiceCommandHandler
 
             // 1. Fetch Invoice with Items
             var invoice = await repo.Entities()
-                .Include(x => x.Items)
+                .Include(x => x.InvoiceItems)
                 .FirstOrDefaultAsync(x => x.Id == request.Id, ct);
 
             if (invoice == null) return await Result<Guid>.FailAsync("Invoice not found.");
@@ -46,15 +46,15 @@ public class UpdateInvoiceCommandHandler
             // 3. Sync Invoice Items
             // A. Remove items not in request
             var requestItemIds = request.InvoiceItems.Where(x => x.Id.HasValue).Select(x => x.Id!.Value).ToList();
-            var itemsToRemove = invoice.Items.Where(x => !requestItemIds.Contains(x.Id)).ToList();
-            foreach (var item in itemsToRemove) invoice.Items.Remove(item);
+            var itemsToRemove = invoice.InvoiceItems.Where(x => !requestItemIds.Contains(x.Id)).ToList();
+            foreach (var item in itemsToRemove) invoice.InvoiceItems.Remove(item);
 
             // B. Add or Update items
             foreach (var itemDto in request.InvoiceItems)
             {
                 if (itemDto.Id.HasValue && itemDto.Id != Guid.Empty)
                 {
-                    var existingItem = invoice.Items.FirstOrDefault(x => x.Id == itemDto.Id);
+                    var existingItem = invoice.InvoiceItems.FirstOrDefault(x => x.Id == itemDto.Id);
                     if (existingItem != null) _mapper.Map(itemDto, existingItem);
                 }
                 else
@@ -62,7 +62,7 @@ public class UpdateInvoiceCommandHandler
                     var newItem = _mapper.Map<InvoiceItem>(itemDto);
                     newItem.Id = Guid.NewGuid();
                     newItem.InvoiceId = invoice.Id;
-                    invoice.Items.Add(newItem);
+                    invoice.InvoiceItems.Add(newItem);
                 }
             }
 

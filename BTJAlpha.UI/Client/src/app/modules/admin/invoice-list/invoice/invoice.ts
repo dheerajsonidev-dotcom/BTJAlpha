@@ -145,7 +145,6 @@ toDateInput(value: Date | string  | null): Date| string | null {
   return date.toISOString().split('T')[0]; // "2026-01-30"
 }
 
-
 patchInvoiceForm(data: InvoiceModel) {
   this.invoiceForm.patchValue({
     id: this.isEdit ? data.id : null,
@@ -180,6 +179,7 @@ patchInvoiceForm(data: InvoiceModel) {
       })
     );
   });
+  debugger
 }
 
 
