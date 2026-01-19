@@ -68,7 +68,7 @@ export interface InvoiceModel {
   issueDate: string |Date|null;         // ISO Date string
   dueDate?: string | null;   // Nullable Date
 
-  items: InvoiceItemModel[]|undefined;
+  invoiceItems: InvoiceItemModel[]|undefined;
 }
 
 
