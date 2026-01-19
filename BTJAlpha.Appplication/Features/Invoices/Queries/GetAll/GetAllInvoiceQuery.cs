@@ -30,23 +30,24 @@ public class GetAllInvoiceQueryHandler
     }
 
     public async Task<Result<PaginatedResult<InvoiceResponse>>> Handle(
-        GetAllInvoiceQuery request,
-        CancellationToken ct)
+    GetAllInvoiceQuery request,
+    CancellationToken ct)
     {
         try
         {
             var query = _unitOfWork.Repository<Invoice>()
                 .Entities()
-                .Include(x => x.Items)
+                .Include(x => x.Items)          // ✅ this loads invoice items
                 .Include(x => x.Client)
-                .AsQueryable();
+                .Include(x => x.Project)
+                .OrderByDescending(x => x.CreatedOn);
 
-            query = query.OrderByDescending(x => x.CreatedOn);
-
-            var queryResult = await query
+            // ✅ THIS already returns PaginatedResult<Invoice>
+            var pagedInvoices = await query
                 .ToPaginatedListAsync(request.PageNumber, request.PageSize);
 
-            var result = _mapper.Map<PaginatedResult<InvoiceResponse>>(queryResult);
+            // ✅ Map PaginatedResult<Invoice> → PaginatedResult<InvoiceResponse>
+            var result = _mapper.Map<PaginatedResult<InvoiceResponse>>(pagedInvoices);
 
             return Result<PaginatedResult<InvoiceResponse>>.Success(result);
         }
