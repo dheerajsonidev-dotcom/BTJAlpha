@@ -35,7 +35,7 @@ public class DownloadInvoiceCommandHandler
     {
         var invoice = await _unitOfWork.Repository<Invoice>()
             .Entities()
-            .Include(x => x.Items)
+            .Include(x => x.InvoiceItems)
             .Include(x => x.Client)
             .Where(x => x.ClientId == request.ClientId)
             .OrderByDescending(x => x.CreatedOn)
@@ -44,7 +44,7 @@ public class DownloadInvoiceCommandHandler
         if (invoice == null)
             return await Result<byte[]>.FailAsync("Invoice not found");
 
-        decimal subTotal = invoice.Items.Sum(x => x.Cost);
+        decimal subTotal = invoice.InvoiceItems.Sum(x => x.Cost);
         decimal gst = request.IsGstIncluded ? subTotal * 0.18m : 0;
         decimal total = subTotal + gst;
 
@@ -54,7 +54,7 @@ public class DownloadInvoiceCommandHandler
             IssueDate = invoice.IssueDate,
             ClientName = invoice.Client.Name,
             ClientCompany = invoice.Client.Company,
-            Items = invoice.Items.Select(x => new InvoicePdfItemDto
+            Items = invoice.InvoiceItems.Select(x => new InvoicePdfItemDto
             {
                 Service = x.Service,
                 Detail = x.Detail,

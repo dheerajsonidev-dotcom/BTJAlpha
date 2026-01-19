@@ -37,7 +37,7 @@ public class GetAllInvoiceQueryHandler
         {
             var query = _unitOfWork.Repository<Invoice>()
                 .Entities()
-                .Include(x => x.Items)          // ✅ this loads invoice items
+                .Include(x => x.InvoiceItems)          // ✅ this loads invoice items
                 .Include(x => x.Client)
                 .Include(x => x.Project)
                 .OrderByDescending(x => x.CreatedOn);

@@ -58,7 +58,7 @@ public class CreateInvoiceCommandHandler
             invoice.Id = Guid.NewGuid();
 
             // Link Items
-            foreach (var item in invoice.Items)
+            foreach (var item in invoice.InvoiceItems)
             {
                 item.InvoiceId = invoice.Id;
             }
