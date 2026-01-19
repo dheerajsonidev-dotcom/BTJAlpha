@@ -82,9 +82,10 @@
             class="badge px-3 py-2"
             [ngClass]="{
               'bg-success': meeting.status === 'Completed',
-              'bg-warning text-dark': meeting.status === 'Pending',
+              'bg-warning text-dark': meeting.status === 'Needs Reschelduling',
               'bg-info': meeting.status === 'Scheduled',
               'bg-secondary': meeting.status === 'Cancelled'
+              
             }"
           >
             {{ meeting.status }}
