@@ -88,14 +88,15 @@ export class AddMeeting {
 
   constructor(private fb: FormBuilder) {
     this.meetingForm = this.fb.group({
+      id: [null],
       clientId: [null],
       projectId: [null],
       title: ['', Validators.required],
-      meetingType: ['Client', Validators.required],
+      // meetingType: ['Client', Validators.required],
       meetingDate: ['', Validators.required],
       suggestedFollowUpDate: ['', Validators.required],
       location: [''],
-      meetingLink: [''],
+      // meetingLink: [''],
       meetingSummary: [''],
       nextSteps: [''],
       status: ['Scheduled'],
@@ -140,7 +141,7 @@ export class AddMeeting {
 
 
 ngOnChanges(changes: SimpleChanges): void {
-  if (changes['meetingData'] && this.meetingData) {
+  if (changes['meetingData'] && this.meetingData && this.isEdit) {
     debugger
     this.patchMeetingForm(this.meetingData);
   }
@@ -152,11 +153,11 @@ patchMeetingForm(data: any) {
     clientId: this.clientId,
     projectId: this.projectId,
     title: data.title,
-    meetingType: data.meetingType,
+    // meetingType: data.meetingType,
     meetingDate: this.toDateInput(data.meetingDate),
     suggestedFollowUpDate: this.toDateInput(data.suggestedFollowUpDate),
     location: data.location,
-    meetingLink: data.meetingLink,
+    // meetingLink: data.meetingLink,
     meetingSummary: data.meetingSummary,
     nextSteps: data.nextSteps,
     status: this.mapStatus(data.status), // enum number

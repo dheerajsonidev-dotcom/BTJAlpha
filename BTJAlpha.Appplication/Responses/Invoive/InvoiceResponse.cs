@@ -7,7 +7,8 @@ public class InvoiceResponse
     public Guid Id { get; set; }
     public required string Name { get; set; }
     public string Service { get; set; } // SEO Slug
-    public DateTime IssueDate { get; set; } 
+    public DateTime IssueDate { get; set; }
+    public DateTime DueDate { get; set; }
 
     // --- Direct Relationships (Foreign Keys) ---
     // This makes SQL queries extremely fast compared to generic attributes

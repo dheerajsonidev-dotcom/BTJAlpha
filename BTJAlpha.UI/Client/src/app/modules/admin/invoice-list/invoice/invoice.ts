@@ -145,6 +145,7 @@ toDateInput(value: Date | string  | null): Date| string | null {
   return date.toISOString().split('T')[0]; // "2026-01-30"
 }
 
+
 patchInvoiceForm(data: InvoiceModel) {
   this.invoiceForm.patchValue({
     id: this.isEdit ? data.id : null,
@@ -172,7 +173,7 @@ patchInvoiceForm(data: InvoiceModel) {
   data.invoiceItems?.forEach(item => {
     this.invoiceItems.push(
       this.fb.group({
-        id: [item.id ?? null],
+        id: [data.id ?? null],
         service: [item.service, Validators.required],
         detail: [item.detail, Validators.required],
         cost: [item.cost, [Validators.required, Validators.min(0)]],
@@ -200,6 +201,7 @@ patchInvoiceForm(data: InvoiceModel) {
   const val = this.invoiceForm.value;
 
   const payload: InvoiceModel = {
+    id:val.id,
     clientId: val.clientId,
     projectId: val.projectId,
 
@@ -213,7 +215,7 @@ patchInvoiceForm(data: InvoiceModel) {
       : null,
 
     invoiceItems: val.invoiceItems?.map((item: any) => ({
-      id: item.id ?? null,
+      id:  null,
       service: item.service,
       detail: item.detail,
       cost: Number(item.cost)
