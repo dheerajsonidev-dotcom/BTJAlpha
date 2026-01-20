@@ -1,10 +1,11 @@
 using BTJAlpha.Api.Extensions;
 using BTJAlpha.Application.Extensions;
+using BTJAlpha.Application.Interfaces.Invoices;
 using BTJAlpha.Infrastructure.Extensions;
 using BTJAlpha.Persistance.Extensions;
 using Microsoft.AspNetCore.Http.Features;
-using System.Text.Json.Serialization;
 using QuestPDF.Infrastructure;
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,6 +29,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddSharedInfrastructure();
 builder.Services.AddInfrastructureServices();
+builder.Services.AddScoped<IInvoicePdfService, InvoicePdfService>();
 //builder.Services.AddPolicies();
 
 
@@ -105,7 +107,7 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
-//app.UseStaticFiles();
+app.UseStaticFiles();
 
 //app.UseMiddleware<ErrorHandlerMiddleware>();
 

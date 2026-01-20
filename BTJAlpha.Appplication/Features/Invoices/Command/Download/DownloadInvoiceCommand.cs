@@ -37,6 +37,7 @@ public class DownloadInvoiceCommandHandler
             .Entities()
             .Include(x => x.InvoiceItems)
             .Include(x => x.Client)
+            .ThenInclude(c => c.Address)
             .Where(x => x.ClientId == request.ClientId)
             .OrderByDescending(x => x.CreatedOn)
             .FirstOrDefaultAsync(ct);
@@ -54,6 +55,9 @@ public class DownloadInvoiceCommandHandler
             IssueDate = invoice.IssueDate,
             ClientName = invoice.Client.Name,
             ClientCompany = invoice.Client.Company,
+            ClientAddress = $"{invoice.Client.Address.Street}, " +
+                            $"{invoice.Client.Address.City}, " +
+                            $"{invoice.Client.Address.State} - {invoice.Client.Address.Pincode}",
             Items = invoice.InvoiceItems.Select(x => new InvoicePdfItemDto
             {
                 Service = x.Service,

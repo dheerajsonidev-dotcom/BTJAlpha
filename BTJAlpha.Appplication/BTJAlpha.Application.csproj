@@ -20,4 +20,8 @@
     <ProjectReference Include="..\BTJAlpha.Shared\BTJAlpha.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>

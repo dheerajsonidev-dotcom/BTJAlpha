@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="btjlogo.webp" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.1">
@@ -18,9 +22,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Page Include="btjlogo.webp" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BTJAlpha.Appplication\BTJAlpha.Application.csproj" />
     <ProjectReference Include="..\BTJAlpha.Infrastructures\BTJAlpha.Infrastructures.csproj" />
     <ProjectReference Include="..\BTJAlpha.Persistence\BTJAlpha.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\assets\images\btjlogo.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
