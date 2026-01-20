@@ -5,6 +5,7 @@ import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ProjectService } from '../../../../../core/services/project.service';
 import { Project } from '../../../../../core/models/client.model';
+import { EditorModule } from 'primeng/editor';
 
 export function futureDateValidator(
   control: AbstractControl
@@ -22,9 +23,29 @@ export function futureDateValidator(
   return selectedDate > today ? null : { notFutureDate: true };
 };
 
+export function completionAfterStartValidator(
+  control: AbstractControl
+): ValidationErrors | null {
+  const start = control.get('startDate')?.value;
+  const end = control.get('estimatedCompletionDate')?.value;
+
+  if (!start || !end) return null;
+
+  const startDate = new Date(start);
+  const endDate = new Date(end);
+
+  startDate.setHours(0, 0, 0, 0);
+  endDate.setHours(0, 0, 0, 0);
+
+  return endDate > startDate
+    ? null
+    : { completionBeforeStart: true };
+}
+
+
 @Component({
   selector: 'app-add-project',
-  imports: [CommonModule, ReactiveFormsModule, ButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, ButtonModule,EditorModule],
   templateUrl: './add-project.html',
   styleUrl: './add-project.scss',
 })
@@ -50,10 +71,14 @@ export class AddProject {
       totalContractValue: ['', Validators.required],
       startDate: ['', Validators.required],
       estimatedCompletionDate: ['',
-        [Validators.required, futureDateValidator], // ✅ FIX
+        [Validators.required], // ✅ FIX
      ],
       description: [''],
-    });
+    },
+    {
+    validators: [completionAfterStartValidator]
+  }
+);
   }
 
 
@@ -65,6 +90,14 @@ export class AddProject {
   get f() {
     return this.projectForm.controls;
   }
+
+  ngOnInit() {
+  this.projectForm.get('startDate')?.valueChanges.subscribe(() => {
+    this.projectForm
+      .get('estimatedCompletionDate')
+      ?.updateValueAndValidity();
+  });
+}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['projectData'] && this.projectData && this.isEdit) {

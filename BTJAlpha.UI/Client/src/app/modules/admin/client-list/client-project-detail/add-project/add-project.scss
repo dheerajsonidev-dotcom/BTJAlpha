@@ -1,0 +1,47 @@
+/* PrimeNG Editor wrapper */
+.editor-wrapper {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Toolbar styling */
+.editor-wrapper ::ng-deep .ql-toolbar {
+  background: #f8f9fa;
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+  padding: 10px;
+}
+
+/* Editor content area */
+.editor-wrapper ::ng-deep .ql-container {
+  border: none;
+  font-size: 14px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Editor body */
+.editor-wrapper ::ng-deep .ql-editor {
+  min-height: 160px;
+  padding: 14px;
+  color: #212529;
+}
+
+/* Placeholder text */
+.editor-wrapper ::ng-deep .ql-editor.ql-blank::before {
+  color: #adb5bd;
+  font-style: normal;
+}
+
+/* Focus effect (matches Bootstrap inputs) */
+.editor-wrapper:focus-within {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Readonly mode (if ever needed) */
+.editor-wrapper.readonly {
+  background: #f8f9fa;
+}

@@ -13,6 +13,7 @@ import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { ClientService } from '../../../../core/services/client.service';
 import { Client } from '../../../../core/models/client.model';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-add-client',
@@ -31,14 +32,65 @@ export class AddClient implements OnChanges {
 
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
+  constructor(private http: HttpClient) {}
 
   loading = false;
+
+  ngOnInit() {
+this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) => {
+  if (pincode && pincode.length === 6) {
+    this.fetchCityState(pincode);
+  } else {
+    this.clearCityState();
+  }
+});
+}
+
+// made a proxy.conf.json file for this api to run
+fetchCityState(pincode: string) {
+  debugger
+  this.http.get<any>(`/pincode/${pincode}`)
+    .subscribe({
+      next: (res) => {
+        if (res[0].Status === 'Success') {
+          const postOffice = res[0].PostOffice[0];
+
+          this.clientForm.patchValue({
+            city: postOffice.District,
+            state: postOffice.State,
+            country: 'India'
+          });
+          debugger
+
+          // clear pincode error if valid
+          this.clientForm.get('pincode')?.setErrors(null);
+        } else {
+          this.setInvalidPincode();
+        }
+      },
+      error: () => {
+        this.setInvalidPincode();
+      }
+    });
+}
+
+setInvalidPincode() {
+  this.clearCityState();
+  this.clientForm.get('pincode')?.setErrors({ invalidPincode: true });
+}
+
+clearCityState() {
+  this.clientForm.patchValue({
+    city: '',
+    state: ''
+  });
+}
 
   clientForm = this.fb.group({
     id: [null],
     company: ['', Validators.required],
     name: ['', Validators.required],
-    phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10,15}$')]],
+    phoneNumber: ['', [Validators.required, Validators.pattern('^[6-9][0-9]*$'),Validators.maxLength(10),Validators.minLength(10)]],
     email: ['', [Validators.required, Validators.email]],
     // Single address object for UI simplicity, will be mapped to List for API
     street: ['', Validators.required],
@@ -46,7 +98,7 @@ export class AddClient implements OnChanges {
     city: ['', Validators.required],
     state: ['', Validators.required],
     country: ['India', Validators.required],
-    pincode: [null, [Validators.required, Validators.pattern('^[0-9]{5,6}$')]],
+    pincode: ['', [Validators.required, Validators.pattern('^[0-9]{5,6}$')]],
   });
 
   ngOnChanges(changes: SimpleChanges): void {

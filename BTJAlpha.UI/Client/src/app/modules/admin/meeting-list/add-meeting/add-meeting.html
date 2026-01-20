@@ -69,6 +69,27 @@
       class="form-control form-control-lg"
       formControlName="suggestedFollowUpDate"
     />
+
+     <!-- SUGGESTED FOLLOW UP DATE ERROR -->
+      <div
+        *ngIf="
+          meetingForm.get('suggestedFollowUpDate')?.touched &&
+          (
+            meetingForm.get('suggestedFollowUpDate')?.invalid ||
+            meetingForm.errors?.['followUpBeforeMeeting']
+          )
+        "
+        class="text-danger small mt-1"
+      >
+        <div *ngIf="meetingForm.get('suggestedFollowUpDate')?.errors?.['required']">
+          Suggested follow-up date is required
+        </div>
+
+        <div *ngIf="meetingForm.errors?.['followUpBeforeMeeting']">
+          Suggested follow-up date must be greater than meeting date
+        </div>
+      </div>
+
   </div>
 
   <!-- LOCATION -->
@@ -147,6 +168,15 @@
        <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
           <i class="bi bi-check-circle me-2"></i> 
           Save Meeting
+        </button>
+        <button
+              type="submit"
+              (click)="submit()"  
+              class="btn btn-primary px-5 shadow-sm"
+              [disabled]="meetingForm.invalid || loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isEdit ? 'Update Meeting' : 'Create Meeting' }}
         </button>
      </div>
 
