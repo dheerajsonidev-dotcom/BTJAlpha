@@ -21,6 +21,6 @@ ngOnInit(){
   this.invoice = history.state?.invoice;
   if(this.invoice!=null)
     this.loading=false;
-  debugger
+  // debugger
 }
 }

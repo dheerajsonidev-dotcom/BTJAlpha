@@ -22,7 +22,7 @@ ngOnInit(){
   this.meeting = history.state?.meeting;
   if(this.meeting!=null)
     this.loading=false;
-  debugger
+  // debugger
 
   if(this.meeting.status === 0)
     this.meetingStatus='Completed';

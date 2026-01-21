@@ -40,7 +40,7 @@
             <small
               class="text-danger d-block mt-2"
               *ngIf="
-                invoiceForm.get('name')?.touched && invoiceForm.get('name')?.invalid
+                invoiceForm.get('clientId')?.touched && invoiceForm.get('clientId')?.invalid
               "
             >
               <i class="bi bi-exclamation-circle me-1"></i> Client is required
@@ -91,9 +91,28 @@
           <div class="col-md-4 mb-4">
             <label class="form-label fw-bold text-dark mb-2">
               <i class="bi bi-calendar2 text-primary me-2"></i>
-              Invoice Date
+              Invoice Date <span class="text-danger">*</span>
             </label>
-            <input type="date" class="form-control form-control-lg" formControlName="issueDate" />
+            <input
+              type="date"
+              class="form-control form-control-lg"
+              formControlName="issueDate"
+              [class.is-invalid]="
+                invoiceForm.get('issueDate')?.invalid &&
+                invoiceForm.get('issueDate')?.touched
+              "
+            />
+
+            <small
+              class="text-danger d-block mt-2"
+              *ngIf="
+                invoiceForm.get('issueDate')?.touched &&
+                invoiceForm.get('issueDate')?.errors?.['required']
+              "
+            >
+              <i class="bi bi-exclamation-circle me-1"></i>
+              Invoice date is required
+            </small>
           </div>
         </div>
       </div>
@@ -128,7 +147,21 @@
                     class="form-control form-control-sm"
                     formControlName="service"
                     placeholder="Service name"
+                    [class.is-invalid]="
+                      item.get('service')?.invalid &&
+                      item.get('service')?.touched
+                    "
                   />
+
+                  <small
+                    class="text-danger"
+                    *ngIf="
+                      item.get('service')?.touched &&
+                      item.get('service')?.errors?.['required']
+                    "
+                  >
+                    Service name is required
+                  </small>
                 </td>
                 <td>
                   <textarea
@@ -136,17 +169,54 @@
                     class="form-control form-control-sm"
                     formControlName="detail"
                     placeholder="Service detail"
+                    [class.is-invalid]="
+                      item.get('detail')?.invalid &&
+                      item.get('detail')?.touched
+                    "
+                  ></textarea>
+
+                  <small
+                    class="text-danger"
+                    *ngIf="
+                      item.get('detail')?.touched &&
+                      item.get('detail')?.errors?.['required']
+                    "
                   >
-                  </textarea>
+                    Service detail is required
+                  </small>
                 </td>
                 <td>
                   <input
-                    type="number"
-                    class="form-control form-control-sm text-end"
-                    formControlName="cost"
-                    placeholder="0"
-                    step="1"
-                  />
+                      type="number"
+                      class="form-control form-control-sm text-end"
+                      formControlName="cost"
+                      placeholder="0"
+                      step="1"
+                      [class.is-invalid]="
+                        item.get('cost')?.invalid &&
+                        item.get('cost')?.touched
+                      "
+                    />
+
+                    <small
+                      class="text-danger"
+                      *ngIf="
+                        item.get('cost')?.touched &&
+                        item.get('cost')?.errors?.['required']
+                      "
+                    >
+                      Cost is required
+                    </small>
+
+                    <small
+                      class="text-danger"
+                      *ngIf="
+                        item.get('cost')?.touched &&
+                        item.get('cost')?.errors?.['min']
+                      "
+                    >
+                      Cost cannot be negative
+                    </small>
                 <!-- </td> -->
                 <!-- <td class="text-center align-middle"> -->
                   <!-- <div class="form-check form-switch d-flex justify-content-center"> -->
@@ -228,7 +298,6 @@
               type="submit"
               (click)="submit()"
               class="btn btn-primary px-5 shadow-sm"
-              [disabled]="invoiceForm.invalid || loading"
             >
               <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
               {{ isEdit ? 'Update Invoice' : 'Create Invoice' }}

@@ -149,7 +149,7 @@
           <div class="d-flex align-items-center justify-content-between">
             <div>
               <p class="text-muted mb-1">Total Invoices</p>
-              <h3 class="fw-bold text-primary mb-0">{{ clients.length || 0 }}</h3>
+              <h3 class="fw-bold text-primary mb-0">{{ invocies.length || 0 }}</h3>
             </div>
             <i
               class="bi bi-receipt-cutoff"
@@ -165,7 +165,7 @@
           <div class="d-flex align-items-center justify-content-between">
             <div>
               <p class="text-muted mb-1">Total Value</p>
-              <h3 class="fw-bold text-success mb-0">${{ getTotalValue() | number : '1.2-2' }}</h3>
+              <h3 class="fw-bold text-success mb-0">₹{{ getTotalValue() | number : '1.2-2' }}</h3>
             </div>
             <i class="bi bi-cash-coin" style="font-size: 2.5rem; color: rgba(40, 167, 69, 0.3)"></i>
           </div>

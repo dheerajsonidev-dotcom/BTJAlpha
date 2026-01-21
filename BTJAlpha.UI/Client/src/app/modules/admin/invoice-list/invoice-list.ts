@@ -84,7 +84,7 @@ export class InvoiceList {
    * Open drawer for new invoice
    */
   openNew(): void {
-    debugger;
+    // debugger;
     this.isEdit = false;
     // this.selectedInvoice = {
     //   id: 0,
@@ -124,7 +124,7 @@ export class InvoiceList {
 
     this.invoiceSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.invocies = res.data.data;
           this.totalRecords = res.totalRecords;
@@ -143,18 +143,25 @@ export class InvoiceList {
     });
   }
 
-  /**
-   * Calculate total value of all invoices
-   */
-  getTotalValue(): number {
-    if (!this.clients || this.clients.length === 0) {
-      return 0;
-    }
-    return this.clients.reduce((total, invoice) => {
-      const price = parseFloat(invoice.price) || 0;
-      return total + price;
-    }, 0);
+/**
+ * Calculate total value of all invoices
+ * (sum of all invoiceItems.cost)
+ */
+getTotalValue(): number {
+  if (!this.invocies || this.invocies.length === 0) {
+    return 0;
   }
+
+  return this.invocies.reduce((grandTotal: number, invoice: any) => {
+    const invoiceTotal = (invoice.invoiceItems || []).reduce(
+      (sum: number, item: any) => sum + (Number(item.cost) || 0),
+      0
+    );
+
+    return grandTotal + invoiceTotal;
+  }, 0);
+}
+
 
 
 generatePdf(invoice: any) {
@@ -171,10 +178,10 @@ generatePdf(invoice: any) {
   isGstIncluded:addGst,
  };
   // Call backend / PDF logic here
-  debugger
+  // debugger
   this.invoiceSerivce.download(values).subscribe({
   next: (blob: Blob) => {
-    debugger
+    // debugger
     const url = window.URL.createObjectURL(blob);
 
     const a = document.createElement('a');
@@ -197,7 +204,7 @@ generatePdf(invoice: any) {
 };
 
   viewInvoice(invoice: any) {
-    debugger;
+    // debugger;
       this.router.navigate(
     ['/admin/view-invoice', invoice.id],
     {

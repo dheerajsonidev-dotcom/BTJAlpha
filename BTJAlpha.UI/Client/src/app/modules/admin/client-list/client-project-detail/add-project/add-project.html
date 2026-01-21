@@ -36,6 +36,11 @@
           class="form-control form-control-lg"
           formControlName="name"
         />
+        <!-- error -->
+         <div class="text-danger small mt-1" *ngIf="isInvalid('name')">
+          Project name is required
+        </div>
+
       </div>
 
       <!-- START DATE -->
@@ -49,13 +54,17 @@
           class="form-control form-control-lg"
           formControlName="startDate"
         />
+        <!-- error -->
+         <div class="text-danger small mt-1" *ngIf="isInvalid('startDate')">
+            Start date is required
+          </div>
       </div>
 
       <!-- ESTIMATED COMPLETION DATE -->
       <div class="col-md-4 mb-4">
         <label class="form-label fw-bold">
           <i class="bi bi-calendar-check text-primary me-2"></i>
-          Estimated Completion Date
+          Estimated Completion Date <span class="text-danger">*</span>
         </label>
         <input
           type="date"
@@ -102,6 +111,10 @@
           <option [ngValue]="1">Term Based</option>
           <option [ngValue]="2">Hourly</option>
         </select>
+        <!-- error -->
+         <div class="text-danger small mt-1" *ngIf="isInvalid('billingType')">
+          Billing type is required
+        </div>
       </div>
 
       <!-- TOTAL CONTRACT VALUE -->
@@ -115,6 +128,11 @@
           class="form-control form-control-lg"
           formControlName="totalContractValue"
         />
+        <!-- error -->
+         <div class="text-danger small mt-1" *ngIf="isInvalid('totalContractValue')">
+          Contract value is required
+        </div>
+
       </div>
 
       <!-- CLIENT -->
@@ -148,7 +166,7 @@
       </div>
       
       <!-- PROJECT ASSIGN TO  -->
-      <div class="col-4 mb-4">
+      <!-- <div class="col-4 mb-4">
         <label class="form-label fw-bold">
           <i class="bi bi-card-text text-primary me-2"></i>
           Project Assign To
@@ -157,30 +175,30 @@
           type="text"
           class="form-control form-control-lg"
         />
-      </div>
+      </div> -->
 
-   <div class="col-12 mb-4">
-  <label class="form-label fw-bold mb-2">
-    <i class="bi bi-card-text text-primary me-2"></i>
-    Milestone
-  </label>
+      <!-- Milestone -->
+      <!-- <div class="col-12 mb-4">
+        <label class="form-label fw-bold mb-2">
+          <i class="bi bi-card-text text-primary me-2"></i>
+          Milestone
+        </label>
 
-  <div class="editor-wrapper">
-    <p-editor
-  [style]="{ height: '220px' }"
-  [modules]="{
-    toolbar: [
-      ['bold', 'italic', 'underline'],
-      [{ list: 'ordered' }, { list: 'bullet' }],
-      ['link'],
-      ['clean']
-    ]
-  }"
-></p-editor>
+        <div class="editor-wrapper">
+          <p-editor
+        [style]="{ height: '220px' }"
+        [modules]="{
+          toolbar: [
+            ['bold', 'italic', 'underline'],
+            [{ list: 'ordered' }, { list: 'bullet' }],
+            ['link'],
+            ['clean']
+          ]
+        }"
+      ></p-editor>
 
-  </div>
-</div>
-
+        </div>
+      </div> -->
 
     </div>
   </div>

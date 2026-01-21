@@ -2,6 +2,42 @@
   <form [formGroup]="meetingForm">
 
    <div class="row">
+        <!-- CLIENT DROPDOWN -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-bold">Select Client <span class="text-danger">*</span></label>
+          <select
+            class="form-select form-select-lg"
+            formControlName="clientId"
+          >
+            <option [ngValue]="null">Select Client...</option>
+            <option *ngFor="let c of clients" [ngValue]="c.id">
+              {{ c.company }}
+            </option>
+          </select>
+          <!-- error messege for client -->
+          <div class="text-danger small mt-1" *ngIf="isInvalid('clientId')">
+            Client is required
+          </div>       
+        </div>
+
+        <!-- PROJECT DROPDOWN -->
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-bold">Select Project <span class="text-danger">*</span></label>
+          <select
+            class="form-select form-select-lg"
+            formControlName="projectId"
+            [disabled]="!meetingForm.get('clientId')?.value"
+          >
+            <option [ngValue]="null">Select Project...</option>
+            <option *ngFor="let p of projects" [ngValue]="p.id">
+              {{ p.name }}
+            </option>
+          </select>
+          <!-- error messege for project -->
+           <div class="text-danger small mt-1" *ngIf="isInvalid('projectId')">
+              Project is required
+            </div>
+        </div>
 
   <!-- TITLE -->
   <div class="col-md-4 mb-4">
@@ -14,6 +50,11 @@
       formControlName="title"
       placeholder="Meeting title"
     />
+    <!-- error message for title -->
+     <div class="text-danger small mt-1" *ngIf="isInvalid('title')">
+        Meeting title is required
+      </div>
+
   </div>
 
   <!-- MEETING TYPE -->
@@ -59,6 +100,11 @@
       class="form-control form-control-lg"
       formControlName="meetingDate"
     />
+    <!-- error message for meeting date -->
+     <div class="text-danger small mt-1" *ngIf="isInvalid('meetingDate')">
+        Meeting date is required
+      </div>
+
   </div>
 
   <!-- SUGGESTED FOLLOW UP DATE -->
@@ -71,24 +117,24 @@
     />
 
      <!-- SUGGESTED FOLLOW UP DATE ERROR -->
-      <div
-        *ngIf="
-          meetingForm.get('suggestedFollowUpDate')?.touched &&
-          (
-            meetingForm.get('suggestedFollowUpDate')?.invalid ||
-            meetingForm.errors?.['followUpBeforeMeeting']
-          )
-        "
-        class="text-danger small mt-1"
-      >
-        <div *ngIf="meetingForm.get('suggestedFollowUpDate')?.errors?.['required']">
-          Suggested follow-up date is required
+        <div
+          *ngIf="
+            (meetingForm.get('suggestedFollowUpDate')?.touched ||
+            meetingForm.get('suggestedFollowUpDate')?.dirty) &&
+            (meetingForm.get('suggestedFollowUpDate')?.invalid ||
+            meetingForm.errors?.['followUpBeforeMeeting'])
+          "
+          class="text-danger small mt-1"
+        >
+          <!-- <div *ngIf="meetingForm.get('suggestedFollowUpDate')?.errors?.['required']">
+            Suggested follow-up date is required
+          </div> -->
+
+          <div *ngIf="meetingForm.errors?.['followUpBeforeMeeting']">
+            Suggested follow-up date must be after meeting date
+          </div>
         </div>
 
-        <div *ngIf="meetingForm.errors?.['followUpBeforeMeeting']">
-          Suggested follow-up date must be greater than meeting date
-        </div>
-      </div>
 
   </div>
 
@@ -134,8 +180,15 @@
       formControlName="participants"
       placeholder="John, Sarah, Client Team"
     />
+    <!-- error message for participants -->
+     <div class="text-danger small mt-1" *ngIf="isInvalid('participants')">
+        Participants are required
+      </div>
+
   </div>
+
 </div>
+
 <div class="row">
   <!-- DESCRIPTION -->
   <div class="col-md-6 mb-4">
@@ -165,15 +218,14 @@
         <i class="bi bi-arrow-clockwise me-2"></i>
           Reset
        </button> 
-       <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
+       <!-- <button type="button" class="btn btn-primary btn-lg px-5 fw-bold" (click)="submit()">
           <i class="bi bi-check-circle me-2"></i> 
           Save Meeting
-        </button>
+        </button> -->
         <button
               type="submit"
               (click)="submit()"  
               class="btn btn-primary px-5 shadow-sm"
-              [disabled]="meetingForm.invalid || loading"
             >
               <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
               {{ isEdit ? 'Update Meeting' : 'Create Meeting' }}

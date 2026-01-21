@@ -9,6 +9,8 @@ import { AddMeeting } from '../../modules/admin/meeting-list/add-meeting/add-mee
 import { ViewProject } from '../../modules/admin/client-list/client-project-detail/view-project/view-project';
 import { ViewMeetings } from '../../modules/admin/meeting-list/view-meetings/view-meetings';
 import { ViewInvoice } from '../../modules/admin/invoice-list/view-invoice/view-invoice';
+import { HelpSupport } from '../../modules/admin/help-support/help-support';
+import { Setting } from '../../modules/admin/setting/setting';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -73,5 +75,15 @@ export default [
     path: 'add-meeting',
     title: 'Add Meetings | Admin',
     component: AddMeeting,
+  },
+  {
+    path: 'help-support',
+    title: 'Help Support | Admin',
+    component: HelpSupport,
+  },
+  {
+    path: 'setting',
+    title: 'Setting | Admin',
+    component: Setting,
   },
 ] as Routes;
