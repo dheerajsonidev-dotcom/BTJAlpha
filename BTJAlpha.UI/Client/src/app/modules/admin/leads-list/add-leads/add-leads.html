@@ -1,0 +1,154 @@
+<div class="px-3 py-3 invoice-form-container">
+  <form [formGroup]="leadForm">
+
+    <div class="row">
+
+      <!-- COMPANY NAME -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Company Name <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="companyName"
+          placeholder="Company name"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('companyName')">
+          Company name is required
+        </div>
+      </div>
+
+      <!-- CONTACT NAME -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Contact Name <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="contactName"
+          placeholder="Contact person"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('contactName')">
+          Contact name is required
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Email <span class="text-danger">*</span>
+        </label>
+        <input
+          type="email"
+          class="form-control form-control-lg"
+          formControlName="email"
+          placeholder="example@email.com"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('email')">
+          Valid email is required
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Phone Number <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="phoneNumber"
+          placeholder="+91 XXXXXXXX"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('phoneNumber')">
+          Phone number is required
+        </div>
+      </div>
+
+      <!-- SOURCE -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Source <span class="text-danger">*</span>
+        </label>
+        <select
+          class="form-select form-select-lg"
+          formControlName="source"
+        >
+          <option [ngValue]="null">Select Source...</option>
+          <option value="Referral">Referral</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Website">Website</option>
+          <option value="Other">Other</option>
+        </select>
+        <div class="text-danger small mt-1" *ngIf="isInvalid('source')">
+          Source is required
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-md-4 mb-3" *ngIf="isEdit">
+        <label class="form-label fw-bold">Status</label>
+        <select class="form-select form-select-lg" formControlName="status">
+          <option [ngValue]="0">New</option>
+          <option [ngValue]="1">Contacted</option>
+          <option [ngValue]="2">Qualified</option>
+          <option [ngValue]="3">Lost</option>
+        </select>
+      </div>
+
+      <!-- ESTIMATED VALUE -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Estimated Value
+        </label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="estimatedValue"
+          placeholder="₹ Amount"
+        />
+      </div>
+
+    </div>
+
+    <div class="row">
+
+      <!-- REQUIREMENTS -->
+      <div class="col-md-12 mb-4">
+        <label class="form-label fw-bold">
+          Requirements
+        </label>
+        <textarea
+          rows="3"
+          class="form-control form-control-lg"
+          formControlName="requirements"
+          placeholder="Client requirements"
+        ></textarea>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="d-flex gap-3 justify-content-end">
+        <button
+          type="button"
+          class="btn btn-light border px-5"
+          (click)="leadForm.reset()"
+        >
+          <i class="bi bi-arrow-clockwise me-2"></i>
+          Reset
+        </button>
+
+        <button
+          type="submit"
+          (click)="submit()"
+          class="btn btn-primary px-5 shadow-sm"
+        >
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ isEdit ? 'Update Lead' : 'Create Lead' }}
+        </button>
+      </div>
+
+    </div>
+  </form>
+</div>

@@ -1,0 +1,119 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-briefcase-fill text-primary fs-5"></i>
+      <h6 class="fw-bold text-primary mb-0">Lead Information</h6>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-3">Loading lead details...</p>
+    </div>
+
+    <!-- VIEW MODE -->
+    <div *ngIf="!loading && lead" class="row g-4">
+
+      <!-- COMPANY NAME -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-building text-primary me-2"></i>
+          Company Name
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ lead.companyName }}
+        </div>
+      </div>
+
+      <!-- CONTACT NAME -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person-fill text-primary me-2"></i>
+          Contact Name
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ lead.contactName }}
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-envelope-fill text-primary me-2"></i>
+          Email
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ lead.email }}
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-telephone-fill text-primary me-2"></i>
+          Phone Number
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ lead.phoneNumber }}
+        </div>
+      </div>
+
+      <!-- SOURCE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-diagram-3-fill text-primary me-2"></i>
+          Source
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ lead.source }}
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-flag-fill text-primary me-2"></i>
+          Status
+        </label>
+        <div>
+          <span
+            class="badge px-3 py-2"
+            [ngClass]="{
+              'bg-primary': leadStatus === 'New',
+              'bg-info': leadStatus === 'Contacted',
+              'bg-success': leadStatus === 'Qualified',
+              'bg-danger': leadStatus === 'Lost'
+            }"
+          >
+            {{ leadStatus }}
+          </span>
+        </div>
+      </div>
+
+      <!-- ESTIMATED VALUE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-currency-rupee text-primary me-2"></i>
+          Estimated Value
+        </label>
+        <div class="view-field bg-light p-2 rounded fw-bold text-success">
+          ₹ {{ lead.estimatedValue | number }}
+        </div>
+      </div>
+
+      <!-- REQUIREMENTS -->
+      <div class="col-md-8">
+        <label class="form-label fw-bold">
+          <i class="bi bi-journal-text text-primary me-2"></i>
+          Requirements
+        </label>
+        <div class="view-field bg-light p-3 rounded">
+          {{ lead.requirements || '-' }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
