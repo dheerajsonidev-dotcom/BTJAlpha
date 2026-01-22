@@ -7,9 +7,9 @@ using MediatR;
 
 namespace BTJAlpha.Application.Features.Leads.Commands.Create
 {
-    public class CreateLeadCommand : IRequest<Result<Guid>>
+    public class CreateLeadCommand : CreateLeadRequest, IRequest<Result<Guid>>
     {
-        public CreateLeadRequest Request { get; set; }
+        
     }
 
     public class CreateLeadCommandHandler
@@ -23,12 +23,11 @@ namespace BTJAlpha.Application.Features.Leads.Commands.Create
         }
 
         public async Task<Result<Guid>> Handle(
-            CreateLeadCommand command,
+            CreateLeadCommand req,
             CancellationToken cancellationToken)
         {
             try
             {
-                var req = command.Request;
 
                 var lead = new Lead
                 {

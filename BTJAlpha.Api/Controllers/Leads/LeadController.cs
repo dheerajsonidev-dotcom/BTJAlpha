@@ -32,9 +32,9 @@ namespace BTJAlpha.Api.Controllers
 
 
 
-        [HttpPost("Create")]
+        [HttpPost("create")]
         public async Task<IActionResult> Create(
-            [FromBody] CreateLeadCommand command)
+           CreateLeadCommand command)
         {
             var result = await _mediator.Send(command);
             return Ok(result);

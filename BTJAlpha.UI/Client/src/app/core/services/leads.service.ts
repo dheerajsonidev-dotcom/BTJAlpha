@@ -11,7 +11,7 @@ import { PagingRequestModel, PDFmodel } from '../models/PagingRequestModel.model
 @Injectable({ providedIn: 'root' })
 export class LeadsService {
   private api = environment.baseWebApiUrl;
-  private baseUrl = `${this.api}/leads`;
+  private baseUrl = `${this.api}/lead`;
 
   constructor(private http: HttpClient) {}
 

@@ -47,7 +47,7 @@ export class LeadsList {
 
   loadLeads() {
     this.loading = true;
-
+debugger
     this.leadsService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
         if (res.succeeded) {
@@ -56,6 +56,7 @@ export class LeadsList {
         }
         this.loading = false;
         this.cdr.detectChanges();
+        debugger
       },
         error: (err) => {
         console.error(err);
