@@ -31,12 +31,24 @@ export class AddLeads {
     companyName: ['', Validators.required],
     contactName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    phoneNumber: ['', Validators.required],
+    phoneNumber: ['',
+      [
+        Validators.required,
+        Validators.pattern(/^[6-9][0-9]{9}$/)
+      ],
+    ],
     source: [null, Validators.required],
     status: [null],
     estimatedValue: [null],
     requirements: [''],
   });
+
+  allowOnlyDigits(event: KeyboardEvent) {
+  const charCode = event.which ? event.which : event.keyCode;
+  if (charCode < 48 || charCode > 57) {
+    event.preventDefault();
+  }
+}
 
 ngOnChanges(changes: SimpleChanges): void {
   if (changes['leadData'] && this.leadData && this.isEdit) {
