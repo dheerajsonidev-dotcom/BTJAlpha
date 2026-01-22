@@ -54,21 +54,6 @@ export class ClientList {
     pageSize: 10,
   };
 
-  clients = [
-    {
-      id: 1,
-      companyName: 'ABC Company',
-      address: 'Street 12, New York, USA',
-      email: 'client@abc.com',
-    },
-    {
-      id: 2,
-      companyName: 'XYZ Seller',
-      address: 'Market Road, London, UK',
-      email: 'xyz@seller.com',
-    },
-  ];
-
   sendInvoice(client: any) {
     console.log('Send invoice to:', client);
     alert(`Invoice page for ${client.companyName}`);
@@ -132,6 +117,11 @@ export class ClientList {
     });
   }
 
+  viewProject(id: any) {
+    // debugger;
+    this.router.navigate(['/admin/client-project', id]);
+  }
+
   /**
    * Delete client
    */
@@ -167,8 +157,5 @@ export class ClientList {
   //   });
   // }
 
-  viewProject(id: any) {
-    // debugger;
-    this.router.navigate(['/admin/client-project', id]);
-  }
+
 }

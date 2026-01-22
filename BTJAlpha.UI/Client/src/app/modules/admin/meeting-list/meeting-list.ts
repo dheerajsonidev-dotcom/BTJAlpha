@@ -109,9 +109,9 @@ export class MeetingList {
   /**
    * Open drawer for edit
    */
-  editMeeting(invoice: any): void {
+  editMeeting(meeting: any): void {
     this.isEdit = true;
-    this.selectedMeeting = { ...invoice };
+    this.selectedMeeting = { ...meeting };
     this.visible = true;
   }
   /**
@@ -119,7 +119,7 @@ export class MeetingList {
    */
   onSaved(): void {
     this.visible = false;
-    // this.loadMeetings();
+    this.loadMeetings();
   }
   loadMeetings() {
     this.loading = true;

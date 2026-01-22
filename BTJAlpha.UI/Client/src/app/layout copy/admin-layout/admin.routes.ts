@@ -11,6 +11,9 @@ import { ViewMeetings } from '../../modules/admin/meeting-list/view-meetings/vie
 import { ViewInvoice } from '../../modules/admin/invoice-list/view-invoice/view-invoice';
 import { HelpSupport } from '../../modules/admin/help-support/help-support';
 import { Setting } from '../../modules/admin/setting/setting';
+import { LeadsList } from '../../modules/admin/leads-list/leads-list';
+import { ViewLeads } from '../../modules/admin/leads-list/view-leads/view-leads';
+import { AddLeads } from '../../modules/admin/leads-list/add-leads/add-leads';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -85,5 +88,20 @@ export default [
     path: 'setting',
     title: 'Setting | Admin',
     component: Setting,
+  },
+  {
+    path: 'leads-list',
+    title: 'Leads | Admin',
+    component: LeadsList,
+  },
+  {
+    path: 'view-leads/:leadId',
+    title: 'Leads Detail | Admin',
+    component: ViewLeads,
+  },
+  {
+    path: 'add-leads',
+    title: 'Add Leads | Admin',
+    component: AddLeads,
   },
 ] as Routes;
