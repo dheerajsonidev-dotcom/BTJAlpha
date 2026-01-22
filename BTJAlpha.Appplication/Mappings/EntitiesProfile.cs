@@ -134,8 +134,10 @@ public class EntitiesProfile : Profile
             .ForMember(dest => dest.Status, opt => opt.Ignore());
 
         // Entity → Response
-        CreateMap<Lead, LeadResponse>();
-
+        CreateMap<Lead, LeadResponse>()
+        .ForMember(dest => dest.Status,
+        opt => opt.MapFrom(src => src.Status.ToString()));
+        
         // Pagination
         CreateMap<PaginatedResult<Lead>, PaginatedResult<LeadResponse>>();
 

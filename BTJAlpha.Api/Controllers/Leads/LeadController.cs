@@ -2,7 +2,7 @@
 using BTJAlpha.Application.Features.Leads.Commands.Delete;
 using BTJAlpha.Application.Features.Leads.Commands.Update;
 using BTJAlpha.Application.Features.Leads.Queries.GetAll;
-using BTJAlpha.Application.Features.Leads.Queries.GetById;
+using BTJAlpha.Application.Features.Leads.Commands.UpdateStatus;
 using BTJAlpha.Application.Responses.Leads;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
@@ -23,11 +23,13 @@ namespace BTJAlpha.Api.Controllers
 
 
         [HttpPost("Get-All")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(
+        [FromBody] GetAllLeadsQuery query)
         {
-            var result = await _mediator.Send(new GetAllLeadsQuery());
+            var result = await _mediator.Send(query);
             return Ok(result);
         }
+
 
 
         [HttpPost("Create")]
@@ -65,15 +67,21 @@ namespace BTJAlpha.Api.Controllers
         }
 
 
-        [HttpGet("GetById/{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        [HttpPatch("Update-Status/{id}")]
+        public async Task<IActionResult> UpdateStatus(
+        Guid id,
+        [FromBody] UpdateLeadStatusCommand command)
         {
-            var result = await _mediator.Send(new GetLeadByIdQuery
+            if (id != command.Id)
             {
-                Id = id
-            });
+                return BadRequest(
+                    Result<Guid>.Fail("Lead ID mismatch"));
+            }
 
+            var result = await _mediator.Send(command);
             return Ok(result);
         }
+
+
     }
 }
