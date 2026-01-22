@@ -17,40 +17,77 @@
 
         <div class="row g-3 mb-4">
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Contact Person Name</label>
+            <label class="form-label fw-semibold">Contact Person Name<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
               formControlName="name"
               placeholder="Full name"
             />
+            <!-- error for Contact Person Name -->
+            <div *ngIf="clientForm.controls.name.touched && clientForm.controls.name.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.name.errors?.['required']">
+                Contact Person Name is required
+              </div>
+            </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Company Name</label>
+            <label class="form-label fw-semibold">Company Name<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
               formControlName="company"
               placeholder="e.g. BTJ Alpha Tech"
             />
+            <!-- error for company name -->
+            <div *ngIf="clientForm.controls.company.touched && clientForm.controls.company.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.company.errors?.['required']">
+                Company Name is required
+              </div>
+            </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Phone Number</label>
+            <label class="form-label fw-semibold">Phone Number<span class="text-danger">*</span></label>
             <input
               type="tel"
+               type="tel"
+              inputmode="numeric"
+              maxlength="10"
               class="form-control"
               formControlName="phoneNumber"
               placeholder="98XXXXXXXX"
             />
+            <!-- error for Phone Number -->
+            <div *ngIf="clientForm.controls.phoneNumber.touched && clientForm.controls.phoneNumber.invalid" class="text-danger small">
+                <div *ngIf="clientForm.controls.phoneNumber.errors?.['required']">
+                  Phone number is required
+                </div>
+                <div *ngIf="clientForm.controls.phoneNumber.errors?.['pattern']">
+                  Only digits are allowed and must start with 6, 7, 8, or 9
+                </div>
+                <div *ngIf="clientForm.controls.phoneNumber.errors?.['minlength'] || clientForm.controls.phoneNumber.errors?.['maxlength']">
+                  Phone number must be exactly 10 digits
+                </div>
+              </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Email Address</label>
+            <label class="form-label fw-semibold">Email Address<span class="text-danger">*</span></label>
             <input
               type="email"
               class="form-control"
               formControlName="email"
               placeholder="client@company.com"
             />
+             <!-- error for Email Address -->
+            <div *ngIf="clientForm.controls.email.touched && clientForm.controls.email.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.email.errors?.['required']">
+                Email is required
+              </div>
+              <div *ngIf="clientForm.controls.email.errors?.['email']">
+                Enter a valid email address
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -61,43 +98,91 @@
 
         <div class="row g-3 mb-4">
           <div class="col-12">
-            <label class="form-label fw-semibold">Street / Building</label>
+            <label class="form-label fw-semibold">Street / Building<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
               formControlName="street"
               placeholder="123 IT Park, Tower A"
             />
+            <!-- error for street -->
+            <div *ngIf="clientForm.controls.street.touched && clientForm.controls.street.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.street.errors?.['required']">
+                Street is required
+              </div>
+            </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Area / Landmark</label>
+            <label class="form-label fw-semibold">Area / Landmark<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
               formControlName="area"
               placeholder="Sector 62"
             />
+            <!-- error for area -->
+            <div *ngIf="clientForm.controls.area.touched && clientForm.controls.area.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.area.errors?.['required']">
+                Area is required
+              </div>
+            </div>
+
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">City</label>
-            <input type="text" class="form-control" formControlName="city" placeholder="Noida" />
+            <label class="form-label fw-semibold">City<span class="text-danger">*</span></label>
+            <input type="text" class="form-control bg-light" formControlName="city" placeholder="Noida" readonly/>
+            <!-- error for city -->
+            <div *ngIf="clientForm.controls.city.touched && clientForm.controls.city.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.city.errors?.['required']">
+                Enter Pincode
+              </div>
+            </div>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold">State</label>
-            <input type="text" class="form-control" formControlName="state" placeholder="UP" />
+            <label class="form-label fw-semibold">State<span class="text-danger">*</span></label>
+            <input type="text" class="form-control bg-light" formControlName="state" placeholder="UP" readonly/>
+            <!-- error for state -->
+            <div *ngIf="clientForm.controls.state.touched && clientForm.controls.state.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.state.errors?.['required']">
+                Enter Pincode
+              </div>
+            </div>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold">Pincode</label>
+            <label class="form-label fw-semibold">Pincode<span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
               formControlName="pincode"
               placeholder="201301"
             />
+            <!-- error for pincode -->
+             <div
+                *ngIf="clientForm.controls.pincode.touched && clientForm.controls.pincode.invalid"
+                class="text-danger small">
+                <div *ngIf="clientForm.controls.pincode.errors?.['required']">
+                  Pincode is required
+                </div>
+
+                <div *ngIf="clientForm.controls.pincode.errors?.['pattern']">
+                  Pincode must be exactly 6 digits
+                </div>
+
+                <div *ngIf="clientForm.controls.pincode.errors?.['invalidPincode']">
+                  Invalid pincode
+                </div>
+              </div>
+
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold">Country</label>
-            <input type="text" class="form-control" formControlName="country" placeholder="India" />
+            <label class="form-label fw-semibold">Country<span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="country" placeholder="India" readonly/>
+            <!-- error for country -->
+             <div *ngIf="clientForm.controls.country.touched && clientForm.controls.country.invalid" class="text-danger small">
+              <div *ngIf="clientForm.controls.country.errors?.['required']">
+                Country is required
+              </div>
+            </div>
           </div>
         </div>
 

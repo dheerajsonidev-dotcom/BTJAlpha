@@ -4,6 +4,7 @@ using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
+using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Persistance.Extensions;
@@ -35,6 +36,7 @@ public class ApplicationDbContext : AuditableContext
     public DbSet<InvoiceItem> InvoiceItems { get; set; }
     public DbSet<Project> Projects { get; set; }
     public DbSet<Meeting> Meetings { get; set; }
+    public DbSet<Lead> Leads { get; set; }
 
     #endregion
 

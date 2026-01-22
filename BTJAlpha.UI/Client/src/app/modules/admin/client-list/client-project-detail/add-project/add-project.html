@@ -67,7 +67,10 @@
       <div
         *ngIf="
           projectForm.get('estimatedCompletionDate')?.touched &&
-          projectForm.get('estimatedCompletionDate')?.errors
+          (
+            projectForm.get('estimatedCompletionDate')?.invalid ||
+            projectForm.errors?.['completionBeforeStart']
+          )
         "
         class="text-danger small mt-1"
       >
@@ -75,10 +78,13 @@
           Estimated completion date is required
         </div>
 
-        <div *ngIf="projectForm.get('estimatedCompletionDate')?.errors?.['notFutureDate']">
-          Estimated completion date must be greater than today
+        <div *ngIf="projectForm.errors?.['completionBeforeStart']">
+          Estimated completion date must be greater than start date
         </div>
       </div>
+
+
+
   </div>
 
       <!-- BILLING TYPE -->
@@ -140,6 +146,41 @@
           formControlName="description"
         ></textarea>
       </div>
+      
+      <!-- PROJECT ASSIGN TO  -->
+      <div class="col-4 mb-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-card-text text-primary me-2"></i>
+          Project Assign To
+        </label>
+        <input  
+          type="text"
+          class="form-control form-control-lg"
+        />
+      </div>
+
+   <div class="col-12 mb-4">
+  <label class="form-label fw-bold mb-2">
+    <i class="bi bi-card-text text-primary me-2"></i>
+    Milestone
+  </label>
+
+  <div class="editor-wrapper">
+    <p-editor
+  [style]="{ height: '220px' }"
+  [modules]="{
+    toolbar: [
+      ['bold', 'italic', 'underline'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      ['link'],
+      ['clean']
+    ]
+  }"
+></p-editor>
+
+  </div>
+</div>
+
 
     </div>
   </div>

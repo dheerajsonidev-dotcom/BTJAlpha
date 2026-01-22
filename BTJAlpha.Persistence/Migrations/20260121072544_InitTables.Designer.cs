@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BTJAlpha.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260115092735_UpdateClientTable")]
-    partial class UpdateClientTable
+    [Migration("20260121072544_InitTables")]
+    partial class InitTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -390,7 +390,7 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<DateTime?>("DeletedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("DueDate")
+                    b.Property<DateTime?>("DueDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("InvoiceNumber")
@@ -538,13 +538,13 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(450)
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("DeletedBy")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<DateTime?>("DeletedOn")
                         .HasColumnType("datetime2");
@@ -560,7 +560,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.Property<string>("LastModifiedBy")
                         .HasMaxLength(450)
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<DateTime?>("LastModifiedOn")
                         .HasColumnType("datetime2");
@@ -580,7 +580,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Lead");
+                    b.ToTable("Leads");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Meetings.Meeting", b =>
@@ -888,7 +888,7 @@ namespace BTJAlpha.Persistence.Migrations
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.InvoiceItem", b =>
                 {
                     b.HasOne("BTJAlpha.Domain.Entities.Invoices.Invoice", "Invoice")
-                        .WithMany("Items")
+                        .WithMany("InvoiceItems")
                         .HasForeignKey("InvoiceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -989,7 +989,7 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.Invoice", b =>
                 {
-                    b.Navigation("Items");
+                    b.Navigation("InvoiceItems");
 
                     b.Navigation("Payments");
                 });

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter, inject, ChangeDetectorRef, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { MeetingService } from '../../../../core/services/meeting.srvice';
@@ -8,6 +8,27 @@ import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.m
 import { Router } from '@angular/router';
 import { Meeting } from '../../../../core/models/client.model';
 // import { EventEmitter } from 'stream';
+
+
+export function followUpAfterMeetingValidator(
+  control: AbstractControl
+): ValidationErrors | null {
+  const meetingDate = control.get('meetingDate')?.value;
+  const followUpDate = control.get('suggestedFollowUpDate')?.value;
+
+  if (!meetingDate || !followUpDate) return null;
+
+  const meeting = new Date(meetingDate);
+  const followUp = new Date(followUpDate);
+
+  meeting.setHours(0, 0, 0, 0);
+  followUp.setHours(0, 0, 0, 0);
+
+  return followUp > meeting
+    ? null
+    : { followUpBeforeMeeting: true };
+}
+
 
 @Component({
   selector: 'app-add-meeting',
@@ -102,8 +123,20 @@ export class AddMeeting {
       status: ['Scheduled'],
       participants: ['', Validators.required],
       requiresFollowUp: [false],
+      
+    },
+  {
+      validators: [followUpAfterMeetingValidator]
     });
   }
+ngOnInit() {
+  this.meetingForm.get('meetingDate')?.valueChanges.subscribe(() => {
+    this.meetingForm
+      .get('suggestedFollowUpDate')
+      ?.updateValueAndValidity();
+  });
+}
+
 
   // onClientChange(clientId: string) {
   //   this.filteredProjects = this.projects.filter(p => p.clientId === clientId);
@@ -166,13 +199,13 @@ patchMeetingForm(data: any) {
   });
 };
 
- mapStatus(value: string): number | null {
+ mapStatus(value: number): string | null {
   switch (value) {
-    case 'Scheduled': return 0;
-    case 'Completed': return 1;
-    case 'Cancelled': return 2;
-    case 'NeedsRescheduling': return 2;
-    default: return null;
+    case 0: return 'Scheduled';
+    case 1: return 'Completed';
+    case 2: return 'Cancelled';
+    case 3: return 'NeedsRescheduling';
+    default: return '-';
   }
 };
 //  mapMeetingType(value: string): string | null {
