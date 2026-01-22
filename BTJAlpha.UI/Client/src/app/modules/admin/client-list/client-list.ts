@@ -78,7 +78,7 @@ export class ClientList {
    * Open drawer for new client
    */
   openNew(): void {
-    debugger;
+    // debugger;
     this.isEdit = false;
     
     this.visible = true;
@@ -113,7 +113,7 @@ export class ClientList {
 
     this.clientSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.clients1 = res.data.data;
           this.totalRecords = res.totalRecords;
@@ -168,7 +168,7 @@ export class ClientList {
   // }
 
   viewProject(id: any) {
-    debugger;
+    // debugger;
     this.router.navigate(['/admin/client-project', id]);
   }
 }

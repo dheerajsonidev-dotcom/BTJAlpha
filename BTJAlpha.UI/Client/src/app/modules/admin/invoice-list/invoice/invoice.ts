@@ -66,8 +66,8 @@
 
   invoiceForm = this.fb.group({
     id: [null as string | null],
-    clientId: [null as string | null],
-    projectId: [null as string | null],
+    clientId: [null as string | null, Validators.required],
+    projectId: [null as string | null, Validators.required],
 
     issueDate: [null as Date| string | null, Validators.required],
     dueDate: [new Date(0) as Date | null],
@@ -143,7 +143,7 @@
       this.patchInvoiceForm(this.invoice);
 
     }
-    debugger
+    // debugger
   };
 
   toDateInput(value: Date | string  | null): Date| string | null {
@@ -188,7 +188,7 @@
         })
       );
     });
-    debugger
+    // debugger
     this.calculateGrandTotal();
   }
 
@@ -196,7 +196,7 @@
 
 
     submit() {
-      debugger;
+      // debugger;
       if (this.invoiceForm.invalid) {
         this.invoiceForm.markAllAsTouched();
         return;
@@ -230,7 +230,7 @@
         cost: Number(item.cost)
       }))
     };
-    debugger
+    // debugger
 
       // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
       //   payload.hexCode = '#' + payload.hexCode;
@@ -275,7 +275,7 @@
 
       this.clientSerivce.getAll(this.pagingRequest).subscribe({
         next: (res) => {
-          debugger;
+          // debugger;
           if (res.succeeded) {
             this.clients1 = res.data.data;
             this.totalRecords = res.totalRecords;
@@ -298,16 +298,16 @@
      * Load projects from API with pagination
      */
     loadProjects(): void {
-      debugger
+      // debugger
       this.loading = true;
       this.pagingRequest.clientId = this.invoiceForm.value.clientId;
       this.projectSerivce.getAll(this.pagingRequest).subscribe({
         next: (res) => {
-          debugger;
+          // debugger;
           if (res.succeeded) {
             this.projects = res.data.data;
             this.totalRecords = res.totalRecords;
-            debugger
+            // debugger
           }
           this.loading = false;
           this.cdr.detectChanges();

@@ -70,9 +70,7 @@ export class AddProject {
       billingType: ['', Validators.required],
       totalContractValue: ['', Validators.required],
       startDate: ['', Validators.required],
-      estimatedCompletionDate: ['',
-        [Validators.required], // ✅ FIX
-     ],
+      estimatedCompletionDate: ['', Validators.required],
       description: [''],
     },
     {
@@ -81,6 +79,10 @@ export class AddProject {
 );
   }
 
+isInvalid(controlName: string): boolean {
+  const control = this.projectForm.get(controlName);
+  return !!(control && control.invalid && (control.touched || control.dirty));
+}
 
 
   reset() {
@@ -106,7 +108,7 @@ export class AddProject {
   }
 
   patchForm(data: any) {
-    debugger
+    // debugger
     this.projectForm.patchValue({
       id: data.id,
       clientId: this.clientId,
@@ -136,7 +138,7 @@ toDateInput(value: string | null): string | null {
 
 
   submit() {
-    debugger;
+    // debugger;
     if (this.projectForm.invalid) {
       this.projectForm.markAllAsTouched();
       return;
@@ -157,7 +159,7 @@ toDateInput(value: string | null): string | null {
       description: val.description ?? null,
     };
 
-    debugger
+    // debugger
     // let payload = { ...this.projectForm.value } as Project;
     // if (payload.hexCode && !payload.hexCode.startsWith('#')) {
     //   payload.hexCode = '#' + payload.hexCode;
@@ -166,7 +168,7 @@ toDateInput(value: string | null): string | null {
     const request$ = this.isEdit
       ? this.projectService.update(payload)
       : this.projectService.create(payload);
-    debugger;
+    // debugger;
     request$.subscribe({
       next: () => {
         this.toast.add({

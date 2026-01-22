@@ -17,7 +17,7 @@
 
         <div class="row g-3 mb-4">
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Contact Person Name<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Contact Person Name <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
@@ -32,7 +32,7 @@
             </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Company Name<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Company Name <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
@@ -47,7 +47,7 @@
             </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Phone Number<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
             <input
               type="tel"
                type="tel"
@@ -71,7 +71,7 @@
               </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Email Address<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
             <input
               type="email"
               class="form-control"
@@ -98,7 +98,7 @@
 
         <div class="row g-3 mb-4">
           <div class="col-12">
-            <label class="form-label fw-semibold">Street / Building<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Street / Building <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
@@ -113,23 +113,16 @@
             </div>
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Area / Landmark<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Area / Landmark</label>
             <input
               type="text"
               class="form-control"
               formControlName="area"
               placeholder="Sector 62"
             />
-            <!-- error for area -->
-            <div *ngIf="clientForm.controls.area.touched && clientForm.controls.area.invalid" class="text-danger small">
-              <div *ngIf="clientForm.controls.area.errors?.['required']">
-                Area is required
-              </div>
-            </div>
-
           </div>
           <div class="col-md-6">
-            <label class="form-label fw-semibold">City<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
             <input type="text" class="form-control bg-light" formControlName="city" placeholder="Noida" readonly/>
             <!-- error for city -->
             <div *ngIf="clientForm.controls.city.touched && clientForm.controls.city.invalid" class="text-danger small">
@@ -149,7 +142,7 @@
             </div>
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold">Pincode<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Pincode <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control"
@@ -175,7 +168,7 @@
 
           </div>
           <div class="col-md-4">
-            <label class="form-label fw-semibold">Country<span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">Country <span class="text-danger">*</span></label>
             <input type="text" class="form-control" formControlName="country" placeholder="India" readonly/>
             <!-- error for country -->
              <div *ngIf="clientForm.controls.country.touched && clientForm.controls.country.invalid" class="text-danger small">
@@ -195,7 +188,6 @@
             <button
               type="submit"
               class="btn btn-primary px-5 shadow-sm"
-              [disabled]="clientForm.invalid || loading"
             >
               <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
               {{ isEdit ? 'Update Client' : 'Save & Register' }}

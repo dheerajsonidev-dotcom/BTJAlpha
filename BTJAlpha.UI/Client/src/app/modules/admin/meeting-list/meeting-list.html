@@ -1,7 +1,7 @@
 <div class="invoice-form-container">
 
       <!-- Page Header -->
-  <div class="page-header d-flex justify-content-between align-items-center mb-5">
+  <div class="page-header d-flex justify-content-between align-items-center mb-2">
     <div>
       <h2 class="fw-bold mb-2 text-dark">
         <i class="bi bi-receipt-cutoff text-primary me-2" style="font-size: 1.8rem"></i>
@@ -10,7 +10,6 @@
       <p class="text-muted mb-0">View and manage all meetings</p>
     </div>
    <button
-  [disabled]="!selectedClientId || !selectedProjectId"
   class="btn btn-primary btn-lg px-4 d-flex align-items-center gap-2"
   (click)="openNew()">
   <i class="bi bi-plus-circle"></i>
@@ -32,18 +31,18 @@
   </div>
 
   <!-- FILTER CARD -->
-  <div class="card shadow-sm border-0 rounded-4 mb-4">
+  <div class="card shadow-sm border-0 rounded-4 mb-1 ms-auto">
     <div class="card-header bg-light py-3 px-4">
       <h6 class="fw-bold text-primary mb-0">
         <i class="bi bi-funnel me-2"></i> Filters
       </h6>
     </div>
 
-    <div class="card-body p-4">
+    <div class="card-body p-2">
       <div class="row">
         <!-- CLIENT DROPDOWN -->
         <div class="col-md-6 mb-3">
-          <label class="form-label fw-bold">Select Client</label>
+          <!-- <label class="form-label fw-bold">Select Client</label> -->
           <select
             class="form-select form-select-lg"
             [(ngModel)]="selectedClientId"
@@ -58,11 +57,10 @@
 
         <!-- PROJECT DROPDOWN -->
         <div class="col-md-6 mb-3">
-          <label class="form-label fw-bold">Select Project</label>
+          <!-- <label class="form-label fw-bold">Select Project</label> -->
           <select
             class="form-select form-select-lg"
             [(ngModel)]="selectedProjectId"
-            [disabled]="!selectedClientId"
             (ngModelChange)="onProjectChange($event)"
           >
             <option [ngValue]="null">Select Project...</option>
@@ -180,7 +178,7 @@
       </table>
     </div>
      <!-- Empty State -->
-      <div *ngIf="meetings.length === 0" class="text-center py-5">
+      <div *ngIf="meetings.length == 0" class="text-center py-5">
         <div class="mb-4">
           <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc"></i>
         </div>
@@ -198,6 +196,22 @@
 
   <!-- PENDING MEETINGS -->
   <div class="row">
+    <div class="col-md-6 ms-auto">
+      <div class="card shadow-sm border-0 rounded-4 bg-light">
+        <div class="card-body p-4">
+          <label class="form-label fw-bold">
+            <i class="bi bi-clock-history text-primary me-2"></i>
+            Total Meetings
+          </label>
+          <input
+            type="text"
+            class="form-control form-control-lg fw-bold text-end"
+            readonly
+            [value]="meetings.length"
+          />
+        </div>
+      </div>
+    </div>
     <div class="col-md-6 ms-auto">
       <div class="card shadow-sm border-0 rounded-4 bg-light">
         <div class="card-body p-4">

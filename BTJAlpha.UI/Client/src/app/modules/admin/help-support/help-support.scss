@@ -1,0 +1,105 @@
+@use 'variables' as *;
+
+.help-support {
+  padding: $spacing-lg;
+}
+
+/* Page Header */
+.page-header {
+  border-bottom: 2px solid rgba($primary-orange, 0.2);
+  padding-bottom: $spacing-sm;
+}
+
+/* Quick Cards */
+.help-card {
+  background: #fff;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+
+  i {
+    font-size: 2rem;
+    color: $primary-orange;
+    margin-bottom: $spacing-sm;
+  }
+
+  h6 {
+    font-weight: $font-weight-semibold;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Support Cards */
+.support-card {
+  border-radius: $radius-lg;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+  .card-header {
+    background: linear-gradient(
+      90deg,
+      rgba($primary-orange, 0.9),
+      rgba($primary-orange, 0.6)
+    );
+    color: $white;
+    font-weight: $font-weight-semibold;
+  }
+
+  .card-body {
+    padding: $spacing-lg;
+  }
+}
+
+/* FAQ */
+.faq {
+  margin-bottom: $spacing-md;
+
+  h6 {
+    font-weight: $font-weight-semibold;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+}
+
+/* Support Rows */
+.support-row {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  i {
+    font-size: 1.4rem;
+    color: $primary-orange;
+  }
+
+  span {
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+
+  strong {
+    display: block;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .help-support {
+    padding: $spacing-md;
+  }
+}

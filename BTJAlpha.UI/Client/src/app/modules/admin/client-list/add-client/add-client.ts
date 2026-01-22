@@ -48,7 +48,7 @@ this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) 
 
 // made a proxy.conf.json file for this api to run
 fetchCityState(pincode: string) {
-  debugger
+  // debugger
   this.http.get<any>(`/pincode/${pincode}`)
     .subscribe({
       next: (res) => {
@@ -60,7 +60,7 @@ fetchCityState(pincode: string) {
             state: postOffice.State,
             country: 'India'
           });
-          debugger
+          // debugger
 
           // clear pincode error if valid
           this.clientForm.get('pincode')?.setErrors(null);
@@ -94,7 +94,7 @@ clearCityState() {
     email: ['', [Validators.required, Validators.email]],
     // Single address object for UI simplicity, will be mapped to List for API
     street: ['', Validators.required],
-    area: ['', Validators.required],
+    area: [''],
     city: ['', Validators.required],
     state: ['', Validators.required],
     country: ['India', Validators.required],
@@ -108,7 +108,7 @@ clearCityState() {
   }
 
   patchForm(data: any) {
-    debugger
+    // debugger
     const mainAddress = data.address || {};
     this.clientForm.patchValue({
       id: data.id,
@@ -157,7 +157,7 @@ clearCityState() {
       ? this.clientService.update(payload)
       : this.clientService.create(payload);
 
-      debugger;
+      // debugger;
     request$.subscribe({
       next: () => {
         this.toast.add({

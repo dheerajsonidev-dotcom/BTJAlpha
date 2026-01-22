@@ -21,6 +21,6 @@ ngOnInit(){
   this.project = history.state?.project;
   if(this.project!=null)
     this.loading=false;
-  debugger
+  // debugger
 }
 }

@@ -65,34 +65,10 @@ export class MeetingList {
   selectedClientId: string | null = null;
   selectedProjectId: string | null = null;
 
-  // get filteredProjects() {
-  //   return this.projects.filter((p) => p.clientId === this.selectedClientId);
-  // }
-
-  // ---------------- MEETINGS ----------------
-  // meetings = [
-  //   {
-  //     title: 'Requirement Discussion',
-  //     client: 'ABC Company',
-  //     project: 'Invoice System',
-  //     date: '2026-01-15',
-  //     status: 'Pending',
-  //   },
-  //   {
-  //     title: 'UI Review',
-  //     client: 'XYZ Seller',
-  //     project: 'E-commerce App',
-  //     date: '2026-01-10',
-  //     status: 'Completed',
-  //   },
-  // ];
-
-  // get pendingMeetingsCount(): number {
-  //   return this.meetings.filter((m) => m.status === 'Pending').length;
-  // }
 
   ngOnInit() {
     this.loadClients();
+    this.loadProjects(null);
     this.loadMeetings();
   }
   /**
@@ -103,7 +79,7 @@ export class MeetingList {
 
     this.clientSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.clients = res.data.data;
           this.totalRecords = res.totalRecords;
@@ -126,7 +102,7 @@ export class MeetingList {
    * Open drawer for new invoice
    */
   openNew(): void {
-    debugger;
+    // debugger;
     this.isEdit = false;
     this.visible = true;
   }
@@ -149,10 +125,10 @@ export class MeetingList {
     this.loading = true;
     this.pagingRequest.clientId = this.selectedClientId;
     this.pagingRequest.projectId = this.selectedProjectId;
-    debugger
+    // debugger
     this.meetingSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.meetings = res.data.data;
           this.totalRecords = res.totalRecords;
@@ -180,17 +156,17 @@ export class MeetingList {
    * Load projects from API with pagination
    */
   loadProjects( clientId:any): void {
-    debugger
+    // debugger
     this.loading = true;
     this.pagingRequest.clientId = clientId;
-    debugger
+    // debugger
     this.projectSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.projects = res.data.data;
           this.totalRecords = res.totalRecords;
-          debugger
+          // debugger
         }
         this.loading = false;
         this.cdr.detectChanges();
@@ -221,15 +197,20 @@ onClientChange(clientId: string | null) {
     this.loadProjects(clientId);
   } else {
     // clear projects if client is deselected
-    this.loadMeetings();
+    // this.selectedClientId = null;
     this.projects = [];
     this.selectedProjectId = null;
+    this.loadMeetings();
+    this.loadProjects(null);
   }
 }
 
 onProjectChange(projectId: string | null) {
   if (projectId) {
     this.selectedProjectId = projectId;
+    this.loadMeetings();
+  }
+  else{
     this.loadMeetings();
   }
 }

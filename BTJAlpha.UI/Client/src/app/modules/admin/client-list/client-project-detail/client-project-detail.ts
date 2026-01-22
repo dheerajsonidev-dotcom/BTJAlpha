@@ -57,7 +57,7 @@ router=inject(Router);
 
 
   ngOnInit() {
-    debugger;
+    // debugger;
     // this.selectedClient;
     this.clientId = this.route.snapshot.paramMap.get('clientId');
     this.pagingRequest.clientId = this.clientId;
@@ -93,7 +93,7 @@ router=inject(Router);
 
     this.clientService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           this.clients = res.data.data;
           this.client = this.clients.find((c) => c.id === this.clientId)!;
@@ -117,7 +117,7 @@ router=inject(Router);
    * Open drawer for new client
    */
   openNew(): void {
-    debugger;
+    // debugger;
     this.isEdit = false;
     this.visible = true;
   }
@@ -145,7 +145,7 @@ router=inject(Router);
 
     this.projectService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        debugger;
+        // debugger;
         if (res.succeeded) {
           // this.client = this.clients.find((c) => c.id === this.clientId)!;
           this.projects = res.data.data;
@@ -167,7 +167,7 @@ router=inject(Router);
   }
 
   viewProject(project: any) {
-    debugger;
+    // debugger;
       this.router.navigate(
     ['/admin/view-project', project.id],
     {
