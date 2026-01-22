@@ -23,13 +23,13 @@ namespace BTJAlpha.Application.Features.Leads.Commands.UpdateStatus
         }
 
         public async Task<Result<Guid>> Handle(
-            UpdateLeadStatusCommand command,
+            UpdateLeadStatusCommand req,
             CancellationToken cancellationToken)
         {
             try
             {
                 var lead = await _unitOfWork.Repository<Lead>()
-                    .GetByIdAsync(command.Id);
+                    .GetByIdAsync(req.Id);
 
                 if (lead == null || lead.IsDeleted)
                 {
@@ -37,13 +37,13 @@ namespace BTJAlpha.Application.Features.Leads.Commands.UpdateStatus
                         .FailAsync("Lead not found.");
                 }
 
-                lead.Status = command.Status;
+                lead.Status = req.Status;
 
                 await _unitOfWork.SaveAsync(cancellationToken);
 
                 return await Result<Guid>.SuccessAsync(
                     lead.Id,
-                    $"Lead status updated to {command.Status}.");
+                    $"Lead status updated to {req.Status}.");
             }
             catch (Exception ex)
             {

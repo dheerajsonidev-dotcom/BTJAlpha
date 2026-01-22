@@ -21,13 +21,13 @@ namespace BTJAlpha.Application.Features.Leads.Commands.Delete
         }
 
         public async Task<Result<Guid>> Handle(
-            DeleteLeadCommand command,
+            DeleteLeadCommand req,
             CancellationToken cancellationToken)
         {
             try
             {
                 var lead = await _unitOfWork.Repository<Lead>()
-                    .GetByIdAsync(command.Id);
+                    .GetByIdAsync(req.Id);
 
                 if (lead == null || lead.IsDeleted)
                 {

@@ -6,10 +6,10 @@ using MediatR;
 
 namespace BTJAlpha.Application.Features.Leads.Commands.Update
 {
-    public class UpdateLeadCommand : IRequest<Result<Guid>>
+    public class UpdateLeadCommand : UpdateLeadRequest, IRequest<Result<Guid>>
     {
-        public Guid Id { get; set; }
-        public UpdateLeadRequest Request { get; set; }
+        //public Guid Id { get; set; }
+        //public UpdateLeadRequest Request { get; set; }
     }
 
     public class UpdateLeadCommandHandler
@@ -23,20 +23,20 @@ namespace BTJAlpha.Application.Features.Leads.Commands.Update
         }
 
         public async Task<Result<Guid>> Handle(
-            UpdateLeadCommand command,
+            UpdateLeadCommand req,
             CancellationToken cancellationToken)
         {
             try
             {
                 var lead = await _unitOfWork.Repository<Lead>()
-                    .GetByIdAsync(command.Id);
+                    .GetByIdAsync(req.Id);
 
                 if (lead == null || lead.IsDeleted)
                 {
                     return await Result<Guid>.FailAsync("Lead not found.");
                 }
 
-                var req = command.Request;
+                //var req = command.Request;
 
                 lead.ContactName = req.ContactName;
                 lead.CompanyName = req.CompanyName;
