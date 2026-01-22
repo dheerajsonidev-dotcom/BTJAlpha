@@ -16,7 +16,7 @@ namespace BTJAlpha.Infrastructure.Extensions
             });
 
             services.AddTransient<IAuthService, AuthService>();
-            services.AddScoped<IInvoicePdfService, InvoicePdfService>();
+            //services.AddScoped<IInvoicePdfService, InvoicePdfService>();
             //services.AddTransient<IUserService, UserService>();
             //services.AddTransient<IRolePermissionService, RolePermissionService>();
             //services.AddTransient<ITokenService, IdentityService>();

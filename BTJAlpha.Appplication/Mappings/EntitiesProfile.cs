@@ -22,6 +22,10 @@ using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
+using BTJAlpha.Application.Requests.Leads;
+using BTJAlpha.Application.Responses.Leads;
+using BTJAlpha.Domain.Entities.Leads;
+
 
 public class EntitiesProfile : Profile
 {
@@ -115,5 +119,29 @@ public class EntitiesProfile : Profile
 
         CreateMap<PaginatedResult<Meeting>, PaginatedResult<MeetingResponse>>();
         #endregion
+
+        #region Lead
+
+        // Create
+        CreateMap<CreateLeadRequest, Lead>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.Status, opt => opt.Ignore());
+        // Status is controlled by backend (New by default)
+
+        // Update
+        CreateMap<UpdateLeadRequest, Lead>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.Status, opt => opt.Ignore());
+
+        // Entity → Response
+        CreateMap<Lead, LeadResponse>()
+        .ForMember(dest => dest.Status,
+        opt => opt.MapFrom(src => src.Status.ToString()));
+        
+        // Pagination
+        CreateMap<PaginatedResult<Lead>, PaginatedResult<LeadResponse>>();
+
+        #endregion
+
     }
 }

@@ -7,7 +7,7 @@ public class InvoicePdfDto
 
     public string ClientName { get; set; }
     public string ClientCompany { get; set; }
-
+    public string ClientAddress { get; set; }
     public List<InvoicePdfItemDto> Items { get; set; }
 
     public decimal SubTotal { get; set; }

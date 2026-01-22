@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using BTJAlpha.Domain.Entities.Leads;
+using System.Linq.Expressions;
 
 namespace BTJAlpha.Application.Interfaces.Persistence;
 
@@ -21,4 +22,5 @@ public interface IGenericRepository<T> where T : class
     Task AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken);
     void UpdateRange(IEnumerable<T> entities);
     void DeleteRange(IEnumerable<T> entities, bool permanentDelete = false);
+    //Task UpdateAsync(Lead lead);
 }
