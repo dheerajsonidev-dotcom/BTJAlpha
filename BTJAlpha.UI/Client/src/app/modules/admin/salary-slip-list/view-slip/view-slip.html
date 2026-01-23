@@ -1,0 +1,120 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-receipt-cutoff text-primary fs-5"></i>
+      <h6 class="fw-bold text-primary mb-0">Salary Slip Details</h6>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-3">Loading salary slip...</p>
+    </div>
+
+    <!-- VIEW MODE -->
+    <div *ngIf="!loading && slip" class="row g-4">
+
+      <!-- EMPLOYEE ID -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person-badge-fill text-primary me-2"></i>
+          Employee ID
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ slip.employeeId }}
+        </div>
+      </div>
+
+      <!-- EMPLOYEE NAME -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person-fill text-primary me-2"></i>
+          Employee Name
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ slip.employeeName }}
+        </div>
+      </div>
+
+      <!-- DEPARTMENT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-diagram-3-fill text-primary me-2"></i>
+          Department
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ slip.department }}
+        </div>
+      </div>
+
+      <!-- MONTH -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar-month-fill text-primary me-2"></i>
+          Month
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ slip.month | date:'MMMM yyyy' }}
+        </div>
+      </div>
+
+      <!-- BASIC SALARY -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-cash-stack text-primary me-2"></i>
+          Basic Salary
+        </label>
+        <div class="view-field bg-light p-2 rounded fw-bold text-success">
+          ₹ {{ slip.basicSalary | number }}
+        </div>
+      </div>
+
+      <!-- HRA -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-house-fill text-primary me-2"></i>
+          HRA
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          ₹ {{ slip.hra | number }}
+        </div>
+      </div>
+
+      <!-- EPF -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-shield-lock-fill text-primary me-2"></i>
+          EPF
+        </label>
+        <div class="view-field bg-light p-2 rounded text-danger fw-bold">
+          ₹ {{ slip.epf | number }}
+        </div>
+      </div>
+
+      <!-- TDS -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-bank2 text-primary me-2"></i>
+          TDS
+        </label>
+        <div class="view-field bg-light p-2 rounded text-danger fw-bold">
+          ₹ {{ slip.tds | number }}
+        </div>
+      </div>
+
+      <!-- NET SALARY -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-currency-rupee text-primary me-2"></i>
+          Net Salary
+        </label>
+        <div class="view-field bg-success-subtle p-3 rounded fw-bold text-success fs-5">
+          ₹ {{ slip.netSalary | number }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

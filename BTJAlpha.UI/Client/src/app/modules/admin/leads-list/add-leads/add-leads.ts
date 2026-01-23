@@ -43,12 +43,41 @@ export class AddLeads {
     requirements: [''],
   });
 
-  allowOnlyDigits(event: KeyboardEvent) {
+allowOnlyDigits(event: KeyboardEvent) {
   const charCode = event.which ? event.which : event.keyCode;
+  const input = event.target as HTMLInputElement;
+  const currentValue = input.value;
+
+  // Allow backspace, delete, arrows
+  if (
+    charCode === 8 ||   // backspace
+    charCode === 46 ||  // delete
+    charCode === 37 ||  // left arrow
+    charCode === 39     // right arrow
+  ) {
+    return;
+  }
+
+  // Allow only digits
   if (charCode < 48 || charCode > 57) {
+    event.preventDefault();
+    return;
+  }
+
+  const enteredChar = String.fromCharCode(charCode);
+
+  // ✅ First digit must be 6,7,8,9
+  if (currentValue.length === 0 && !['6', '7', '8', '9'].includes(enteredChar)) {
+    event.preventDefault();
+    return;
+  }
+
+  // ✅ Max length 10 (extra safety)
+  if (currentValue.length >= 10) {
     event.preventDefault();
   }
 }
+
 
 ngOnChanges(changes: SimpleChanges): void {
   if (changes['leadData'] && this.leadData && this.isEdit) {
