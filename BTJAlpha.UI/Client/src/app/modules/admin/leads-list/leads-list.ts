@@ -1,14 +1,15 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, NgModule } from '@angular/core';
 import { PagingRequestModel } from '../../../core/models/PagingRequestModel.models';
 import { LeadsService } from '../../../core/services/leads.service';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { AddLeads } from './add-leads/add-leads';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-leads-list',
-  imports: [CommonModule,AddLeads],
+  imports: [CommonModule,AddLeads,FormsModule],
    providers: [
     ConfirmationService, // ✅ FIX
     MessageService, // ✅ FIX
@@ -17,6 +18,9 @@ import { AddLeads } from './add-leads/add-leads';
   styleUrl: './leads-list.scss',
 })
 export class LeadsList {
+selectedStatus: number | null = null;
+searchText: string = '';
+
   // Drawer state
   visible = false;
   isEdit = false;
@@ -109,4 +113,21 @@ debugger
     this.visible = false;
     this.loadLeads();
   }
+
+  applyFilters(): void {
+  this.pagingRequest.pageNumber = 1;
+
+  this.pagingRequest.search = this.searchText?.trim() || null;
+  this.pagingRequest.status = this.selectedStatus;
+
+  this.loadLeads();
+}
+
+clearFilters() {
+  this.searchText = '';
+  this.selectedStatus = null;
+
+  this.loadLeads(); // reload all leads
+}
+
 }

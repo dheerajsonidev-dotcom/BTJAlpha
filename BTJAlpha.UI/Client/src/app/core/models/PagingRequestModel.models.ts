@@ -7,6 +7,8 @@ export interface PagingRequestModel  {
     sortColumn?: string;
     clientId?: string | null;
     projectId?: string | null;
+    search?: string | null;
+    status?: number | null;
 }
 
 export interface PagingResponseModel {

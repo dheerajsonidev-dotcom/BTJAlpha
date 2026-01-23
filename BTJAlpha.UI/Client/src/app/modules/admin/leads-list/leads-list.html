@@ -16,6 +16,65 @@
     </button>
   </div>
 
+  <!-- FILTER CARD -->
+<div class="card shadow-sm border-0 rounded-4 mb-4 ms-auto">
+  <div class="card-header bg-light py-3 px-4">
+    <h6 class="fw-bold text-primary mb-0">
+      <i class="bi bi-funnel me-2"></i> Filters
+    </h6>
+  </div>
+
+  <div class="card-body p-3">
+    <div class="row g-3">
+
+      <!-- STATUS FILTER -->
+      <div class="col-md-4">
+        <select
+          class="form-select form-select-lg"
+          [(ngModel)]="selectedStatus"
+          (ngModelChange)="applyFilters()"
+        >
+          <option [ngValue]="null">All Status</option>
+          <option [ngValue]="0">New</option>
+          <option [ngValue]="1">Contacted</option>
+          <option [ngValue]="2">Qualified</option>
+          <option [ngValue]="3">Lost</option>
+        </select>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="col-md-6">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light">
+            <i class="bi bi-search"></i>
+          </span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search by name, company, email or phone..."
+            [(ngModel)]="searchText"
+            (input)="applyFilters()"
+          />
+        </div>
+      </div>
+
+    <!-- CLEAR FILTER -->
+    <div class="col-md-2 text-end">
+        <button
+        type="button"
+        class="btn btn-outline-danger btn-lg w-100"
+        (click)="clearFilters()"
+        [disabled]="!searchText && selectedStatus === null"
+        >
+        <i class="bi bi-x-circle me-1"></i>
+        Clear
+        </button>
+    </div>
+    </div>
+    </div>
+</div>
+
+
   <!-- Leads Table Card -->
   <div class="card shadow-md border-0 rounded-4 overflow-hidden">
     <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
@@ -56,8 +115,8 @@
 
               <td>
                 <div class="d-flex align-items-center gap-2">
-                  <div class="avatar bg-primary rounded-circle px-2">
-                    {{ lead.companyName?.charAt(0) }}
+                  <div class="avatar bg-primary rounded-circle py-2 px-3">
+                    {{ lead.companyName?.charAt(0).toUpperCase() }}
                   </div>
                   <strong>{{ lead.companyName }}</strong>
                 </div>
@@ -165,11 +224,11 @@
                 [class.bi-pencil-square]="isEdit">
               </i>
               <span class="fw-bold fs-5">
-                {{ isEdit ? 'Edit Meeting' : 'Add New Meeting' }}
+                {{ isEdit ? 'Edit Leads' : 'Add New Leads' }}
               </span>
 
             </div>
-          <p class="text-white-50 mb-0">Schedule and manage meetings</p>
+          <p class="text-white-50 mb-0">Schedule and manage leads</p>
 
         </div>
 

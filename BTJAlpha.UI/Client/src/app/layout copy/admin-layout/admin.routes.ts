@@ -14,6 +14,9 @@ import { Setting } from '../../modules/admin/setting/setting';
 import { LeadsList } from '../../modules/admin/leads-list/leads-list';
 import { ViewLeads } from '../../modules/admin/leads-list/view-leads/view-leads';
 import { AddLeads } from '../../modules/admin/leads-list/add-leads/add-leads';
+import { SalarySlipList } from '../../modules/admin/salary-slip-list/salary-slip-list';
+import { ViewSlip } from '../../modules/admin/salary-slip-list/view-slip/view-slip';
+import { AddSlip } from '../../modules/admin/salary-slip-list/add-slip/add-slip';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -103,5 +106,20 @@ export default [
     path: 'add-leads',
     title: 'Add Leads | Admin',
     component: AddLeads,
+  },
+  {
+    path: 'slip-list',
+    title: 'Salary Slip | Admin',
+    component: SalarySlipList,
+  },
+  {
+    path: 'view-slip/:slipId',
+    title: 'Salary Slip Detail | Admin',
+    component: ViewSlip,
+  },
+  {
+    path: 'add-slip',
+    title: 'Add Salary Slip | Admin',
+    component: AddSlip,
   },
 ] as Routes;

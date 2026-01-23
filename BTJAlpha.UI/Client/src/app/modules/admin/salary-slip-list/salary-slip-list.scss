@@ -1,0 +1,282 @@
+@use 'variables' as *;
+
+// ============================================================================
+// PAGE HEADER
+// ============================================================================
+
+.page-header {
+  background: linear-gradient(135deg, rgba($primary-light-orange, 0.1), rgba($primary, 0.05));
+  padding: $spacing-xl;
+  border-radius: $radius-xl;
+  border-left: 4px solid $primary;
+
+  h2 {
+    color: $primary-dark;
+  }
+}
+
+// ============================================================================
+// CARD STYLES
+// ============================================================================
+
+.card {
+  border: 1px solid $border-color;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+
+  .card-header {
+    background-color: $light;
+    border-bottom: 2px solid $primary !important;
+
+    h5 {
+      color: $primary-dark;
+      margin: 0;
+    }
+  }
+}
+
+// ============================================================================
+// TABLE RESPONSIVE
+// ============================================================================
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.table {
+  tbody tr {
+    &:hover {
+      background-color: rgba($primary, 0.05);
+    }
+
+    td {
+      vertical-align: middle;
+    }
+  }
+
+  thead th {
+    background-color: $light;
+    border-top: 2px solid $primary;
+    color: $text-dark;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: $spacing-md;
+  }
+}
+
+// ============================================================================
+// BADGE STYLES
+// ============================================================================
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  font-weight: $font-weight-bold;
+
+  &.bg-light {
+    background-color: rgba($primary, 0.1) !important;
+    color: $primary-dark !important;
+  }
+}
+
+// ============================================================================
+// AVATAR STYLES
+// ============================================================================
+
+.avatar {
+  font-size: 1rem;
+  font-weight: $font-weight-bold;
+
+  &.bg-primary {
+    background: linear-gradient(135deg, $primary-light-orange, $primary) !important;
+    color: $white !important;
+  }
+}
+
+// ============================================================================
+// BUTTON GROUP
+// ============================================================================
+
+.btn-group-sm {
+  .btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-outline-primary {
+    border-color: $primary;
+    color: $primary;
+
+    &:hover {
+      background-color: $primary;
+      border-color: $primary;
+      color: $white;
+    }
+  }
+
+  .btn-outline-danger {
+    border-color: $danger;
+    color: $danger;
+
+    &:hover {
+      background-color: $danger;
+      border-color: $danger;
+      color: $white;
+    }
+  }
+}
+
+// ============================================================================
+// EMPTY STATE
+// ============================================================================
+
+.text-center {
+  .bi-inbox {
+    color: #ddd;
+  }
+}
+
+// ============================================================================
+// SUMMARY CARDS
+// ============================================================================
+
+.card.bg-light {
+  background-color: rgba($primary, 0.05) !important;
+  border: 1px solid rgba($primary, 0.2);
+
+  h3 {
+    color: $primary;
+  }
+}
+
+// ============================================================================
+// PRIMENG DIALOG STYLES
+// ============================================================================
+
+:host ::ng-deep {
+  .p-dialog {
+    .p-dialog-header {
+      background: linear-gradient(135deg, $primary-light-orange, $primary);
+      border: none;
+      color: $white;
+    }
+
+    .p-dialog-content {
+      background-color: $white;
+    }
+  }
+
+  .p-dialog-mask {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+// ============================================================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================================================
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    text-align: center;
+
+    button {
+      width: 100%;
+      margin-top: $spacing-lg;
+    }
+  }
+
+  .table {
+    font-size: 0.85rem;
+
+    thead th {
+      padding: $spacing-sm;
+    }
+
+    td {
+      padding: $spacing-sm;
+    }
+  }
+
+  .btn-group-sm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      width: 100%;
+      margin-bottom: $spacing-sm;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+
+
+// .modal-backdrop-blur {
+//   position: fixed;
+//   inset: 0;
+//   background: rgba(0, 0, 0, 0.35);
+//   backdrop-filter: blur(6px);
+//   -webkit-backdrop-filter: blur(6px);
+//   z-index: 1040;
+// }
+
+// .modal {
+//   z-index: 1050;
+// }
+
+
+
+/* Blur overlay */
+.modal-backdrop-blur {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1040;
+}
+
+/* Modal layering */
+.modal {
+  z-index: 1050;
+}
+
+/* Modal shell */
+.client-modal {
+  border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  animation: scaleIn 0.25s ease;
+}
+
+/* Header */
+.client-modal-header {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #f6a43b, #f59e0b);
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+/* Animation */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

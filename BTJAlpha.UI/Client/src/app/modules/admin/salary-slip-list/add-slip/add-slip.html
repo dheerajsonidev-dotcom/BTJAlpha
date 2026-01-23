@@ -1,0 +1,155 @@
+<div class="px-3 py-3 invoice-form-container">
+  <form [formGroup]="salaryForm">
+
+    <div class="row">
+
+      <!-- EMPLOYEE ID -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Employee ID <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="employeeId"
+          placeholder="EMP001"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('employeeId')">
+          Employee ID is required
+        </div>
+      </div>
+
+      <!-- EMPLOYEE NAME -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Employee Name <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="employeeName"
+          placeholder="Employee name"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('employeeName')">
+          Employee name is required
+        </div>
+      </div>
+
+      <!-- DEPARTMENT -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Department <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          formControlName="department"
+          placeholder="IT / HR / Finance"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('department')">
+          Department is required
+        </div>
+      </div>
+
+      <!-- MONTH -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Month <span class="text-danger">*</span>
+        </label>
+        <input
+          type="month"
+          class="form-control form-control-lg"
+          formControlName="month"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('month')">
+          Month is required
+        </div>
+      </div>
+
+      <!-- BASIC SALARY -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Basic Salary <span class="text-danger">*</span>
+        </label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="basicSalary"
+          placeholder="₹ Amount"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('basicSalary')">
+          Basic salary is required
+        </div>
+      </div>
+
+      <!-- HRA -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">HRA</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="hra"
+        />
+      </div>
+
+      <!-- EPF -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">EPF</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="epf"
+        />
+      </div>
+
+      <!-- TDS -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">TDS</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="tds"
+        />
+      </div>
+
+      <!-- NET SALARY -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label fw-bold">
+          Net Salary <span class="text-danger">*</span>
+        </label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          formControlName="netSalary"
+          placeholder="₹ Final amount"
+        />
+        <div class="text-danger small mt-1" *ngIf="isInvalid('netSalary')">
+          Net salary is required
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="d-flex gap-3 justify-content-end mt-3">
+      <button
+        type="button"
+        class="btn btn-light border px-5"
+        (click)="salaryForm.reset()"
+      >
+        <i class="bi bi-arrow-clockwise me-2"></i>
+        Reset
+      </button>
+
+      <button
+        type="submit"
+        (click)="submit()"
+        class="btn btn-primary px-5 shadow-sm"
+      >
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isEdit ? 'Update Salary Slip' : 'Create Salary Slip' }}
+      </button>
+    </div>
+
+  </form>
+</div>
