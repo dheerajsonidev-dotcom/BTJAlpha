@@ -7,24 +7,27 @@ using BTJAlpha.Application.Requests.Clients;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
+using BTJAlpha.Application.Requests.Leads;
 using BTJAlpha.Application.Requests.Meeting;
+using BTJAlpha.Application.Requests.Payroll;
 using BTJAlpha.Application.Requests.Project;
 using BTJAlpha.Application.Responses.Clients;
 using BTJAlpha.Application.Responses.Clients.Address;
 using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
+using BTJAlpha.Application.Responses.Leads;
 using BTJAlpha.Application.Responses.Meetings;
+using BTJAlpha.Application.Responses.Payroll;
 using BTJAlpha.Application.Responses.Users;
 using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Appplication.Features.Clients.Command.Update;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
+using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
+using BTJAlpha.Domain.Entities.Payroll;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
-using BTJAlpha.Application.Requests.Leads;
-using BTJAlpha.Application.Responses.Leads;
-using BTJAlpha.Domain.Entities.Leads;
 
 
 public class EntitiesProfile : Profile
@@ -142,6 +145,37 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<Lead>, PaginatedResult<LeadResponse>>();
 
         #endregion
+
+
+        #region Salary
+
+        // Create Salary
+        CreateMap<CreateSalaryRequest, Salary>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.IsActive, opt => opt.Ignore());
+
+        // Entity → Response
+        CreateMap<Salary, SalaryResponse>();
+
+        // Pagination
+        CreateMap<PaginatedResult<Salary>, PaginatedResult<SalaryResponse>>();
+
+        #endregion
+
+
+        #region SalarySlip
+
+        // Entity → Response
+        CreateMap<SalarySlip, SalarySlipResponse>()
+            .ForMember(dest => dest.MonthYear,
+                opt => opt.MapFrom(src => $"{src.Month}/{src.Year}"));
+
+        // Pagination
+        CreateMap<PaginatedResult<SalarySlip>, PaginatedResult<SalarySlipResponse>>();
+
+        #endregion
+
+
 
     }
 }
