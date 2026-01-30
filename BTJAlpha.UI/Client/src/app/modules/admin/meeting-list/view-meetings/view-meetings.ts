@@ -25,13 +25,13 @@ ngOnInit(){
   // debugger
 
   if(this.meeting.status === 0)
-    this.meetingStatus='Completed';
-  if(this.meeting.status === 1)
-    this.meetingStatus='Needs Rescheduling';
-  if(this.meeting.status === 2)
     this.meetingStatus='Scheduled';
-  if(this.meeting.status === 3)
+  if(this.meeting.status === 1)
+    this.meetingStatus='Completed';
+  if(this.meeting.status === 2)
     this.meetingStatus='Cancelled';
+  if(this.meeting.status === 3)
+    this.meetingStatus='Needs Rescheduling';
   
 }
 }

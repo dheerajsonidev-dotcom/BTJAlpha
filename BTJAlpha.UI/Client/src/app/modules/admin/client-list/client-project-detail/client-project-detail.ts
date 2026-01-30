@@ -93,7 +93,7 @@ router=inject(Router);
 
     this.clientService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        // debugger;
+        debugger;
         if (res.succeeded) {
           this.clients = res.data.data;
           this.client = this.clients.find((c) => c.id === this.clientId)!;
