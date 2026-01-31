@@ -4,6 +4,7 @@ using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
+using BTJAlpha.Domain.Entities.KYC;
 using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
@@ -37,6 +38,8 @@ public class ApplicationDbContext : AuditableContext
     public DbSet<Project> Projects { get; set; }
     public DbSet<Meeting> Meetings { get; set; }
     public DbSet<Lead> Leads { get; set; }
+    public DbSet<KYC> KYCs { get; set; }
+    public DbSet<Bank> Banks { get; set; }
 
     #endregion
 

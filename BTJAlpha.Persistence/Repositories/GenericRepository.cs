@@ -1,5 +1,6 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Domain.Entities.BaseEntity;
+using BTJAlpha.Domain.Entities.KYC;
 using BTJAlpha.Persistance.Contexts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -89,7 +90,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
         else if (entity is IAuditableEntity auditableEntity)
         {
-            return  entity ;
+            return entity;
         }
         else
         {
@@ -258,4 +259,10 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _entities.AddRangeAsync(entities, cancellationToken);
     }
 
+    // Add this method to implement the missing interface member
+    public Task AddAsync(Bank bank)
+    {
+        // You may want to throw NotImplementedException or provide a default implementation
+        throw new NotImplementedException("AddAsync(Bank) is not implemented in GenericRepository<T>.");
+    }
 }
