@@ -1,0 +1,119 @@
+<div class="invoice-form-container p-4">
+  <form [formGroup]="kycForm">
+
+    <!-- KYC INFO -->
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+        <h6 class="fw-bold text-primary mb-0">
+          <i class="bi bi-shield-check me-2"></i> KYC Information
+        </h6>
+      </div>
+
+      <div class="card-body p-4">
+        <div class="row">
+
+          <!-- CLIENT -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">
+              <i class="bi bi-person text-primary me-2"></i>
+              Select Client <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select form-select-lg"
+              formControlName="clientId"
+              [class.is-invalid]="kycForm.get('clientId')?.touched && kycForm.get('clientId')?.invalid"
+            >
+              <option value="">Select Client...</option>
+              <option *ngFor="let client of clients" [value]="client.id">
+                {{ client.name }}
+              </option>
+            </select>
+          </div>
+
+          <!-- CIN -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">CIN Number *</label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="cinNumber"
+            />
+          </div>
+
+          <!-- PAN -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">PAN Number</label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="panNumber"
+            />
+          </div>
+
+          <!-- GST -->
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">GST Number</label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="gstNumber"
+            />
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BANK INFO -->
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+      <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+        <h6 class="fw-bold text-primary mb-0">
+          <i class="bi bi-bank me-2"></i> Bank Details
+        </h6>
+      </div>
+
+      <div class="card-body p-4">
+        <div class="row" formGroupName="bank">
+
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">Bank Name *</label>
+            <input type="text" class="form-control form-control-lg" formControlName="bankName" />
+          </div>
+
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">Account Holder *</label>
+            <input type="text" class="form-control form-control-lg" formControlName="accountHolderName" />
+          </div>
+
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">Account Number *</label>
+            <input type="text" class="form-control form-control-lg" formControlName="accountNumber" />
+          </div>
+
+          <div class="col-md-3 mb-4">
+            <label class="form-label fw-bold">IFSC / SWIFT</label>
+            <input type="text" class="form-control form-control-lg" formControlName="ifscOrSwiftCode" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="d-flex justify-content-end gap-3 mt-5">
+      <button type="button" class="btn btn-light px-5" (click)="reset()">
+        Reset
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary px-5"
+        (click)="submit()"
+      >
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isEdit ? 'Update KYC' : 'Create KYC' }}
+      </button>
+    </div>
+
+  </form>
+</div>

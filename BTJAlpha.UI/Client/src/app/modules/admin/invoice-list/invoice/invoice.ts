@@ -262,10 +262,10 @@
       });
     }
 
-    close() {
-      this.invoiceForm.reset();
-      this.closed.emit();
-    }
+      close() {
+        this.invoiceForm.reset();
+        this.closed.emit();
+      }
 
     /**
      * Load clients from API with pagination
@@ -323,7 +323,7 @@
       });
     }
 
-    calculateGrandTotal(): void {
+calculateGrandTotal(): void {
   const total = this.invoiceItems.controls.reduce((sum, group) => {
     const cost = Number(group.get('cost')?.value) || 0;
     return sum + cost;

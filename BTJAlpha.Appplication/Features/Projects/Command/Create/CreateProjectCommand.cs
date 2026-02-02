@@ -45,7 +45,7 @@ public class CreateProjectCommandHandler
             var project = _mapper.Map<Project>(request);
             project.Status = ProjectStatus.InProgress; // Default status
 
-            await repo.AddAsync(project);
+            await repo.AddAsync(project, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return await Result<Guid>.SuccessAsync(project.Id, "Project initialized successfully.");

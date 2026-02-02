@@ -53,7 +53,7 @@ namespace BTJAlpha.Application.Features.Payroll.Commands.GenerateSlip
 
             slip.NetSalary = slip.GrossSalary - slip.EPF;
 
-            await _unitOfWork.Repository<SalarySlip>().AddAsync(slip);
+            await _unitOfWork.Repository<SalarySlip>().AddAsync(slip, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(

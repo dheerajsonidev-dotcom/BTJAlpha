@@ -63,7 +63,7 @@ public class CreateInvoiceCommandHandler
                 item.InvoiceId = invoice.Id;
             }
 
-            await repo.AddAsync(invoice);
+            await repo.AddAsync(invoice, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return await Result<Guid>.SuccessAsync(invoice.Id, $"Invoice {invoiceNo} created.");

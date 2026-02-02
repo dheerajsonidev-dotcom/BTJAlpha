@@ -126,14 +126,14 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
 
         return response.Entity;
     }
-    public async Task<T> AddAsync(T entity)
+    public async Task<T> AddAsync(T entity, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(entity);
 
-        var response = await _entities.AddAsync(entity);
-
+        var response = await _entities.AddAsync(entity, ct);
         return response.Entity;
     }
+
 
     public void Update(T entity)
     {
@@ -259,10 +259,4 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _entities.AddRangeAsync(entities, cancellationToken);
     }
 
-    // Add this method to implement the missing interface member
-    public Task AddAsync(Bank bank)
-    {
-        // You may want to throw NotImplementedException or provide a default implementation
-        throw new NotImplementedException("AddAsync(Bank) is not implemented in GenericRepository<T>.");
-    }
 }

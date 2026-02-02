@@ -37,7 +37,7 @@ public class CreateInvoiceItemCommandHandler
             var item = _mapper.Map<InvoiceItem>(request);
             item.Id = Guid.NewGuid();
 
-            await repo.AddAsync(item);
+            await repo.AddAsync(item, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(

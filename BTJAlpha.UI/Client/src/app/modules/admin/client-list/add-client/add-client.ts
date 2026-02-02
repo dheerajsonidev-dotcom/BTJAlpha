@@ -27,7 +27,7 @@ export class AddClient implements OnChanges {
   private clientService = inject(ClientService);
   private toast = inject(MessageService);
 
-  @Input() clientData: any | null = null; // Changed from 'invoice' to 'clientData'
+  @Input() clientData: any | null = null; 
   @Input() isEdit = false;
 
   @Output() saved = new EventEmitter<void>();

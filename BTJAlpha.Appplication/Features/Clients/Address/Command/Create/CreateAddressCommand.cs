@@ -36,7 +36,7 @@ public class CreateAddressCommandHandler
 
             var address = _mapper.Map<Address>(request);
 
-            await repo.AddAsync(address);
+            await repo.AddAsync(address, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(

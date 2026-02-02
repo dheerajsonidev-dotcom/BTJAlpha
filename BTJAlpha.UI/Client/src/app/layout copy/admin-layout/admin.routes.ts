@@ -17,6 +17,8 @@ import { AddLeads } from '../../modules/admin/leads-list/add-leads/add-leads';
 import { SalarySlipList } from '../../modules/admin/salary-slip-list/salary-slip-list';
 import { ViewSlip } from '../../modules/admin/salary-slip-list/view-slip/view-slip';
 import { AddSlip } from '../../modules/admin/salary-slip-list/add-slip/add-slip';
+import { Kyc } from '../../modules/admin/kyc/kyc';
+import { ViewKyc } from '../../modules/admin/kyc/view-kyc/view-kyc';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
 // import { Colors } from '../../features/admin/products-management/colors/colors';
 // import { Brands } from '../../features/admin/products-management/brands/brands';
@@ -121,5 +123,15 @@ export default [
     path: 'add-slip',
     title: 'Add Salary Slip | Admin',
     component: AddSlip,
+  },
+  {
+    path: 'kyc-list',
+    title: 'KYC | Admin',
+    component: Kyc,
+  },
+  {
+    path: 'kyc-view/:kycId',
+    title: 'KYC Detail | Admin',
+    component: ViewKyc,
   },
 ] as Routes;

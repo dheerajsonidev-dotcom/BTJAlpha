@@ -199,12 +199,10 @@ public class EntitiesProfile : Profile
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 
         CreateMap<CreateBankRequest, DomainBank>()
-            .ForMember(d => d.Id, o => o.Ignore())
-            .ForMember(d => d.KycId, o => o.Ignore());
+            .ForMember(d => d.Id, o => o.Ignore());
 
         CreateMap<UpdateBankRequest, DomainBank>()
-            .ForMember(d => d.Id, o => o.Ignore())
-            .ForMember(d => d.KycId, o => o.Ignore());
+            .ForMember(d => d.Id, o => o.Ignore());
 
         // =====================================================
         // KYC — ENTITY → RESPONSE (READ)
@@ -212,6 +210,7 @@ public class EntitiesProfile : Profile
 
         CreateMap<DomainKyc, KycResponse>()
             .ForMember(d => d.KycId, o => o.MapFrom(s => s.Id))
+            .ForMember(d => d.ClientName, o => o.MapFrom(s => s.Client.Name))
             .ForMember(d => d.VerificationNotes, o => o.MapFrom(s => s.Notes))
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 
@@ -227,11 +226,6 @@ public class EntitiesProfile : Profile
         >();
 
         #endregion
-
-
-
-
-
 
     }
 }

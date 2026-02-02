@@ -10,6 +10,8 @@ namespace BTJAlpha.Domain.Entities.KYC;
 public class KYC : FullAuditableEntity<Guid>
 {
     public Guid ClientId { get; set; }
+    public Guid BankId { get; set; }
+
     public Client Client { get; set; }
     public Bank Bank { get; set; }  
 

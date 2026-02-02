@@ -69,7 +69,7 @@ public class CreateMeetingCommandHandler
             };
 
             // 3. PERSISTENCE
-            await repo.AddAsync(meeting);
+            await repo.AddAsync(meeting, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return await Result<Guid>.SuccessAsync(

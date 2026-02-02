@@ -1,0 +1,129 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-shield-check text-warning fs-5"></i>
+      <h6 class="fw-bold text-warning mb-0">KYC Information</h6>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted mt-3">Loading KYC details...</p>
+    </div>
+
+    <!-- KYC DETAILS -->
+    <div *ngIf="!loading && kyc" class="row g-4">
+
+      <!-- CLIENT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person text-warning me-2"></i>
+          Client ID
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.clientId }}
+        </div>
+      </div>
+
+      <!-- CIN -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-building text-warning me-2"></i>
+          CIN Number
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.cinNumber }}
+        </div>
+      </div>
+
+      <!-- PAN -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-credit-card-2-front text-warning me-2"></i>
+          PAN Number
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.panNumber || '-' }}
+        </div>
+      </div>
+
+      <!-- GST -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-receipt text-warning me-2"></i>
+          GST Number
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.gstNumber || '-' }}
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-flag text-warning me-2"></i>
+          KYC Status
+        </label>
+        <div class="view-field bg-light p-2 rounded fw-semibold">
+          {{ kyc.kycStatus }}
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-chat-left-text text-warning me-2"></i>
+          Verification Notes
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.verificationNotes || '-' }}
+        </div>
+      </div>
+
+      <!-- BANK HEADER -->
+      <div class="col-12 mt-4">
+        <label class="form-label fw-bold mb-2">
+          <i class="bi bi-bank text-warning me-2"></i>
+          Bank Details
+        </label>
+      </div>
+
+      <!-- ACCOUNT HOLDER -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Account Holder</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.bank?.accountHolderName || '-' }}
+        </div>
+      </div>
+
+      <!-- BANK NAME -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Bank Name</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.bank?.bankName || '-' }}
+        </div>
+      </div>
+
+      <!-- ACCOUNT NUMBER -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Account Number</label>
+        <div class="view-field bg-light p-2 rounded fw-semibold">
+          {{ kyc.bank?.accountNumber || '-' }}
+        </div>
+      </div>
+
+      <!-- IFSC / SWIFT -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">IFSC / SWIFT</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ kyc.bank?.ifscOrSwiftCode || '-' }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

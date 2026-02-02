@@ -15,7 +15,7 @@ public class KycController : BaseApiController<KycController>
         return Ok(await _mediator.Send(request));
     }
 
-  
+ 
 
     [HttpPost("create")]
     public async Task<IActionResult> Create(CreateKycCommand command)

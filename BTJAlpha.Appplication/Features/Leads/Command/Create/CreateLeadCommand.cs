@@ -41,7 +41,8 @@ namespace BTJAlpha.Application.Features.Leads.Commands.Create
                     Status = LeadStatus.New
                 };
 
-                await _unitOfWork.Repository<Lead>().AddAsync(lead);
+                await _unitOfWork.Repository<Lead>().AddAsync(lead, cancellationToken);
+
                 await _unitOfWork.SaveAsync(cancellationToken);
 
                 return await Result<Guid>.SuccessAsync(

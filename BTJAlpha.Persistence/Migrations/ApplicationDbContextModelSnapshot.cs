@@ -555,9 +555,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("KycId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("LastModifiedBy")
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(128)");
@@ -567,9 +564,6 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("KycId")
-                        .IsUnique();
-
                     b.ToTable("Banks");
                 });
 
@@ -577,6 +571,9 @@ namespace BTJAlpha.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BankId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CinNumber")
@@ -621,6 +618,8 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BankId");
 
                     b.HasIndex("ClientId");
 
@@ -1010,24 +1009,21 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Navigation("Invoice");
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.Bank", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.KYC", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.KYC.KYC", "Kyc")
-                        .WithOne("Bank")
-                        .HasForeignKey("BTJAlpha.Domain.Entities.KYC.Bank", "KycId")
+                    b.HasOne("BTJAlpha.Domain.Entities.KYC.Bank", "Bank")
+                        .WithMany()
+                        .HasForeignKey("BankId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Kyc");
-                });
-
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.KYC", b =>
-                {
                     b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
                         .WithMany()
                         .HasForeignKey("ClientId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Bank");
 
                     b.Navigation("Client");
                 });
@@ -1117,11 +1113,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Navigation("InvoiceItems");
 
                     b.Navigation("Payments");
-                });
-
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.KYC", b =>
-                {
-                    b.Navigation("Bank");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.Project", b =>

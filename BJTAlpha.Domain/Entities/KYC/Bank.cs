@@ -11,8 +11,7 @@ public class Bank : FullAuditableEntity<Guid>
     // =========================
     // Relationship
     // =========================
-    public Guid KycId { get; set; }
-    public KYC Kyc { get; set; }
+
 
  
     public string BankName { get; set; }

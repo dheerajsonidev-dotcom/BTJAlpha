@@ -33,7 +33,7 @@ namespace BTJAlpha.Application.Features.Payroll.Commands.Create
                 MonthlyGross = command.Request.MonthlyGross
             };
 
-            await _unitOfWork.Repository<Salary>().AddAsync(salary);
+            await _unitOfWork.Repository<Salary>().AddAsync(salary, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return Result<Guid>.Success(

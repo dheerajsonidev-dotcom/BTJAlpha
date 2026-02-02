@@ -49,7 +49,7 @@ public class CreateClientCommandHandler
             client.IsActive = true;
 
             // 3. Persistence
-            await repo.AddAsync(client);
+            await repo.AddAsync(client, ct);
             await _unitOfWork.SaveAsync(ct);
 
             return await Result<Guid>.SuccessAsync(client.Id, "Client onboarded successfully.");

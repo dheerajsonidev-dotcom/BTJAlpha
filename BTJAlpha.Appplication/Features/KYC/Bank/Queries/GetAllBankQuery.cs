@@ -37,7 +37,6 @@ public class GetAllBankQueryHandler
         {
             var query = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.Bank>()
                 .Entities()
-                .Where(x => x.KycId == request.KycId)
                 .OrderByDescending(x => x.CreatedOn);
 
             var queryResult = await query
