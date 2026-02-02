@@ -31,16 +31,49 @@ export class AddKyc {
 
   kycForm = this.fb.group({
     clientId: ['', Validators.required],
-    cinNumber: ['', Validators.required],
-    panNumber: [''],
-    gstNumber: [''],
+   cinNumber: ['',
+                [
+                  Validators.required,
+                  Validators.minLength(21),
+                  Validators.maxLength(21),
+                  Validators.pattern(/^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/)
+                ]
+              ],
+      panNumber: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(10),
+          Validators.pattern(/^[A-Z]{5}[0-9]{4}[A-Z]$/)
+        ]
+      ],
+     gstNumber: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(15),
+          Validators.maxLength(15),
+          Validators.pattern(/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/)
+        ]
+      ],
+    kycStatus: [1, Validators.required], // 👈 Default = Pending
+    notes: ['',Validators.required],
     bank: this.fb.group({
       bankName: ['', Validators.required],
       accountHolderName: ['', Validators.required],
       accountNumber: ['', Validators.required],
-      ifscOrSwiftCode: [''],
+      ifscOrSwiftCode: ['',Validators.required],
     }),
   });
+
+  kycStatusOptions = [
+  { label: 'Pending', value: 1 },
+  { label: 'Approved', value: 2 },
+  { label: 'Rejected', value: 3 },
+  { label: 'Re-upload Required', value: 4 }
+];
+
 
   ngOnInit() {
     this.loadClients();
@@ -70,6 +103,8 @@ export class AddKyc {
       cinNumber: this.kycForm.value.cinNumber,
       panNumber: this.kycForm.value.panNumber,
       gstNumber: this.kycForm.value.gstNumber,
+      kycStatus: this.kycForm.value.kycStatus, // 👈 enum number
+      notes: this.kycForm.value.notes,
       bank: this.kycForm.value.bank
     };
 

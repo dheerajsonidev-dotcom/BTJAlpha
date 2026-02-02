@@ -1,4 +1,5 @@
 ﻿using BTJAlpha.Application.Requests.Kyc.Bank;
+using BTJAlpha.Domain.Enums;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using System;
@@ -15,6 +16,8 @@ namespace BTJAlpha.Application.Requests.Kyc
         public string PanNumber { get; set; }
         public string GstNumber { get; set; }
 
+        public KycStatus KycStatus { get; set; }
+        public string Notes { get; set; }
         public CreateBankRequest Bank { get; set; }
     }
 

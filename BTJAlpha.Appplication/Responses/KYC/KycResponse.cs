@@ -16,7 +16,7 @@ namespace BTJAlpha.Application.Responses.Kyc
         public string GstNumber { get; set; }
 
         public KycStatus KycStatus { get; set; }
-        public string VerificationNotes { get; set; }
+        public string Notes { get; set; }
 
         public BankResponse Bank { get; set; }
     }

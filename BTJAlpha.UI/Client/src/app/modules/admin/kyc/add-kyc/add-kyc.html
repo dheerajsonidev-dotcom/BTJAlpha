@@ -21,44 +21,207 @@
             <select
               class="form-select form-select-lg"
               formControlName="clientId"
-              [class.is-invalid]="kycForm.get('clientId')?.touched && kycForm.get('clientId')?.invalid"
-            >
+               [class.is-invalid]="
+                kycForm.get('clientId')?.invalid &&
+                kycForm.get('clientId')?.touched
+              ">
               <option value="">Select Client...</option>
               <option *ngFor="let client of clients" [value]="client.id">
                 {{ client.name }}
               </option>
             </select>
+            <small
+              class="text-danger"
+              *ngIf="
+                kycForm.get('clientId')?.touched &&
+                kycForm.get('clientId')?.errors?.['required']
+              "
+            >
+              Client is required
+            </small>
           </div>
 
           <!-- CIN -->
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">CIN Number *</label>
+            <label class="form-label fw-bold">CIN Number <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control form-control-lg"
               formControlName="cinNumber"
+                maxlength="21"
+                minlength="21"
+              [class.is-invalid]="
+                kycForm.get('cinNumber')?.invalid &&
+                kycForm.get('cinNumber')?.touched"
+                (input)="kycForm.get('cinNumber')?.setValue(
+                    $event.target.value.toUpperCase(),
+                    { emitEvent: false })"
             />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('cinNumber')?.touched &&
+                kycForm.get('cinNumber')?.errors?.['required']
+              ">
+              CIN number is required
+            </small>
+
+            <small class="text-danger"
+              *ngIf="kycForm.get('cinNumber')?.touched && kycForm.get('cinNumber')?.errors?.['minlength']">
+              CIN must be exactly 21 characters
+            </small>
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('cinNumber')?.touched &&
+                kycForm.get('cinNumber')?.errors?.['pattern']
+              ">
+              Invalid CIN format (e.g. L12345AA1234PLC123456)
+            </small>
           </div>
 
           <!-- PAN -->
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">PAN Number</label>
+            <label class="form-label fw-bold">PAN Number <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control form-control-lg"
+                maxlength="10"
+                minlength="10"
               formControlName="panNumber"
+              [class.is-invalid]="
+                kycForm.get('panNumber')?.invalid &&
+                kycForm.get('panNumber')?.touched"
+                (input)="kycForm.get('panNumber')?.setValue(
+                    $event.target.value.toUpperCase(),
+                    { emitEvent: false })"
             />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('panNumber')?.touched &&
+                kycForm.get('panNumber')?.errors?.['required']
+              ">
+              PAN number is required
+            </small>
+
+            <small class="text-danger"
+              *ngIf="kycForm.get('panNumber')?.touched && kycForm.get('panNumber')?.errors?.['minlength']">
+              PAN number must be exactly 10 characters
+            </small>
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('panNumber')?.touched &&
+                kycForm.get('panNumber')?.errors?.['pattern']
+              ">
+              Invalid PAN format (ABCDE1234F)
+            </small>
           </div>
 
           <!-- GST -->
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">GST Number</label>
+            <label class="form-label fw-bold">GST Number <span class="text-danger">*</span></label>
             <input
               type="text"
               class="form-control form-control-lg"
+                maxlength="15"
+                minlength="15"
               formControlName="gstNumber"
+              [class.is-invalid]="
+                kycForm.get('gstNumber')?.invalid &&
+                kycForm.get('gstNumber')?.touched"
+                (input)="
+                  kycForm.get('gstNumber')?.setValue(
+                    $event.target.value.toUpperCase(),
+                    { emitEvent: false })"
             />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('gstNumber')?.touched &&
+                kycForm.get('gstNumber')?.errors?.['required']
+              ">
+              GST number is required
+            </small>
+
+             <small class="text-danger"
+              *ngIf="kycForm.get('gstNumber')?.touched && kycForm.get('gstNumber')?.errors?.['minlength']">
+              GST number must be exactly 15 characters
+            </small>
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('gstNumber')?.touched &&
+                kycForm.get('gstNumber')?.errors?.['pattern']
+              ">
+              Invalid GST format (22ABCDE1234F1Z5)
+            </small>
           </div>
+
+          <!-- KYC STATUS -->
+  <div class="col-md-4 mb-4">
+    <label class="form-label fw-bold text-dark mb-2">
+      <i class="bi bi-shield-check text-primary me-2"></i>
+      KYC Status <span class="text-danger">*</span>
+    </label>
+
+    <select
+      class="form-select form-select-lg"
+      formControlName="kycStatus"
+      [class.is-invalid]="
+        kycForm.get('kycStatus')?.invalid &&
+        kycForm.get('kycStatus')?.touched
+      "
+    >
+      <option value="">Select status...</option>
+      <option
+        *ngFor="let status of kycStatusOptions"
+        [value]="status.value"
+      >
+        {{ status.label }}
+      </option>
+    </select>
+
+    <small
+      class="text-danger"
+      *ngIf="
+        kycForm.get('kycStatus')?.touched &&
+        kycForm.get('kycStatus')?.invalid
+      "
+    >
+      KYC status is required
+    </small>
+  </div>
+
+  <!-- NOTES -->
+  <div class="col-md-8 mb-4">
+    <label class="form-label fw-bold text-dark mb-2">
+      <i class="bi bi-chat-left-text text-primary me-2"></i>
+      Notes <span class="text-danger">*</span>
+    </label>
+
+   <textarea
+      rows="1"
+      class="form-control"
+      formControlName="notes"
+      placeholder="Enter verification notes"
+      [class.is-invalid]="
+        kycForm.get('notes')?.invalid &&
+        kycForm.get('notes')?.touched
+      "
+    ></textarea>
+
+    <small
+      class="text-danger"
+      *ngIf="
+        kycForm.get('notes')?.touched &&
+        kycForm.get('notes')?.errors?.['required']
+      "
+    >
+      Notes are required
+    </small>
+  </div>
 
         </div>
       </div>
@@ -76,23 +239,91 @@
         <div class="row" formGroupName="bank">
 
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">Bank Name *</label>
-            <input type="text" class="form-control form-control-lg" formControlName="bankName" />
+            <label class="form-label fw-bold">Bank Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="bankName"
+              [class.is-invalid]="
+                kycForm.get('bank.bankName')?.invalid &&
+                kycForm.get('bank.bankName')?.touched
+              "
+            />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('bank.bankName')?.touched &&
+                kycForm.get('bank.bankName')?.errors?.['required']
+              "
+            >
+              Bank name is required
+            </small>
           </div>
 
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">Account Holder *</label>
-            <input type="text" class="form-control form-control-lg" formControlName="accountHolderName" />
+            <label class="form-label fw-bold">Account Holder Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="accountHolderName"
+              [class.is-invalid]="
+                kycForm.get('bank.accountHolderName')?.invalid &&
+                kycForm.get('bank.accountHolderName')?.touched
+              "
+            />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('bank.accountHolderName')?.touched &&
+                kycForm.get('bank.accountHolderName')?.errors?.['required']
+              "
+            >
+              Account holder name is required
+            </small>
           </div>
 
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">Account Number *</label>
-            <input type="text" class="form-control form-control-lg" formControlName="accountNumber" />
+            <label class="form-label fw-bold">Account Number <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="accountNumber"
+              [class.is-invalid]="
+                kycForm.get('bank.accountNumber')?.invalid &&
+                kycForm.get('bank.accountNumber')?.touched
+              "
+            />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('bank.accountNumber')?.touched &&
+                kycForm.get('bank.accountNumber')?.errors?.['required']
+              "
+            >
+              Account number is required
+            </small>
           </div>
 
           <div class="col-md-3 mb-4">
-            <label class="form-label fw-bold">IFSC / SWIFT</label>
-            <input type="text" class="form-control form-control-lg" formControlName="ifscOrSwiftCode" />
+            <label class="form-label fw-bold">IFSC / SWIFT <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              formControlName="ifscOrSwiftCode"
+              [class.is-invalid]="
+                kycForm.get('bank.ifscOrSwiftCode')?.invalid &&
+                kycForm.get('bank.ifscOrSwiftCode')?.touched
+              "
+            />
+
+            <small class="text-danger"
+              *ngIf="
+                kycForm.get('bank.ifscOrSwiftCode')?.touched &&
+                kycForm.get('bank.ifscOrSwiftCode')?.errors?.['required']
+              "
+            >
+              IFSC / SWIFT code is required
+            </small>
           </div>
 
         </div>
