@@ -59,7 +59,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AuditTrails", (string)null);
+                    b.ToTable("AuditTrails");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
@@ -165,6 +165,10 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("KycId");
 
                     b.ToTable("Clients");
                 });
@@ -419,7 +423,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Invoices", (string)null);
+                    b.ToTable("Invoices");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.InvoiceItem", b =>
@@ -467,7 +471,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("InvoiceId");
 
-                    b.ToTable("InvoiceItems", (string)null);
+                    b.ToTable("InvoiceItems");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.Payment", b =>
@@ -518,7 +522,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("InvoiceId");
 
-                    b.ToTable("Payment", (string)null);
+                    b.ToTable("Payment");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.Bank", b =>
@@ -677,7 +681,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Leads", (string)null);
+                    b.ToTable("Leads");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Meetings.Meeting", b =>
@@ -751,7 +755,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Meetings", (string)null);
+                    b.ToTable("Meetings");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.Project", b =>
@@ -816,7 +820,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.ToTable("Projects", (string)null);
+                    b.ToTable("Projects");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.ProjectMilestone", b =>
@@ -870,7 +874,70 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("ProjectMilestone", (string)null);
+                    b.ToTable("ProjectMilestone");
+                });
+
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Registrations.TraineeRegistration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AddressId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CollegeName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Course")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("LastModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("PaidFee")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PassingYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Stream")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StudentName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalFee")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.ToTable("TraineeRegistrations");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
@@ -1056,6 +1123,15 @@ namespace BTJAlpha.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Registrations.TraineeRegistration", b =>
+                {
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId");
+
+                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
