@@ -1,13 +1,13 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Domain.Entities.Clients;
-using BTJAlpha.Domain.Entities.KYC; // Ensure this is the correct namespace
+using BTJAlpha.Domain.Entities.KYCs; // Ensure this is the correct namespace
 using BTJAlpha.Domain.Enums;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BTJAlpha.Application.Features.KYC.Command;
+namespace BTJAlpha.Application.Features.KYCs.Command;
 
 public class UpdateKycCommand : IRequest<Result<Guid>>
 {
@@ -34,7 +34,7 @@ public class UpdateKycCommandHandler
     {
         try
         {
-            var repo = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.KYC>();
+            var repo = _unitOfWork.Repository<KYC>();
             var kyc = await repo.GetByIdAsync(request.Id);
 
             if (kyc == null)

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BTJAlpha.Persistence.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260131121814_AddKycAndBankTables")]
-    partial class AddKycAndBankTables
+    [Migration("20260203091541_InitTables")]
+    partial class InitTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -77,9 +77,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("City")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("ClientId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Country")
                         .HasColumnType("nvarchar(max)");
 
@@ -117,9 +114,6 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClientId")
-                        .IsUnique();
-
                     b.ToTable("Addresses");
                 });
 
@@ -127,6 +121,9 @@ namespace BTJAlpha.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AddressId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Company")
@@ -154,6 +151,9 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("KycId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("LastModifiedBy")
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(128)");
@@ -168,6 +168,10 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("KycId");
 
                     b.ToTable("Clients");
                 });
@@ -524,6 +528,106 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("Payment");
                 });
 
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.Bank", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountHolderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AccountNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BankName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("IfscOrSwiftCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("LastModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Banks");
+                });
+
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.KYC", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("BankId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CinNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("GstNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("KycStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime?>("LastModifiedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PanNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankId");
+
+                    b.ToTable("KYCs");
+                });
+
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Leads.Lead", b =>
                 {
                     b.Property<Guid>("Id")
@@ -816,15 +920,21 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
-                        .WithOne("Address")
-                        .HasForeignKey("BTJAlpha.Domain.Entities.Clients.Address", "ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
-                    b.Navigation("Client");
+                    b.HasOne("BTJAlpha.Domain.Entities.KYCs.KYC", "Kyc")
+                        .WithMany()
+                        .HasForeignKey("KycId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Address");
+
+                    b.Navigation("Kyc");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.RolePermission", b =>
@@ -907,6 +1017,15 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Navigation("Invoice");
                 });
 
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.KYC", b =>
+                {
+                    b.HasOne("BTJAlpha.Domain.Entities.KYCs.Bank", "Bank")
+                        .WithMany()
+                        .HasForeignKey("BankId");
+
+                    b.Navigation("Bank");
+                });
+
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Meetings.Meeting", b =>
                 {
                     b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
@@ -966,8 +1085,6 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.Navigation("Address");
-
                     b.Navigation("Invoices");
 
                     b.Navigation("Meetings");

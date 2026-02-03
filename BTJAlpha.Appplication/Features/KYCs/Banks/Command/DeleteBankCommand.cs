@@ -1,11 +1,10 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 
-using BankEntity = BTJAlpha.Domain.Entities.KYC.Bank;
 
-
-namespace BTJAlpha.Application.Features.KYC.Bank.Command.Delete;
+namespace BTJAlpha.Application.Features.KYCs.Banks.Command.Delete;
 
 public class DeleteBankCommand : IRequest<Result<Guid>>
 {
@@ -26,7 +25,7 @@ public class DeleteBankCommandHandler
     {
         try
         {
-            var repo = _unitOfWork.Repository<BankEntity>();
+            var repo = _unitOfWork.Repository<Bank>();
             var bank = await repo.GetByIdAsync(request.Id);
 
             if (bank == null)

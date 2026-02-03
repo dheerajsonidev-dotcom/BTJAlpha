@@ -1,8 +1,8 @@
 ﻿using BTJAlpha.Api.Controllers;
 using BTJAlpha.Application.Features.Kyc.Queries.GetAll;
 using BTJAlpha.Application.Features.Kyc.Queries.GetByClient;
-using BTJAlpha.Application.Features.KYC.Command;
-using BTJAlpha.Application.Features.Kyc.Command.Delete;
+using BTJAlpha.Application.Features.KYCs.Command;
+using BTJAlpha.Application.Features.KYCs.Command.Delete;
 using Microsoft.AspNetCore.Mvc;
 
 [Route("api/[controller]")]

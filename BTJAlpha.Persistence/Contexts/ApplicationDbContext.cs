@@ -4,7 +4,7 @@ using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;

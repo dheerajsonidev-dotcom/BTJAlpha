@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using BTJAAlpha.Application.Responses.Invoice;
 using BTJAAlpha.Application.Responses.Project;
-using BTJAlpha.Application.Features.KYC.Command;
+using BTJAlpha.Application.Features.KYCs.Command;
 using BTJAlpha.Application.Features.Meetings.Command.Create;
 using BTJAlpha.Application.Requests.Clients;
 using BTJAlpha.Application.Requests.Clients.Address;
@@ -25,14 +25,12 @@ using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Payroll;
 using BTJAlpha.Domain.Entities.Projects;
 using BTJAlpha.Shared.Wrapper;
-using DomainBank = BTJAlpha.Domain.Entities.KYC.Bank;
-using DomainKyc = BTJAlpha.Domain.Entities.KYC.KYC;
 
 
 
@@ -70,12 +68,10 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
 
         CreateMap<CreateAddressRequest, Address>()
-            .ForMember(d => d.Id, opt => opt.Ignore())
-            .ForMember(d => d.ClientId, opt => opt.Ignore());
+            .ForMember(d => d.Id, opt => opt.Ignore());
 
         CreateMap<UpdateAddressRequest, Address>()
-             .ForMember(d => d.Id, opt => opt.Ignore())
-            .ForMember(d => d.ClientId, opt => opt.Ignore());
+             .ForMember(d => d.Id, opt => opt.Ignore());
 
         CreateMap<Address, AddressResponse>();
         CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();
@@ -188,40 +184,39 @@ public class EntitiesProfile : Profile
         // KYC — COMMAND → ENTITY (WRITE)
         // =====================================================
 
-        CreateMap<CreateKycCommand, DomainKyc>()
+        CreateMap<CreateKycCommand, KYC>()
             .ForMember(d => d.Id, o => o.Ignore())
             .ForMember(d => d.KycStatus, o => o.Ignore())
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 
-        CreateMap<UpdateKycCommand, DomainKyc>()
+        CreateMap<UpdateKycCommand, KYC>()
             .ForMember(d => d.Id, o => o.Ignore())
             .ForMember(d => d.KycStatus, o => o.Ignore())
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 
-        CreateMap<CreateBankRequest, DomainBank>()
+        CreateMap<CreateBankRequest, Bank>()
             .ForMember(d => d.Id, o => o.Ignore());
 
-        CreateMap<UpdateBankRequest, DomainBank>()
+        CreateMap<UpdateBankRequest, Bank>()
             .ForMember(d => d.Id, o => o.Ignore());
 
         // =====================================================
         // KYC — ENTITY → RESPONSE (READ)
         // =====================================================
 
-        CreateMap<DomainKyc, KycResponse>()
+        CreateMap<KYC, KycResponse>()
             .ForMember(d => d.KycId, o => o.MapFrom(s => s.Id))
-            .ForMember(d => d.ClientName, o => o.MapFrom(s => s.Client.Name))
-            .ForMember(d => d.VerificationNotes, o => o.MapFrom(s => s.Notes))
+            .ForMember(d => d.Notes, o => o.MapFrom(s => s.Notes))
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 
-        CreateMap<DomainBank, BankResponse>();
+        CreateMap<Bank, BankResponse>();
 
         // =====================================================
         // PAGINATION MAPPING (CRITICAL FIX)
         // =====================================================
 
         CreateMap<
-            PaginatedResult<DomainKyc>,
+            PaginatedResult<KYC>,
             PaginatedResult<KycResponse>
         >();
 

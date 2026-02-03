@@ -1,7 +1,4 @@
 ﻿using BTJAlpha.Domain.Entities.BaseEntity;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BTJAlpha.Domain.Entities.Projects
 {

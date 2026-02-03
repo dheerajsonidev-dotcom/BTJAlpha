@@ -1,6 +1,7 @@
 ﻿using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Identity;
 using BTJAlpha.Domain.Entities.Invoices;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
@@ -48,8 +49,15 @@ namespace BTJAlpha.Persistance.Extensions
             builder.Entity<Client>(b =>
             {
                 b.HasOne(c => c.Address)
-                 .WithOne(a => a.Client)
-                 .HasForeignKey<Address>(a => a.ClientId) // Address is the dependent table    
+                 .WithMany()
+                 .HasForeignKey(a => a.AddressId) // Address is the dependent table    
+                 .OnDelete(DeleteBehavior.Cascade);       // If Client is deleted, Address is deleted
+            });
+            builder.Entity<Client>(b =>
+            {
+                b.HasOne(c => c.Kyc)
+                 .WithMany()
+                 .HasForeignKey(a => a.KycId) // Address is the dependent table    
                  .OnDelete(DeleteBehavior.Cascade);       // If Client is deleted, Address is deleted
             });
             // 4. Client & Project Relationship
@@ -67,13 +75,15 @@ namespace BTJAlpha.Persistance.Extensions
                 .OnDelete(DeleteBehavior.Cascade);
 
             // 6. Invoice Relationships
-            builder.Entity<Invoice>(b => {
+            builder.Entity<Invoice>(b =>
+            {
                 b.HasOne(i => i.Client).WithMany(c => c.Invoices).HasForeignKey(i => i.ClientId).OnDelete(DeleteBehavior.Restrict);
                 b.HasOne(i => i.Project).WithMany(p => p.Invoices).HasForeignKey(i => i.ProjectId).OnDelete(DeleteBehavior.Restrict);
             });
 
             // 7. Meeting Relationships
-            builder.Entity<Meeting>(b => {
+            builder.Entity<Meeting>(b =>
+            {
                 b.HasOne(x => x.Project).WithMany().HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.SetNull);
                 b.HasOne(x => x.Client).WithMany().HasForeignKey(x => x.ClientId).OnDelete(DeleteBehavior.SetNull);
             });
@@ -108,9 +118,15 @@ namespace BTJAlpha.Persistance.Extensions
                 b.Property(e => e.Location).HasMaxLength(500);
             });
             builder.Entity<Meeting>()
-    .HasOne(x => x.Client)
-    .WithMany(c => c.Meetings) // Links the history
-    .HasForeignKey(x => x.ClientId);
+            .HasOne(x => x.Client)
+            .WithMany(c => c.Meetings) // Links the history
+            .HasForeignKey(x => x.ClientId);
+            builder.Entity<KYC>(b =>
+            {
+                b.HasOne(k => k.Bank)
+                 .WithMany()
+                 .HasForeignKey(k => k.BankId);
+            });
 
             foreach (var entityType in builder.Model.GetEntityTypes())
             {

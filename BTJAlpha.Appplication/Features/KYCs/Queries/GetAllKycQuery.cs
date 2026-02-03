@@ -4,7 +4,7 @@ using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
 using BTJAlpha.Application.Responses.Kyc;
 using BTJAlpha.Domain.Entities.Clients;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -37,9 +37,8 @@ public class GetAllKycQueryHandler
     {
         try
         {
-            var query = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.KYC>()
+            var query = _unitOfWork.Repository<KYC>()
                 .Entities()
-                .Include(x => x.Client)
                 .Include(x => x.Bank)
                 .AsNoTracking()
                 .AsQueryable();
@@ -49,9 +48,7 @@ public class GetAllKycQueryHandler
             {
                 var search = request.StringSearch.ToLower().Trim();
                 query = query.Where(x =>
-                    x.CinNumber.ToLower().Contains(search) ||
-                    x.Client.Name.ToLower().Contains(search) ||
-                    x.Client.Company.ToLower().Contains(search));
+                    x.CinNumber.ToLower().Contains(search));
             }
 
             query = query.OrderByDescending(x => x.CreatedOn);

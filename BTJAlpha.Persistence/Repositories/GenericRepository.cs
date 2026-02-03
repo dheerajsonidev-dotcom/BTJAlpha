@@ -1,11 +1,9 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Domain.Entities.BaseEntity;
-using BTJAlpha.Domain.Entities.KYC;
 using BTJAlpha.Persistance.Contexts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using System.Threading.Tasks;
 
 namespace BTJAlpha.Persistance.Repositories;
 

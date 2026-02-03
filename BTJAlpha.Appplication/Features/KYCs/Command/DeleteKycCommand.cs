@@ -1,9 +1,9 @@
 ﻿using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 
-namespace BTJAlpha.Application.Features.Kyc.Command.Delete;
+namespace BTJAlpha.Application.Features.KYCs.Command.Delete;
 
 public class DeleteKycCommand : IRequest<Result<Guid>>
 {
@@ -24,7 +24,7 @@ public class DeleteKycCommandHandler
     {
         try
         {
-            var repo = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.KYC>();
+            var repo = _unitOfWork.Repository<KYC>();
             var kyc = await repo.GetByIdAsync(request.Id);
 
             if (kyc == null)

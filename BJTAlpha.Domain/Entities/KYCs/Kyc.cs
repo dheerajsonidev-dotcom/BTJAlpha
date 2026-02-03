@@ -1,18 +1,11 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
-using BTJAlpha.Domain.Entities.BaseEntity;
-using BTJAlpha.Domain.Entities.Clients;
-using BTJAlpha.Domain.Entities.KYC;
+﻿using BTJAlpha.Domain.Entities.BaseEntity;
 using BTJAlpha.Domain.Enums;
 
-namespace BTJAlpha.Domain.Entities.KYC;
+namespace BTJAlpha.Domain.Entities.KYCs;
 
 public class KYC : FullAuditableEntity<Guid>
 {
-    public Guid ClientId { get; set; }
-    public Guid BankId { get; set; }
-
-    public Client Client { get; set; }
+    public Guid? BankId { get; set; }
     public Bank Bank { get; set; }  
 
     public KycStatus KycStatus { get; set; } = KycStatus.Pending;

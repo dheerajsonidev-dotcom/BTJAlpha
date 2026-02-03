@@ -2,7 +2,7 @@
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Responses.Kyc;
 using BTJAlpha.Domain.Entities.Clients;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -34,12 +34,11 @@ public class GetKycByClientQueryHandler
     {
         try
         {
-            var kyc = await _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.KYC>()
+            var kyc = await _unitOfWork.Repository<KYC>()
                 .Entities()
                 .Include(x => x.Bank)
-                .Include(x => x.Client)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.ClientId == request.ClientId, ct);
+                .FirstOrDefaultAsync(x => x.Id == request.ClientId, ct);
 
             if (kyc == null)
                 return await Result<KycResponse>.FailAsync("KYC not found for this client.");

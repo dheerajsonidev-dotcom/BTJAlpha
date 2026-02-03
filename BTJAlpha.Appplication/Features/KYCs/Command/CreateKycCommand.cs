@@ -1,13 +1,13 @@
 ﻿using AutoMapper;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Kyc.Bank;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Domain.Enums;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace BTJAlpha.Application.Features.KYC.Command;
+namespace BTJAlpha.Application.Features.KYCs.Command;
 
 public class CreateKycCommand : IRequest<Result<Guid>>
 {
@@ -34,24 +34,15 @@ public class CreateKycCommandHandler
     {
         try
         {
-            var kycRepo = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.KYC>();
-            var bankRepo = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.Bank>();
-
-            // ❌ Prevent duplicate KYC
-            if (await kycRepo.Entities()
-                .AnyAsync(x => x.ClientId == request.ClientId, ct))
-            {
-                return await Result<Guid>.FailAsync(
-                    "KYC already exists for this client."
-                );
-            }
+            var kycRepo = _unitOfWork.Repository<KYC>();
+            var bankRepo = _unitOfWork.Repository<Bank>();
 
             // ✅ Create Bank FIRST
-            var bank = _mapper.Map<BTJAlpha.Domain.Entities.KYC.Bank>(request.Bank);
+            var bank = _mapper.Map<Bank>(request.Bank);
             await bankRepo.AddAsync(bank, ct);
 
             // ✅ Create KYC
-            var kyc = _mapper.Map<BTJAlpha.Domain.Entities.KYC.KYC>(request);
+            var kyc = _mapper.Map<KYC>(request);
             kyc.KycStatus = KycStatus.Pending;
 
             await kycRepo.AddAsync(kyc, ct);

@@ -2,9 +2,6 @@
 using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Invoices;
 using BTJAlpha.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BTJAlpha.Domain.Entities.Projects;
 

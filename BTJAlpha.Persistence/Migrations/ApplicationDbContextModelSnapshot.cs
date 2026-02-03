@@ -74,9 +74,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<string>("City")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("ClientId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Country")
                         .HasColumnType("nvarchar(max)");
 
@@ -114,9 +111,6 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClientId")
-                        .IsUnique();
-
                     b.ToTable("Addresses");
                 });
 
@@ -124,6 +118,9 @@ namespace BTJAlpha.Persistence.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AddressId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Company")
@@ -151,6 +148,9 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("KycId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("LastModifiedBy")
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(128)");
@@ -165,6 +165,10 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("KycId");
 
                     b.ToTable("Clients");
                 });
@@ -521,7 +525,7 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("Payment");
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.Bank", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.Bank", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -567,20 +571,17 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("Banks");
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.KYC", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.KYC", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("BankId")
+                    b.Property<Guid?>("BankId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CinNumber")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("ClientId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CreatedBy")
                         .HasMaxLength(450)
@@ -620,8 +621,6 @@ namespace BTJAlpha.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("BankId");
-
-                    b.HasIndex("ClientId");
 
                     b.ToTable("KYCs");
                 });
@@ -918,15 +917,21 @@ namespace BTJAlpha.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
-                        .WithOne("Address")
-                        .HasForeignKey("BTJAlpha.Domain.Entities.Clients.Address", "ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
-                    b.Navigation("Client");
+                    b.HasOne("BTJAlpha.Domain.Entities.KYCs.KYC", "Kyc")
+                        .WithMany()
+                        .HasForeignKey("KycId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Address");
+
+                    b.Navigation("Kyc");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Identity.RolePermission", b =>
@@ -1009,23 +1014,13 @@ namespace BTJAlpha.Persistence.Migrations
                     b.Navigation("Invoice");
                 });
 
-            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYC.KYC", b =>
+            modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.KYC", b =>
                 {
-                    b.HasOne("BTJAlpha.Domain.Entities.KYC.Bank", "Bank")
+                    b.HasOne("BTJAlpha.Domain.Entities.KYCs.Bank", "Bank")
                         .WithMany()
-                        .HasForeignKey("BankId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("BTJAlpha.Domain.Entities.Clients.Client", "Client")
-                        .WithMany()
-                        .HasForeignKey("ClientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BankId");
 
                     b.Navigation("Bank");
-
-                    b.Navigation("Client");
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Meetings.Meeting", b =>
@@ -1087,8 +1082,6 @@ namespace BTJAlpha.Persistence.Migrations
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Client", b =>
                 {
-                    b.Navigation("Address");
-
                     b.Navigation("Invoices");
 
                     b.Navigation("Meetings");

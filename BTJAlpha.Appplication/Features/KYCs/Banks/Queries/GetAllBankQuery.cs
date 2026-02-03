@@ -3,11 +3,11 @@ using BTJAlpha.Application.Extensions;
 using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Common;
 using BTJAlpha.Application.Responses.Kyc.Bank;
-using BTJAlpha.Domain.Entities.KYC;
+using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 
-namespace BTJAlpha.Application.Features.KYC.Bank.Queries.GetAll;
+namespace BTJAlpha.Application.Features.KYCs.Banks.Queries.GetAll;
 
 public class GetAllBankQuery
     : PagedRequest, IRequest<Result<PaginatedResult<BankResponse>>>
@@ -35,7 +35,7 @@ public class GetAllBankQueryHandler
     {
         try
         {
-            var query = _unitOfWork.Repository<BTJAlpha.Domain.Entities.KYC.Bank>()
+            var query = _unitOfWork.Repository<Bank>()
                 .Entities()
                 .OrderByDescending(x => x.CreatedOn);
 

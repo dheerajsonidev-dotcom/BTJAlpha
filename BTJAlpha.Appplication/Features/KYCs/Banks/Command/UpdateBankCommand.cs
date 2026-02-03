@@ -3,7 +3,7 @@ using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
 
-namespace BTJAlpha.Application.Features.KYC.Bank.Command;
+namespace BTJAlpha.Application.Features.KYCs.Banks.Command;
 
 public class UpdateBankCommand : IRequest<Result<Guid>>
 {
