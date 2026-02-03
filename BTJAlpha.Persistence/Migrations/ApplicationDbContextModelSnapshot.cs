@@ -59,7 +59,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AuditTrails");
+                    b.ToTable("AuditTrails", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Clients.Address", b =>
@@ -165,10 +165,6 @@ namespace BTJAlpha.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AddressId");
-
-                    b.HasIndex("KycId");
 
                     b.ToTable("Clients");
                 });
@@ -423,7 +419,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Invoices");
+                    b.ToTable("Invoices", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.InvoiceItem", b =>
@@ -471,7 +467,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("InvoiceId");
 
-                    b.ToTable("InvoiceItems");
+                    b.ToTable("InvoiceItems", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Invoices.Payment", b =>
@@ -522,7 +518,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("InvoiceId");
 
-                    b.ToTable("Payment");
+                    b.ToTable("Payment", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.KYCs.Bank", b =>
@@ -681,7 +677,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Leads");
+                    b.ToTable("Leads", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Meetings.Meeting", b =>
@@ -755,7 +751,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Meetings");
+                    b.ToTable("Meetings", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.Project", b =>
@@ -820,7 +816,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ClientId");
 
-                    b.ToTable("Projects");
+                    b.ToTable("Projects", (string)null);
                 });
 
             modelBuilder.Entity("BTJAlpha.Domain.Entities.Projects.ProjectMilestone", b =>
@@ -874,7 +870,7 @@ namespace BTJAlpha.Persistence.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("ProjectMilestone");
+                    b.ToTable("ProjectMilestone", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>

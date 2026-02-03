@@ -8,6 +8,7 @@ using BTJAlpha.Domain.Entities.KYCs;
 using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Projects;
+using BTJAlpha.Domain.Entities.Registrations;
 using BTJAlpha.Persistance.Extensions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -40,6 +41,7 @@ public class ApplicationDbContext : AuditableContext
     public DbSet<Lead> Leads { get; set; }
     public DbSet<KYC> KYCs { get; set; }
     public DbSet<Bank> Banks { get; set; }
+    public DbSet<TraineeRegistration> TraineeRegistrations { get; set; }
 
     #endregion
 

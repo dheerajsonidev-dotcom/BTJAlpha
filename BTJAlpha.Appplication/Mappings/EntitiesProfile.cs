@@ -12,6 +12,7 @@ using BTJAlpha.Application.Requests.Leads;
 using BTJAlpha.Application.Requests.Meeting;
 using BTJAlpha.Application.Requests.Payroll;
 using BTJAlpha.Application.Requests.Project;
+using BTJAlpha.Application.Requests.Registrations;
 using BTJAlpha.Application.Responses.Clients;
 using BTJAlpha.Application.Responses.Clients.Address;
 using BTJAlpha.Application.Responses.Invoice.InvoiceItem;
@@ -20,6 +21,7 @@ using BTJAlpha.Application.Responses.Kyc.Bank;
 using BTJAlpha.Application.Responses.Leads;
 using BTJAlpha.Application.Responses.Meetings;
 using BTJAlpha.Application.Responses.Payroll;
+using BTJAlpha.Application.Responses.Registrations;
 using BTJAlpha.Application.Responses.Users;
 using BTJAlpha.Appplication.Features.Clients.Command.Create;
 using BTJAlpha.Domain.Entities.Clients;
@@ -30,6 +32,7 @@ using BTJAlpha.Domain.Entities.Leads;
 using BTJAlpha.Domain.Entities.Meetings;
 using BTJAlpha.Domain.Entities.Payroll;
 using BTJAlpha.Domain.Entities.Projects;
+using BTJAlpha.Domain.Entities.Registrations;
 using BTJAlpha.Shared.Wrapper;
 
 
@@ -149,6 +152,33 @@ public class EntitiesProfile : Profile
 
         #endregion
 
+        #region Registration
+
+        // Create
+        CreateMap<CreateTraineeRegistrationRequest, TraineeRegistration>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.RemainingFee, opt => opt.Ignore())
+            .ForMember(dest => dest.Address, opt => opt.Ignore())
+            .ForMember(dest => dest.CreatedOn, opt => opt.Ignore());
+
+        // Update
+        CreateMap<UpdateTraineeRegistrationRequest, TraineeRegistration>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.RemainingFee, opt => opt.Ignore())
+            .ForMember(dest => dest.Address, opt => opt.Ignore())
+            .ForMember(dest => dest.CreatedOn, opt => opt.Ignore());
+
+        // Entity → Response
+        CreateMap<TraineeRegistration, TraineeRegistrationResponse>()
+            .ForMember(dest => dest.RemainingFee,
+                opt => opt.MapFrom(src => src.TotalFee - src.PaidFee));
+
+        // Pagination
+        CreateMap<
+            PaginatedResult<TraineeRegistration>,
+            PaginatedResult<TraineeRegistrationResponse>>();
+
+        #endregion
 
         #region Salary
 
@@ -164,7 +194,6 @@ public class EntitiesProfile : Profile
         CreateMap<PaginatedResult<Salary>, PaginatedResult<SalaryResponse>>();
 
         #endregion
-
 
         #region SalarySlip
 

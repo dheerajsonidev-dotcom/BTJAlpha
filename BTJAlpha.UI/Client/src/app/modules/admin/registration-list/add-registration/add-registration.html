@@ -1,0 +1,237 @@
+<div class="invoice-form-container p-4">
+    <form [formGroup]="registrationForm">
+
+        <!-- REGISTRATION INFO -->
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+                <h6 class="fw-bold text-primary mb-0">
+                    <i class="bi bi-mortarboard me-2"></i> Student Registration
+                </h6>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row">
+
+                    <!-- STUDENT NAME -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Student Name <span class="text-danger">*</span></label>
+                        <input class="form-control form-control-lg" formControlName="studentName"
+                            [class.is-invalid]="registrationForm.get('studentName')?.invalid && registrationForm.get('studentName')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('studentName')?.touched && registrationForm.get('studentName')?.errors?.['required']">
+                            Student name is required
+                        </small>
+
+                        <small class="text-danger" *ngIf="registrationForm.get('studentName')?.errors?.['minlength']">
+                            Minimum 3 characters required
+                        </small>
+                    </div>
+
+                    <!-- COLLEGE -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">College Name <span class="text-danger">*</span></label>
+                        <input class="form-control form-control-lg" formControlName="collegeName"
+                            [class.is-invalid]="registrationForm.get('collegeName')?.invalid && registrationForm.get('collegeName')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('collegeName')?.touched && registrationForm.get('collegeName')?.errors?.['required']">
+                            College name is required
+                        </small>
+                    </div>
+
+                    <!-- STREAM -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Stream <span class="text-danger">*</span></label>
+                        <input class="form-control form-control-lg" formControlName="stream"
+                            [class.is-invalid]="registrationForm.get('stream')?.invalid && registrationForm.get('stream')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('stream')?.touched && registrationForm.get('stream')?.errors?.['required']">
+                            Stream is required
+                        </small>
+                    </div>
+
+                    <!-- PASSING YEAR -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Passing Year <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control form-control-lg" formControlName="passingYear"
+                            [class.is-invalid]="registrationForm.get('passingYear')?.invalid && registrationForm.get('passingYear')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('passingYear')?.touched && registrationForm.get('passingYear')?.errors?.['required']">
+                            Passing year is required
+                        </small>
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('passingYear')?.errors?.['min'] || registrationForm.get('passingYear')?.errors?.['max']">
+                            Enter a valid year (2000–2100)
+                        </small>
+                    </div>
+
+                    <!-- TOTAL FEE -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Total Fee <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control form-control-lg" formControlName="totalFee"
+                            [class.is-invalid]="registrationForm.get('totalFee')?.invalid && registrationForm.get('totalFee')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('totalFee')?.touched && registrationForm.get('totalFee')?.errors?.['required']">
+                            Total fee is required
+                        </small>
+
+                        <small class="text-danger" *ngIf="registrationForm.get('totalFee')?.errors?.['min']">
+                            Total fee cannot be negative
+                        </small>
+                    </div>
+
+                    <!-- PAID FEE -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Paid Fee <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control form-control-lg" formControlName="paidFee"
+                            [class.is-invalid]="registrationForm.get('paidFee')?.invalid && registrationForm.get('paidFee')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('paidFee')?.touched && registrationForm.get('paidFee')?.errors?.['required']">
+                            Paid fee is required
+                        </small>
+
+                        <small class="text-danger" *ngIf="registrationForm.get('paidFee')?.errors?.['min']">
+                            Paid fee cannot be negative
+                        </small>
+                    </div>
+
+                    <!-- REMAINING FEE (CALCULATED) -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">
+                            Remaining Fee
+                        </label>
+                        <div class="form-control form-control-lg bg-light fw-semibold">
+                            ₹ {{ remainingFee }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ADDRESS INFO -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4">
+                <div class="card-header bg-light border-bottom-2 border-primary py-3 px-4">
+                    <h6 class="fw-bold text-primary mb-0">
+                        <i class="bi bi-geo-alt me-2"></i> Address Details
+                    </h6>
+                </div>
+
+                <div class="card-body p-4" formGroupName="address">
+                    <div class="row">
+
+                        <!-- STREET -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">Street <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg" formControlName="street" [class.is-invalid]="
+            registrationForm.get('address.street')?.invalid &&
+            registrationForm.get('address.street')?.touched
+          " />
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.street')?.touched && registrationForm.get('address.street')?.errors?.['required']">
+                                Street is required
+                            </small>
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.street')?.errors?.['minlength']">
+                                Minimum 5 characters required
+                            </small>
+                        </div>
+
+                        <!-- AREA -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">Area</label>
+                            <input class="form-control form-control-lg" formControlName="area" />
+                        </div>
+
+                        <!-- CITY -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">City <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg" formControlName="city" [class.is-invalid]="
+            registrationForm.get('address.city')?.invalid &&
+            registrationForm.get('address.city')?.touched
+          " />
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.city')?.touched && registrationForm.get('address.city')?.errors?.['required']">
+                                City is required
+                            </small>
+                        </div>
+
+                        <!-- STATE -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">State <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg" formControlName="state" [class.is-invalid]="
+            registrationForm.get('address.state')?.invalid &&
+            registrationForm.get('address.state')?.touched
+          " />
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.state')?.touched && registrationForm.get('address.state')?.errors?.['required']">
+                                State is required
+                            </small>
+                        </div>
+
+                        <!-- COUNTRY -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">Country <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg" formControlName="country" [class.is-invalid]="
+            registrationForm.get('address.country')?.invalid &&
+            registrationForm.get('address.country')?.touched
+          " />
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.country')?.touched && registrationForm.get('address.country')?.errors?.['required']">
+                                Country is required
+                            </small>
+                        </div>
+
+                        <!-- PINCODE -->
+                        <div class="col-md-4 mb-4">
+                            <label class="form-label fw-bold">Pincode <span class="text-danger">*</span></label>
+                            <input
+                                type="text"
+                                maxlength="6"
+                                class="form-control form-control-lg"
+                                formControlName="pincode"
+                                (input)="
+                                    registrationForm
+                                    .get('address.pincode')
+                                    ?.setValue($event.target.value.replace(/[^0-9]/g, ''), { emitEvent: false })
+                                "
+                                [class.is-invalid]="
+                                    registrationForm.get('address.pincode')?.invalid &&
+                                    registrationForm.get('address.pincode')?.touched
+                                "
+                                />
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.pincode')?.touched && registrationForm.get('address.pincode')?.errors?.['required']">
+                                Pincode is required
+                            </small>
+                            <small class="text-danger"
+                                *ngIf="registrationForm.get('address.pincode')?.errors?.['pattern']">
+                                Enter valid 6-digit Indian pincode
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="d-flex justify-content-end gap-3 mt-5">
+            <button type="button" class="btn btn-light px-5" (click)="reset()">
+                Reset
+            </button>
+
+            <button type="button" class="btn btn-primary px-5" (click)="submit()">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isEdit ? 'Update Registration' : 'Create Registration' }}
+            </button>
+        </div>
+
+    </form>
+</div>

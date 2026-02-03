@@ -17,6 +17,12 @@ import { AddLeads } from '../../modules/admin/leads-list/add-leads/add-leads';
 import { SalarySlipList } from '../../modules/admin/salary-slip-list/salary-slip-list';
 import { ViewSlip } from '../../modules/admin/salary-slip-list/view-slip/view-slip';
 import { AddSlip } from '../../modules/admin/salary-slip-list/add-slip/add-slip';
+// import { Kyc } from '../../modules/admin/kyc/kyc';
+// import { ViewKyc } from '../../modules/admin/kyc/view-kyc/view-kyc';
+// import { AddKyc } from '../../modules/admin/kyc/add-kyc/add-kyc';
+import { RegistrationList } from '../../modules/admin/registration-list/registration-list';
+import { ViewRegistration } from '../../modules/admin/registration-list/view-registration/view-registration';
+import { AddRegistration } from '../../modules/admin/registration-list/add-registration/add-registration';
 import { Kyc } from '../../modules/admin/kyc/kyc';
 import { ViewKyc } from '../../modules/admin/kyc/view-kyc/view-kyc';
 // import { Dashboard } from '../../features/admin/dashboard/dashboard';
@@ -133,5 +139,35 @@ export default [
     path: 'kyc-view/:kycId',
     title: 'KYC Detail | Admin',
     component: ViewKyc,
+  },
+  // {
+  //   path: 'kyc-list',
+  //   title: 'KYC | Admin',
+  //   component: Kyc,
+  // },
+  // {
+  //   path: 'kyc-view/:kycId',
+  //   title: 'KYC Detail | Admin',
+  //   component: ViewKyc,
+  // },
+  // {
+  //   path: 'add-kyc',
+  //   title: 'Add KYC | Admin',
+  //   component: AddKyc,
+  // },
+  {
+    path: 'registration-list',
+    title: 'Student Registraion | Admin',
+    component: RegistrationList,
+  },
+  {
+    path: 'registration-view/:kycId',
+    title: 'Student Registraion Detail | Admin',
+    component: ViewRegistration,
+  },
+  {
+    path: 'add-registration',
+    title: 'Add Student Registraion | Admin',
+    component: AddRegistration,
   },
 ] as Routes;
