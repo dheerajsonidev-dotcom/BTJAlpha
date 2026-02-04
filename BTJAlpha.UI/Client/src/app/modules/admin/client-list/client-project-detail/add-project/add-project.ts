@@ -94,6 +94,7 @@ isInvalid(controlName: string): boolean {
   }
 
   ngOnInit() {
+    debugger
   this.projectForm.get('startDate')?.valueChanges.subscribe(() => {
     this.projectForm
       .get('estimatedCompletionDate')

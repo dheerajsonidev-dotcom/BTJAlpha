@@ -28,6 +28,7 @@ export class KycService {
     return this.http.put<void>(`${this.baseUrl}/client/${client.id}`, client);
   }
  update(kyc: any): Observable<void> {
+    debugger;
     return this.http.put<void>(`${this.baseUrl}/update/${kyc.id}`, kyc);
   }
 

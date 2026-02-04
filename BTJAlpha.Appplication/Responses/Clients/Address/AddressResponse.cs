@@ -5,7 +5,6 @@ namespace BTJAlpha.Application.Responses.Clients.Address;
 public class AddressResponse
 {
     public Guid Id { get; set; }
-    public Guid ClientId { get; set; }
 
     // --- SKU Details ---
 

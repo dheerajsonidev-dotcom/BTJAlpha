@@ -15,6 +15,8 @@ public class CreateKycCommand : IRequest<Result<Guid>>
     public string CinNumber { get; set; }
     public string PanNumber { get; set; }
     public string GstNumber { get; set; }
+    public KycStatus KycStatus { get; set; }
+    public string Notes { get; set; }
     public CreateBankRequest Bank { get; set; }
 }
 

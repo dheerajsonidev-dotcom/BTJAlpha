@@ -1,5 +1,7 @@
-﻿using BTJAlpha.Application.Interfaces.Persistence;
+﻿using AutoMapper;
+using BTJAlpha.Application.Interfaces.Persistence;
 using BTJAlpha.Application.Requests.Registrations;
+using BTJAlpha.Domain.Entities.Clients;
 using BTJAlpha.Domain.Entities.Registrations;
 using BTJAlpha.Shared.Wrapper;
 using MediatR;
@@ -15,10 +17,14 @@ namespace BTJAlpha.Application.Features.Registrations.Commands.Update
         : IRequestHandler<UpdateRegistrationCommand, Result<Guid>>
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public UpdateRegistrationCommandHandler(IUnitOfWork unitOfWork)
+        public UpdateRegistrationCommandHandler(
+            IUnitOfWork unitOfWork,
+            IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public async Task<Result<Guid>> Handle(
@@ -27,6 +33,7 @@ namespace BTJAlpha.Application.Features.Registrations.Commands.Update
         {
             try
             {
+                // 1️ Get Registration
                 var registration = await _unitOfWork
                     .Repository<TraineeRegistration>()
                     .GetByIdAsync(req.Id);
@@ -36,24 +43,32 @@ namespace BTJAlpha.Application.Features.Registrations.Commands.Update
                     return await Result<Guid>.FailAsync("Registration not found.");
                 }
 
-                // 1️ Update Registration
-                registration.StudentName = req.StudentName;
-                registration.CollegeName = req.CollegeName;
-                registration.Stream = req.Stream;
-                registration.Course = req.Course;
-                registration.Notes = req.Notes;
-                registration.PassingYear = req.PassingYear;
-                registration.TotalFee = req.TotalFee;
-                registration.PaidFee = req.PaidFee;
+                // 2️ Map Registration (Address ignored by config)
+                _mapper.Map(req, registration);
 
-                // 2️ Update Address
-                registration.Address.Street = req.Address.Street;
-                registration.Address.Area = req.Address.Area;
-                registration.Address.City = req.Address.City;
-                registration.Address.State = req.Address.State;
-                registration.Address.Country = req.Address.Country;
-                registration.Address.Pincode = req.Address.Pincode;
+                // 3️ Update Address via FK (SAFE)
+                if (req.Address == null)
+                {
+                    return await Result<Guid>.FailAsync("Address data is required.");
+                }
 
+                var address = await _unitOfWork
+                    .Repository<Address>()
+                    .GetByIdAsync(registration.AddressId);
+
+                if (address == null)
+                {
+                    return await Result<Guid>.FailAsync("Address not found.");
+                }
+
+                address.Street = req.Address.Street;
+                address.Area = req.Address.Area;
+                address.City = req.Address.City;
+                address.State = req.Address.State;
+                address.Country = req.Address.Country;
+                address.Pincode = req.Address.Pincode;
+
+                // 4️ Save once
                 await _unitOfWork.SaveAsync(cancellationToken);
 
                 return await Result<Guid>.SuccessAsync(

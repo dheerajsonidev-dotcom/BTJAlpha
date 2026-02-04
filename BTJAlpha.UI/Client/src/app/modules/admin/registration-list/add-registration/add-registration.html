@@ -52,6 +52,18 @@
                         </small>
                     </div>
 
+                    <!-- COURSE -->
+                    <div class="col-md-4 mb-4">
+                        <label class="form-label fw-bold">Course <span class="text-danger">*</span></label>
+                        <input class="form-control form-control-lg" formControlName="course"
+                            [class.is-invalid]="registrationForm.get('course')?.invalid && registrationForm.get('course')?.touched" />
+
+                        <small class="text-danger"
+                            *ngIf="registrationForm.get('course')?.touched && registrationForm.get('course')?.errors?.['required']">
+                            Course is required
+                        </small>
+                    </div>
+
                     <!-- PASSING YEAR -->
                     <div class="col-md-4 mb-4">
                         <label class="form-label fw-bold">Passing Year <span class="text-danger">*</span></label>
@@ -109,6 +121,20 @@
                         <div class="form-control form-control-lg bg-light fw-semibold">
                             ₹ {{ remainingFee }}
                         </div>
+                    </div>
+
+                    <!-- NOTES -->
+                    <div class="col-md-8 mb-4">
+                        <label class="form-label fw-bold text-dark mb-2">
+                            <i class="bi bi-chat-left-text text-primary me-2"></i>
+                            Notes <span class="text-danger">*</span>
+                        </label>
+
+                        <textarea rows="" class="form-control" formControlName="notes" placeholder="Enter notes"
+                            [class.is-invalid]="
+        registrationForm.get('notes')?.invalid &&
+        registrationForm.get('notes')?.touched
+      "></textarea>
                     </div>
 
                 </div>
@@ -189,21 +215,15 @@
                         <!-- PINCODE -->
                         <div class="col-md-4 mb-4">
                             <label class="form-label fw-bold">Pincode <span class="text-danger">*</span></label>
-                            <input
-                                type="text"
-                                maxlength="6"
-                                class="form-control form-control-lg"
-                                formControlName="pincode"
-                                (input)="
+                            <input type="text" maxlength="6" class="form-control form-control-lg"
+                                formControlName="pincode" (input)="
                                     registrationForm
                                     .get('address.pincode')
                                     ?.setValue($event.target.value.replace(/[^0-9]/g, ''), { emitEvent: false })
-                                "
-                                [class.is-invalid]="
+                                " [class.is-invalid]="
                                     registrationForm.get('address.pincode')?.invalid &&
                                     registrationForm.get('address.pincode')?.touched
-                                "
-                                />
+                                " />
                             <small class="text-danger"
                                 *ngIf="registrationForm.get('address.pincode')?.touched && registrationForm.get('address.pincode')?.errors?.['required']">
                                 Pincode is required

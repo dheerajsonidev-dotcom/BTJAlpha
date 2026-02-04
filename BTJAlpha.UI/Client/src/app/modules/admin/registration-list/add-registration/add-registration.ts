@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
-import { StudentService } from '../../../../core/services/registration.service';
+import { RegistrationService } from '../../../../core/services/registration.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -14,7 +14,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class AddRegistration {
  private fb = inject(FormBuilder);
-  private service = inject(StudentService);
+  private service = inject(RegistrationService);
   private toast = inject(MessageService);
   private cdr = inject(ChangeDetectorRef);
 
@@ -28,6 +28,8 @@ export class AddRegistration {
 constructor(private http: HttpClient) {}
 
 registrationForm = this.fb.group({
+  id: [null],
+  addressId:[null],
   studentName: ['', [Validators.required, Validators.minLength(3)]],
   collegeName: ['', Validators.required],
   stream: ['', Validators.required],
@@ -43,6 +45,7 @@ registrationForm = this.fb.group({
 
   // 🔥 NESTED ADDRESS OBJECT
   address: this.fb.group({
+    id: [null],
     street: ['', Validators.required],
     area: [''],
     city: ['', Validators.required],
@@ -55,6 +58,7 @@ registrationForm = this.fb.group({
     ]],
   }),
 });
+
 fetchCityState(pincode: string) {
   this.http.get<any>(`/pincode/${pincode}`).subscribe({
     next: (res) => {
@@ -99,10 +103,41 @@ clearCityState() {
 
   ngOnInit() {
     if (this.registration && this.isEdit) {
-      this.registrationForm.patchValue(this.registration);
-    }
+      debugger
+    this.registrationForm.patchValue({
+      id: this.registration.id,
+      addressId: this.registration.address?.id,
+      studentName: this.registration.studentName,
+      collegeName: this.registration.collegeName,
+      stream: this.registration.stream,
+      passingYear: this.registration.passingYear,
+      course: this.registration.course,
+      notes: this.registration.notes,
+      totalFee: this.registration.totalFee,
+      paidFee: this.registration.paidFee,
 
+      address: {
+        id: this.registration.address?.id,        // ✅ KEY LINE
+        street: this.registration.address?.street,
+        area: this.registration.address?.area,
+        city: this.registration.address?.city,
+        state: this.registration.address?.state,
+        country: this.registration.address?.country,
+        pincode: this.registration.address?.pincode,
+      },
+    });
+  }
       this.registrationForm
+    .get('address.pincode')
+    ?.valueChanges.subscribe((pincode: string | null) => {
+      if (pincode && pincode.length === 6) {
+        this.fetchCityState(pincode);
+      } else {
+        this.clearCityState();
+      }
+    });
+    
+    this.registrationForm
     .get('address.pincode')
     ?.valueChanges.subscribe((pincode: string | null) => {
       if (pincode && pincode.length === 6) {
@@ -125,14 +160,36 @@ clearCityState() {
   }
 
   submit() {
+    debugger
     if (this.registrationForm.invalid) {
       this.registrationForm.markAllAsTouched();
       return;
     }
 
-    const payload = {
-    ...this.registrationForm.value,
-    // ❌ remainingFee not sent (calculated in backend)
+ const formValue = this.registrationForm.getRawValue(); // ✅ IMPORTANT
+  const addressValue = this.registrationForm.get('address')!.value; // ✅ NOT undefined
+
+  const payload = {
+    id: formValue.id,
+    addressId: addressValue.id ?? null, 
+    studentName: formValue.studentName,
+    collegeName: formValue.collegeName,
+    stream: formValue.stream,
+    passingYear: formValue.passingYear,
+    course: formValue.course,
+    notes: formValue.notes,
+    totalFee: formValue.totalFee,
+    paidFee: formValue.paidFee,
+
+    address: {
+      id: addressValue.id ?? null,          // ✅ EXISTING ADDRESS ID
+      street: addressValue.street,
+      area: addressValue.area,
+      city: addressValue.city,
+      state: addressValue.state,
+      country: addressValue.country,
+      pincode: Number(addressValue.pincode),
+    },
   };
 
     this.loading = true;

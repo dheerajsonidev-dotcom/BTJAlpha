@@ -8,7 +8,7 @@ namespace BTJAlpha.Application.Responses.Kyc
 {
     public class KycResponse
     {
-        public Guid KycId { get; set; }
+        public Guid Id { get; set; }
         public Guid ClientId { get; set; }
         public string ClientName { get; set; }
         public string CinNumber { get; set; }

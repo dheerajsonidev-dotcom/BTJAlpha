@@ -8,7 +8,7 @@ namespace BTJAlpha.Application.Requests.Kyc
 {
     public class UpdateKycRequest
     {
-        public Guid KycId { get; set; }
+        public Guid Id { get; set; }
 
         public string CinNumber { get; set; }
         public string PanNumber { get; set; }

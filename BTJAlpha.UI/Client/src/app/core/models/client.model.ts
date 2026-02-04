@@ -32,12 +32,12 @@ export interface Meeting {
   meetingSummary?: string | null;
   nextSteps?: string | null;
 
-  meetingType: string;              // "Client", "Internal", etc.
+  // meetingType: string;              // "Client", "Internal", etc.
 
   meetingDate: string;              // ISO date string from API
 
   location?: string | null;
-  meetingLink?: string | null;
+  // meetingLink?: string | null;
 
   status: MeetingStatus;             // enum number
 

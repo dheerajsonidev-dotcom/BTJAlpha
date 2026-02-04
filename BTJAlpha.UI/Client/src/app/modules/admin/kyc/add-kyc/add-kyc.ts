@@ -30,6 +30,7 @@ export class AddKyc {
  
 
   kycForm = this.fb.group({
+    id: [null],
     clientId: ['', Validators.required],
    cinNumber: ['',
                 [
@@ -79,6 +80,7 @@ export class AddKyc {
     this.loadClients();
 
     if (this.kyc && this.isEdit) {
+      debugger
       this.kycForm.patchValue(this.kyc);
     }
   }
@@ -99,6 +101,7 @@ export class AddKyc {
     }
 
     const payload = {
+      id: this.kycForm.value.id,
       clientId: this.kycForm.value.clientId,
       cinNumber: this.kycForm.value.cinNumber,
       panNumber: this.kycForm.value.panNumber,
@@ -113,7 +116,7 @@ export class AddKyc {
     const request$ = this.isEdit
       ? this.kycService.update(payload)
       : this.kycService.create(payload);
-
+debugger
     request$.subscribe({
       next: () => {
         this.toast.add({

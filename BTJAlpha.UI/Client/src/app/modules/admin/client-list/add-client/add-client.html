@@ -50,7 +50,7 @@
             <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
             <input
               type="tel"
-               type="tel"
+              inputmode="numeric"
               inputmode="numeric"
               maxlength="10"
               class="form-control"
@@ -123,21 +123,21 @@
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
-            <input type="text" class="form-control bg-light" formControlName="city" placeholder="Noida" readonly/>
+            <input type="text" class="form-control" formControlName="city" placeholder="Noida" />
             <!-- error for city -->
             <div *ngIf="clientForm.controls.city.touched && clientForm.controls.city.invalid" class="text-danger small">
               <div *ngIf="clientForm.controls.city.errors?.['required']">
-                Enter Pincode
+                City is Required
               </div>
             </div>
           </div>
           <div class="col-md-4">
             <label class="form-label fw-semibold">State<span class="text-danger">*</span></label>
-            <input type="text" class="form-control bg-light" formControlName="state" placeholder="UP" readonly/>
-            <!-- error for state -->
+            <input type="text" class="form-control" formControlName="state" placeholder="UP" />
+            <!-- Error for state -->
             <div *ngIf="clientForm.controls.state.touched && clientForm.controls.state.invalid" class="text-danger small">
               <div *ngIf="clientForm.controls.state.errors?.['required']">
-                Enter Pincode
+                State is Required
               </div>
             </div>
           </div>
@@ -169,7 +169,7 @@
           </div>
           <div class="col-md-4">
             <label class="form-label fw-semibold">Country <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" formControlName="country" placeholder="India" readonly/>
+            <input type="text" class="form-control" formControlName="country" placeholder="India" />
             <!-- error for country -->
              <div *ngIf="clientForm.controls.country.touched && clientForm.controls.country.invalid" class="text-danger small">
               <div *ngIf="clientForm.controls.country.errors?.['required']">
@@ -188,7 +188,7 @@
             <button
               type="submit"
               class="btn btn-primary px-5 shadow-sm"
-            >
+              >
               <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
               {{ isEdit ? 'Update Client' : 'Save & Register' }}
             </button>

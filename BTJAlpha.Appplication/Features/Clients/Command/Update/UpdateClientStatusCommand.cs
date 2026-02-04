@@ -31,7 +31,7 @@ public class UpdateClientStatusCommandHandler
         var repo = _unitOfWork.Repository<Client>();
 
         var client = await repo.Entities()
-            .FirstOrDefaultAsync(x => x.Id == request.Id, ct);
+            .FirstOrDefaultAsync(x => x.KycId == request.Id, ct);
 
         if (client == null)
             return Result<Guid>.Fail("Client not found");

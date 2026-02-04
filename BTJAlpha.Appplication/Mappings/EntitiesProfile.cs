@@ -61,11 +61,11 @@ public class EntitiesProfile : Profile
 
         #region Client
         CreateMap<CreateClientCommand, Client>()
-            .ForMember(d => d.Id, opt => opt.Ignore());
+            .ForMember(d => d.KycId, opt => opt.Ignore());
 
         CreateMap<CreateAddressRequest, Address>();
         CreateMap<UpdateClientRequest, Client>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore());
+            .ForMember(dest => dest.KycId, opt => opt.Ignore());
 
         CreateMap<Client, ClientResponse>();
         CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
@@ -234,7 +234,7 @@ public class EntitiesProfile : Profile
         // =====================================================
 
         CreateMap<KYC, KycResponse>()
-            .ForMember(d => d.KycId, o => o.MapFrom(s => s.Id))
+            .ForMember(d => d.Id, o => o.MapFrom(s => s.Id))
             .ForMember(d => d.Notes, o => o.MapFrom(s => s.Notes))
             .ForMember(d => d.Bank, o => o.MapFrom(s => s.Bank));
 

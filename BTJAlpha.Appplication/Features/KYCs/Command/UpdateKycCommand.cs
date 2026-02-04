@@ -12,10 +12,14 @@ namespace BTJAlpha.Application.Features.KYCs.Command;
 public class UpdateKycCommand : IRequest<Result<Guid>>
 {
     public Guid Id { get; set; }
+
     public string CinNumber { get; set; }
     public string PanNumber { get; set; }
     public string GstNumber { get; set; }
-    public string Bank { get; set; }
+
+    public KycStatus KycStatus { get; set; }
+    public string Notes { get; set; }
+    public Requests.Kyc.Bank.UpdateBankRequest Bank { get; set; }
 }
 
 public class UpdateKycCommandHandler

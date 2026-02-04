@@ -1,0 +1,196 @@
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body px-4 py-4">
+
+    <!-- HEADER -->
+    <div class="mb-4 d-flex align-items-center gap-2">
+      <i class="bi bi-mortarboard text-warning fs-5"></i>
+      <h6 class="fw-bold text-warning mb-0">
+        Trainee Registration Information
+      </h6>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="text-muted mt-3">Loading trainee details...</p>
+    </div>
+
+    <!-- REGISTRATION DETAILS -->
+    <div *ngIf="!loading && student" class="row g-4">
+
+      <!-- STUDENT NAME -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-person text-warning me-2"></i>
+          Student Name
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.studentName }}
+        </div>
+      </div>
+
+      <!-- COLLEGE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-building text-warning me-2"></i>
+          College Name
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.collegeName }}
+        </div>
+      </div>
+
+      <!-- STREAM -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-book text-warning me-2"></i>
+          Stream
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.stream }}
+        </div>
+      </div>
+
+      <!-- COURSE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-journal-text text-warning me-2"></i>
+          Course
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.course || '-' }}
+        </div>
+      </div>
+
+      <!-- PASSING YEAR -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-calendar text-warning me-2"></i>
+          Passing Year
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.passingYear }}
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-chat-left-text text-warning me-2"></i>
+          Notes
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.notes || '-' }}
+        </div>
+      </div>
+
+      <!-- TOTAL FEE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-cash-stack text-warning me-2"></i>
+          Total Fee
+        </label>
+        <div class="view-field bg-light p-2 rounded fw-semibold">
+          ₹ {{ student.totalFee | number }}
+        </div>
+      </div>
+
+      <!-- PAID FEE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-check-circle text-warning me-2"></i>
+          Paid Fee
+        </label>
+        <div class="view-field bg-light p-2 rounded fw-semibold text-success">
+          ₹ {{ student.paidFee | number }}
+        </div>
+      </div>
+
+      <!-- REMAINING FEE (FROM BACKEND) -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-exclamation-circle text-warning me-2"></i>
+          Remaining Fee
+        </label>
+        <div
+          class="view-field bg-light p-2 rounded fw-bold"
+          [ngClass]="{
+            'text-success': student.remainingFee === 0,
+            'text-danger': student.remainingFee > 0
+          }"
+        >
+          ₹ {{ student.remainingFee | number }}
+        </div>
+      </div>
+
+      <!-- ADDRESS HEADER -->
+      <div class="col-12 mt-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-geo-alt text-warning me-2"></i>
+          Address Details
+        </label>
+      </div>
+
+      <!-- STREET -->
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Street</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.street }}
+        </div>
+      </div>
+
+      <!-- AREA -->
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Area</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.area || '-' }}
+        </div>
+      </div>
+
+      <!-- CITY -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">City</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.city }}
+        </div>
+      </div>
+
+      <!-- STATE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">State</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.state }}
+        </div>
+      </div>
+
+      <!-- PINCODE -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Pincode</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.pincode }}
+        </div>
+      </div>
+
+      <!-- COUNTRY -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Country</label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.address?.country }}
+        </div>
+      </div>
+
+      <!-- CREATED ON -->
+      <div class="col-md-4">
+        <label class="form-label fw-bold">
+          <i class="bi bi-clock-history text-warning me-2"></i>
+          Created On
+        </label>
+        <div class="view-field bg-light p-2 rounded">
+          {{ student.createdOn | date:'dd MMM yyyy, hh:mm a' }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+

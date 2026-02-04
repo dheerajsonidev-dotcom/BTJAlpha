@@ -37,13 +37,13 @@ export class AddClient implements OnChanges {
   loading = false;
 
   ngOnInit() {
-this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) => {
-  if (pincode && pincode.length === 6) {
-    this.fetchCityState(pincode);
-  } else {
-    this.clearCityState();
-  }
-});
+// this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) => {
+//   if (pincode && pincode.length === 6) {
+//     this.fetchCityState(pincode);
+//   } else {
+//     this.clearCityState();
+//   }
+// });
 }
 
 // made a proxy.conf.json file for this api to run
@@ -166,7 +166,9 @@ clearCityState() {
           detail: `Client ${this.isEdit ? 'updated' : 'created'} successfully`,
         });
         this.saved.emit();
-        this.close();
+          setTimeout(() => {
+            this.close();
+          });
       },
       error: (err) => {
         this.loading = false;
