@@ -1,4 +1,6 @@
-﻿using BTJAlpha.Application.Responses.Clients.Address;
+﻿using BTJAlpha.Application.Requests.Kyc;
+using BTJAlpha.Application.Responses.Clients.Address;
+using BTJAlpha.Application.Responses.Kyc;
 
 namespace BTJAlpha.Application.Responses.Clients;
 
@@ -13,4 +15,5 @@ public class ClientResponse
 
     // --- Navigation ---
     public AddressResponse Address { get; set; } = new AddressResponse();
+    public KycResponse Kyc { get; set; } = new KycResponse();
 }

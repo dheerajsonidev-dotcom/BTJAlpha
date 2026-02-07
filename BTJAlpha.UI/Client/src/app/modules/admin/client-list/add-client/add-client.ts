@@ -27,8 +27,9 @@ export class AddClient implements OnChanges {
   private clientService = inject(ClientService);
   private toast = inject(MessageService);
 
-  @Input() clientData: any | null = null; 
+  @Input() clientData: any | null = null;
   @Input() isEdit = false;
+  @Input() isKyc = false;
 
   @Output() saved = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
@@ -37,20 +38,46 @@ export class AddClient implements OnChanges {
   loading = false;
 
   ngOnInit() {
-// this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) => {
-//   if (pincode && pincode.length === 6) {
-//     this.fetchCityState(pincode);
-//   } else {
-//     this.clearCityState();
-//   }
-// });
-}
+    if (this.isKyc) {
+      this.makeOnlyKycEditable();
+    }
+    // this.clientForm.get('pincode')?.valueChanges.subscribe((pincode: string | null) => {
+    //   if (pincode && pincode.length === 6) {
+    //     this.fetchCityState(pincode);
+    //   } else {
+    //     this.clearCityState();
+    //   }
+    // });
+  }
 
-// made a proxy.conf.json file for this api to run
-fetchCityState(pincode: string) {
-  // debugger
-  this.http.get<any>(`/pincode/${pincode}`)
-    .subscribe({
+  makeOnlyKycEditable() {
+    // Disable everything first
+    Object.keys(this.clientForm.controls).forEach((key) => {
+      this.clientForm.get(key)?.disable();
+    });
+
+    // Enable only KYC + Bank fields
+    const kycFields = [
+      'cinNumber',
+      'panNumber',
+      'gstNumber',
+      'notes',
+      'kycStatus',
+      'bankName',
+      'accountHolderName',
+      'accountNumber',
+      'ifscOrSwiftCode',
+    ];
+
+    kycFields.forEach((field) => {
+      this.clientForm.get(field)?.enable();
+    });
+  }
+
+  // made a proxy.conf.json file for this api to run
+  fetchCityState(pincode: string) {
+    // debugger
+    this.http.get<any>(`/pincode/${pincode}`).subscribe({
       next: (res) => {
         if (res[0].Status === 'Success') {
           const postOffice = res[0].PostOffice[0];
@@ -58,7 +85,7 @@ fetchCityState(pincode: string) {
           this.clientForm.patchValue({
             city: postOffice.District,
             state: postOffice.State,
-            country: 'India'
+            country: 'India',
           });
           // debugger
 
@@ -70,58 +97,93 @@ fetchCityState(pincode: string) {
       },
       error: () => {
         this.setInvalidPincode();
-      }
+      },
     });
-}
+  }
 
-setInvalidPincode() {
-  this.clearCityState();
-  this.clientForm.get('pincode')?.setErrors({ invalidPincode: true });
-}
+  setInvalidPincode() {
+    this.clearCityState();
+    this.clientForm.get('pincode')?.setErrors({ invalidPincode: true });
+  }
 
-clearCityState() {
-  this.clientForm.patchValue({
-    city: '',
-    state: ''
-  });
-}
+  clearCityState() {
+    this.clientForm.patchValue({
+      city: '',
+      state: '',
+    });
+  }
 
   clientForm = this.fb.group({
     id: [null],
-    company: ['', Validators.required],
+
     name: ['', Validators.required],
-    phoneNumber: ['', [Validators.required, Validators.pattern('^[6-9][0-9]*$'),Validators.maxLength(10),Validators.minLength(10)]],
+    company: ['', Validators.required],
+    phoneNumber: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
     email: ['', [Validators.required, Validators.email]],
-    // Single address object for UI simplicity, will be mapped to List for API
+
+    // Address
     street: ['', Validators.required],
     area: [''],
     city: ['', Validators.required],
     state: ['', Validators.required],
     country: ['India', Validators.required],
-    pincode: ['', [Validators.required, Validators.pattern('^[0-9]{5,6}$')]],
+    pincode: ['', [Validators.required, Validators.pattern('^[0-9]{6}$')]],
+
+    // KYC
+    cinNumber: [''],
+    panNumber: [''],
+    gstNumber: [''],
+    notes: [''],
+    kycStatus: [1],
+
+    // Bank
+    bankName: [''],
+    accountHolderName: [''],
+    accountNumber: [''],
+    ifscOrSwiftCode: [''],
   });
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['clientData'] && this.clientData && this.isEdit) {
       this.patchForm(this.clientData);
     }
+    if (changes['clientData'] && this.clientData && this.isKyc) {
+      this.patchForm(this.clientData);
+    }
   }
 
   patchForm(data: any) {
-    // debugger
-    const mainAddress = data.address || {};
+    const address = data.address || {};
+    const kyc = data.kyc || {};
+    const bank = kyc.bank || {};
+
     this.clientForm.patchValue({
       id: data.id,
-      company: data.company,
       name: data.name,
+      company: data.company,
       phoneNumber: data.phoneNumber,
       email: data.email,
-      street: mainAddress.street,
-      area: mainAddress.area,
-      city: mainAddress.city,
-      state: mainAddress.state,
-      country: mainAddress.country,
-      pincode: mainAddress.pincode,
+
+      // Address
+      street: address.street,
+      area: address.area,
+      city: address.city,
+      state: address.state,
+      country: address.country,
+      pincode: address.pincode,
+
+      // KYC
+      cinNumber: kyc.cinNumber,
+      panNumber: kyc.panNumber,
+      gstNumber: kyc.gstNumber,
+      notes: kyc.notes,
+      kycStatus: kyc.kycStatus ?? 1,
+
+      // Bank
+      bankName: bank.bankName,
+      accountHolderName: bank.accountHolderName,
+      accountNumber: bank.accountNumber,
+      ifscOrSwiftCode: bank.ifscOrSwiftCode,
     });
   }
 
@@ -132,32 +194,49 @@ clearCityState() {
     }
 
     this.loading = true;
-    const val = this.clientForm.value;
+    const val = this.clientForm.getRawValue();
 
     // Mapping UI to C# Request Model (Wrapping address in a List)
-   const payload: Client = {
-  id: this.isEdit ? val.id : null,
-  name: val.name,
-  company: val.company ?? null,
-  phoneNumber: val.phoneNumber ?? null,
-  email: val.email ?? null,
+    const payload: any = {
+      id: this.isEdit ? val.id : null,
+      name: val.name,
+      company: val.company,
+      phoneNumber: val.phoneNumber,
+      email: val.email,
 
-  address: {
-    street: val.street,
-    area: val.area,
-    city: val.city,
-    state: val.state,
-    country: val.country,
-    pincode: Number(val.pincode),   // ✅ ensure number
-  },
-}as Client;
+      address: {
+        street: val.street,
+        area: val.area,
+        city: val.city,
+        state: val.state,
+        country: val.country,
+        pincode: Number(val.pincode),
+      },
 
+      kyc: {
+        // ❌ DO NOT SEND ClientId
+        kycStatus: Number(val.kycStatus),
+        cinNumber: val.cinNumber,
+        panNumber: val.panNumber,
+        gstNumber: val.gstNumber,
+        notes: val.notes,
 
-    const request$ = this.isEdit
-      ? this.clientService.update(payload)
-      : this.clientService.create(payload);
+        bank: {
+          bankName: val.bankName,
+          accountHolderName: val.accountHolderName,
+          accountNumber: val.accountNumber,
+          ifscOrSwiftCode: val.ifscOrSwiftCode,
+        },
+      },
+    };
 
-      // debugger;
+    const request$ = this.isKyc
+      ? this.clientService.update(payload) // Always update when adding KYC
+      : this.isEdit
+        ? this.clientService.update(payload)
+        : this.clientService.create(payload);
+
+    // debugger;
     request$.subscribe({
       next: () => {
         this.toast.add({
@@ -166,9 +245,9 @@ clearCityState() {
           detail: `Client ${this.isEdit ? 'updated' : 'created'} successfully`,
         });
         this.saved.emit();
-          setTimeout(() => {
-            this.close();
-          });
+        setTimeout(() => {
+          this.close();
+        });
       },
       error: (err) => {
         this.loading = false;

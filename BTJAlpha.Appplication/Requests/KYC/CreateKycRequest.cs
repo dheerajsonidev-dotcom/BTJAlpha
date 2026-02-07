@@ -8,9 +8,8 @@ using System.Text;
 
 namespace BTJAlpha.Application.Requests.Kyc
 {
-    public class CreateKycCommand : IRequest<Result<Guid>>
+    public class CreateKycRequest
     {
-        public Guid ClientId { get; set; }
 
         public string CinNumber { get; set; }
         public string PanNumber { get; set; }

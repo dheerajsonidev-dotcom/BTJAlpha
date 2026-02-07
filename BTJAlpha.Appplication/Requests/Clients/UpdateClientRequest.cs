@@ -1,4 +1,5 @@
 ﻿using BTJAlpha.Application.Requests.Clients.Address;
+using BTJAlpha.Application.Requests.Kyc;
 using BTJAlpha.Application.Requests.Project;
 
 namespace BTJAlpha.Application.Requests.Clients;
@@ -13,6 +14,7 @@ public class UpdateClientRequest
 
     // --- Navigation ---
     public UpdateAddressRequest Address { get; set; } = new UpdateAddressRequest();
+    public UpdateKycRequest Kyc { get; set; } = new UpdateKycRequest();
 
 
 }

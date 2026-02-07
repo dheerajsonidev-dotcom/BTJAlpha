@@ -6,6 +6,7 @@ import { AddProject } from './add-project/add-project';
 import { ClientService } from '../../../../core/services/client.service';
 import { ProjectService } from '../../../../core/services/project.service';
 import { PagingRequestModel } from '../../../../core/models/PagingRequestModel.models';
+import { AddClient } from '../add-client/add-client';
 
 interface Client {
   id: number;
@@ -24,7 +25,7 @@ interface Project {
 
 @Component({
   selector: 'app-client-project-detail',
-  imports: [CommonModule, AddProject],
+  imports: [CommonModule, AddProject, AddClient],
   templateUrl: './client-project-detail.html',
   styleUrl: './client-project-detail.scss',
   providers: [MessageService],
@@ -32,8 +33,10 @@ interface Project {
 export class ClientProjectDetail {
   visible = false;
   isEdit = false;
+  isKyc = false;
+  visibleKyc = false;
   selectedProject!: any;
-router=inject(Router);
+  router=inject(Router);
 
 
   clientService = inject(ClientService);
@@ -52,7 +55,9 @@ router=inject(Router);
   clients: any[] = [];
   client: any;
 
-  loading = true;
+clientLoading = true;
+projectLoading = true;
+
 
 
 
@@ -89,7 +94,7 @@ router=inject(Router);
    * Load clients from API with pagination
    */
   loadClients(): void {
-    this.loading = true;
+     this.clientLoading = true;
 
     this.clientService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
@@ -99,11 +104,11 @@ router=inject(Router);
           this.client = this.clients.find((c) => c.id === this.clientId)!;
           // this.totalRecords = res.totalRecords;
         }
-        this.loading = false;
+         this.clientLoading = false;
         this.cdr.detectChanges();
       },
       error: () => {
-        this.loading = false;
+        this.clientLoading = false;
         this.toast.add({
           severity: 'error',
           summary: 'Error',
@@ -141,7 +146,7 @@ router=inject(Router);
    * Load projects from API with pagination
    */
   loadProjects(): void {
-    this.loading = true;
+    this.projectLoading = true;
 
     this.projectService.getAll(this.pagingRequest).subscribe({
       next: (res) => {
@@ -152,11 +157,11 @@ router=inject(Router);
           // this.client = this.clients.find((c) => c.id === this.clientId)!;
           // this.totalRecords = res.totalRecords;
         }
-        this.loading = false;
+        this.projectLoading = false;
         this.cdr.detectChanges();
       },
       error: () => {
-        this.loading = false;
+        this.projectLoading = false;
         this.toast.add({
           severity: 'error',
           summary: 'Error',
@@ -175,4 +180,25 @@ router=inject(Router);
     }
   );
   }
+
+  get hasKyc(): boolean {
+  return !!this.client?.kyc;
+}
+get kyc() {
+  return this.client?.kyc;
+}
+
+get bank() {
+  return this.client?.kyc?.bank;
+}
+
+addKyc(){
+ this.isKyc = true;
+ this.visibleKyc = true;
+}
+onSavedKyc(): void {
+    this.visibleKyc = false;
+    // this.loadMeetings();
+}
+
 }

@@ -3,21 +3,32 @@
   <!-- Header -->
   <div class=" d-flex justify-content-between align-items-center mb-3">
     <h4 class="fw-bold mb-0">
-      <i class="bi bi-folder2-open text-primary me-2"></i>
-      Client Projects
+      <i class="bi bi-person-badge-fill text-primary me-2"></i>
+      Client KYC And Projects
     </h4>
-
-    <button class="btn btn-primary" (click)="openNew()">
-      <i class="bi bi-plus-circle me-1"></i>
-      Add Project
-    </button>
+    <div>
+      <button class="btn btn-primary me-4" (click)="openNew()">
+        <i class="bi bi-plus-circle me-1"></i>
+        Add Project
+      </button>
+      
+      <button *ngIf="!hasKyc" class="btn btn-primary" (click)="addKyc()">
+        <i class="bi bi-plus-circle me-1"></i>
+        Add KYC
+      </button>
+    </div>
   </div>
 
   <!-- ================= CLIENT DETAIL ROW ================= -->
-
-
-
   <div class="card shadow-sm border-0 mb-4">
+      <!-- 🔄 Loading State -->
+  <div *ngIf="clientLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="text-muted mt-3">Loading client details...</p>
+  </div>
+
+  <!-- ✅ Client Data -->
+  <div *ngIf="!clientLoading"> 
           <table class="table table-hover align-middle mb-0">
           <thead class="table-light">
             <tr>
@@ -96,20 +107,136 @@
             </tr>
           </tbody>
         </table>
+        </div>
 </div>
+
+<!-- ================= KYC DETAILS ================= -->
+<div class="card shadow-sm border-0 mb-4">
+
+  <div class="card-header bg-light fw-bold">
+    <i class="bi bi-shield-check me-2 text-primary"></i>
+    KYC Details
+  </div>
+
+  <div class="card-body">
+     <!-- 🔄 Loading -->
+    <div *ngIf="clientLoading" class="text-center py-4">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-3">Loading KYC details...</p>
+    </div>
+
+    <!-- ✅ KYC Data -->
+    <div *ngIf="!clientLoading">
+
+    <!-- ✅ IF KYC EXISTS -->
+    <div *ngIf="hasKyc; else noKyc">
+
+      <div class="row g-3">
+
+        <div class="col-md-3">
+          <small class="text-muted">KYC Status</small>
+          <div>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-warning': kyc.kycStatus === 1,
+                'bg-success': kyc.kycStatus === 2,
+                'bg-danger': kyc.kycStatus === 3,
+                'bg-info': kyc.kycStatus === 4
+              }">
+              {{ kyc.kycStatus === 1 ? 'Pending' :
+                 kyc.kycStatus === 2 ? 'Approved' :
+                 kyc.kycStatus === 3 ? 'Rejected' :
+                 'Reupload Required' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">CIN Number</small>
+          <p class="fw-semibold mb-0">{{ kyc.cinNumber || '-' }}</p>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">PAN Number</small>
+          <p class="fw-semibold mb-0">{{ kyc.panNumber || '-' }}</p>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">GST Number</small>
+          <p class="fw-semibold mb-0">{{ kyc.gstNumber || '-' }}</p>
+        </div>
+
+        <div class="col-12">
+          <small class="text-muted">Notes</small>
+          <p class="mb-0">{{ kyc.notes || '-' }}</p>
+        </div>
+
+      </div>
+
+      <!-- ================= BANK DETAILS ================= -->
+      <hr class="my-4">
+
+      <h6 class="fw-bold mb-3">
+        <i class="bi bi-bank me-2"></i>Bank Details
+      </h6>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <small class="text-muted">Bank Name</small>
+          <p class="fw-semibold mb-0">{{ bank?.bankName || '-' }}</p>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">Account Holder</small>
+          <p class="fw-semibold mb-0">{{ bank?.accountHolderName || '-' }}</p>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">Account Number</small>
+          <p class="fw-semibold mb-0">{{ bank?.accountNumber || '-' }}</p>
+        </div>
+
+        <div class="col-md-3">
+          <small class="text-muted">IFSC / Swift</small>
+          <p class="fw-semibold mb-0">{{ bank?.ifscOrSwiftCode || '-' }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ❌ IF NO KYC -->
+    <ng-template #noKyc>
+      <div class="text-center py-4 text-muted">
+        <i class="bi bi-shield-x fs-1 mb-2 d-block"></i>
+        <h6 class="fw-bold">KYC not done yet</h6>
+        <p>Client KYC details are not available.</p>
+        <button class="btn btn-primary" (click)="addKyc()">
+          <i class="bi bi-plus-circle me-2"></i> Add KYC For Client
+        </button>
+      </div>
+    </ng-template>
+</div>
+  </div>
+</div>
+
 
   <!-- ================= PROJECT TABLE ================= -->
   <div class="card shadow-sm border-0 rounded-4">
+     <div class="card-header bg-light fw-bold">
+    <i class="bi bi-folder2-open me-2 text-primary"></i>
+    Projects Details
+  </div>
     <div class="card-body p-0">
-      <!-- Loading State -->
-      <div *ngIf="loading" class="text-center py-5">
-        <div class="spinner-border text-primary" role="status">
-          <span class="visually-hidden">Loading...</span>
-        </div>
-        <p class="text-muted mt-3">Loading client projects...</p>
-      </div>
+    <!-- 🔄 Loading -->
+    <div *ngIf="projectLoading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="text-muted mt-3">Loading projects...</p>
+    </div>
 
-      <table  *ngIf="!loading && projects && projects.length > 0" class="table table-hover align-middle mb-0">
+    <!-- ✅ Table -->
+    <table *ngIf="!projectLoading && projects && projects.length > 0"
+           class="table table-hover align-middle mb-0">
   <thead class="table-light">
     <tr>
       <th class="ps-4">Project Name</th>
@@ -187,7 +314,7 @@
 
 
  <!-- Empty State -->
-      <div *ngIf="!loading && projects.length === 0"  class="text-center py-5">
+      <div *ngIf=" projects.length === 0"  class="text-center py-5">
         <div class="mb-4">
           <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc"></i>
         </div>
@@ -205,7 +332,7 @@
 
   
 
-  <!-- PopUp -->
+  <!-- PopUp for Project-->
 <!-- Modal -->
 <div
   class="modal fade"
@@ -262,6 +389,65 @@
   class="modal-backdrop-blur"
   *ngIf="visible"
   (click)="visible = false">
+</div>
+
+
+  <!-- PopUp for KYC-->
+<!-- Modal -->
+<div
+  class="modal fade"
+  tabindex="-1"
+  [class.show]="visibleKyc"
+  [style.display]="visibleKyc ? 'block' : 'none'">
+
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 1000px;">
+    <div class="modal-content client-modal">
+
+      <!-- Header -->
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div class="d-flex flex-column">
+          <div>
+            <i
+              class="bi"
+              [class.bi-plus-circle]="!isKyc"
+              [class.bi-pencil-square]="isKyc">
+            </i>
+            <span class="fw-bold">
+              {{ isKyc ? 'Add Kyc' : 'Edit Kyc' }}
+            </span>
+
+          </div>
+         <p class="text-white-50 mb-0">Fill in the information below</p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="visibleKyc = false">
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0">
+        <app-add-client
+          *ngIf="visibleKyc"
+          [clientData]="client"
+          [isKyc]="isKyc"
+          (saved)="loadProjects()"
+          (closed)="visibleKyc = false">
+        </app-add-client>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Blur Backdrop -->
+<div
+  class="modal-backdrop-blur"
+  *ngIf="visibleKyc"
+  (click)="visibleKyc = false">
 </div>
 
 </div>

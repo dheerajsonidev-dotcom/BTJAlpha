@@ -40,6 +40,8 @@ public class GetAllClientQueryHandler
             var query = _unitOfWork.Repository<Client>()
                 .Entities()
                 .Include(x => x.Address)
+                .Include(x => x.Kyc)
+                    .ThenInclude(k => k.Bank)
                 .AsNoTracking() // 🚀 CRITICAL: Improves performance for read-only queries
                 .AsQueryable();
 

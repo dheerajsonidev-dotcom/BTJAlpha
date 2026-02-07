@@ -98,7 +98,7 @@ export class ClientList {
 
     this.clientSerivce.getAll(this.pagingRequest).subscribe({
       next: (res) => {
-        // debugger;
+        debugger;
         if (res.succeeded) {
           this.clients1 = res.data.data;
           this.totalRecords = res.totalRecords;

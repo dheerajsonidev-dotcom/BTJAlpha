@@ -7,6 +7,7 @@ using BTJAlpha.Application.Requests.Clients;
 using BTJAlpha.Application.Requests.Clients.Address;
 using BTJAlpha.Application.Requests.Invoice;
 using BTJAlpha.Application.Requests.Invoice.InvoiceItem;
+using BTJAlpha.Application.Requests.Kyc;
 using BTJAlpha.Application.Requests.Kyc.Bank;
 using BTJAlpha.Application.Requests.Leads;
 using BTJAlpha.Application.Requests.Meeting;
@@ -60,26 +61,65 @@ public class EntitiesProfile : Profile
         #endregion
 
         #region Client
+
+        // ================= CREATE =================
+
         CreateMap<CreateClientCommand, Client>()
-            .ForMember(d => d.KycId, opt => opt.Ignore());
-
-        CreateMap<CreateAddressRequest, Address>();
-        CreateMap<UpdateClientRequest, Client>()
-            .ForMember(dest => dest.KycId, opt => opt.Ignore());
-
-        CreateMap<Client, ClientResponse>();
-        CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
+            .ForMember(d => d.KycId, opt => opt.Ignore())
+            .ForMember(d => d.Address, opt => opt.MapFrom(s => s.Address))
+            .ForMember(d => d.Kyc, opt => opt.MapFrom(s => s.Kyc));
 
         CreateMap<CreateAddressRequest, Address>()
             .ForMember(d => d.Id, opt => opt.Ignore());
 
-        CreateMap<UpdateAddressRequest, Address>()
-             .ForMember(d => d.Id, opt => opt.Ignore());
+        CreateMap<CreateKycRequest, KYC>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
+            .ForMember(d => d.Bank, opt => opt.MapFrom(s => s.Bank));
 
+        CreateMap<CreateBankRequest, Bank>()
+            .ForMember(d => d.Id, opt => opt.Ignore());
+
+
+        // ================= UPDATE =================
+
+        CreateMap<UpdateClientRequest, Client>()
+            .ForMember(d => d.KycId, opt => opt.Ignore())
+            .ForMember(d => d.Address, opt =>
+            {
+                opt.Condition(src => src.Address != null); // Prevent null overwrite
+                opt.MapFrom(src => src.Address);
+            })
+            .ForMember(d => d.Kyc, opt =>
+            {
+                opt.Condition(src => src.Kyc != null); // Prevent null overwrite
+                opt.MapFrom(src => src.Kyc);
+            });
+
+        CreateMap<UpdateAddressRequest, Address>()
+            .ForMember(d => d.Id, opt => opt.Ignore());
+
+        CreateMap<UpdateKycRequest, KYC>()
+            .ForMember(d => d.Id, opt => opt.Ignore())
+            .ForMember(d => d.Bank, opt =>
+            {
+                opt.Condition(src => src.Bank != null);
+                opt.MapFrom(src => src.Bank);
+            });
+
+        CreateMap<UpdateBankRequest, Bank>()
+            .ForMember(d => d.Id, opt => opt.Ignore());
+
+
+        // ================= RESPONSE =================
+
+        CreateMap<Client, ClientResponse>();
         CreateMap<Address, AddressResponse>();
+
+        CreateMap<PaginatedResult<Client>, PaginatedResult<ClientResponse>>();
         CreateMap<PaginatedResult<Address>, PaginatedResult<AddressResponse>>();
 
         #endregion
+
 
         #region Invoice
         // Creation

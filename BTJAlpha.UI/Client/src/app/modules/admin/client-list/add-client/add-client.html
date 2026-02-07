@@ -18,12 +18,7 @@
         <div class="row g-3 mb-4">
           <div class="col-md-6">
             <label class="form-label fw-semibold">Contact Person Name <span class="text-danger">*</span></label>
-            <input
-              type="text"
-              class="form-control"
-              formControlName="name"
-              placeholder="Full name"
-            />
+            <input type="text" class="form-control" formControlName="name" placeholder="Full name" />
             <!-- error for Contact Person Name -->
             <div *ngIf="clientForm.controls.name.touched && clientForm.controls.name.invalid" class="text-danger small">
               <div *ngIf="clientForm.controls.name.errors?.['required']">
@@ -33,14 +28,10 @@
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">Company Name <span class="text-danger">*</span></label>
-            <input
-              type="text"
-              class="form-control"
-              formControlName="company"
-              placeholder="e.g. BTJ Alpha Tech"
-            />
+            <input type="text" class="form-control" formControlName="company" placeholder="e.g. BTJ Alpha Tech" />
             <!-- error for company name -->
-            <div *ngIf="clientForm.controls.company.touched && clientForm.controls.company.invalid" class="text-danger small">
+            <div *ngIf="clientForm.controls.company.touched && clientForm.controls.company.invalid"
+              class="text-danger small">
               <div *ngIf="clientForm.controls.company.errors?.['required']">
                 Company Name is required
               </div>
@@ -48,38 +39,29 @@
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
-            <input
-              type="tel"
-              inputmode="numeric"
-              inputmode="numeric"
-              maxlength="10"
-              class="form-control"
-              formControlName="phoneNumber"
-              placeholder="98XXXXXXXX"
-            />
+            <input type="tel" inputmode="numeric" inputmode="numeric" maxlength="10" class="form-control"
+              formControlName="phoneNumber" placeholder="98XXXXXXXX" />
             <!-- error for Phone Number -->
-            <div *ngIf="clientForm.controls.phoneNumber.touched && clientForm.controls.phoneNumber.invalid" class="text-danger small">
-                <div *ngIf="clientForm.controls.phoneNumber.errors?.['required']">
-                  Phone number is required
-                </div>
-                <div *ngIf="clientForm.controls.phoneNumber.errors?.['pattern']">
-                  Only digits are allowed and must start with 6, 7, 8, or 9
-                </div>
-                <div *ngIf="clientForm.controls.phoneNumber.errors?.['minlength'] || clientForm.controls.phoneNumber.errors?.['maxlength']">
-                  Phone number must be exactly 10 digits
-                </div>
+            <div *ngIf="clientForm.controls.phoneNumber.touched && clientForm.controls.phoneNumber.invalid"
+              class="text-danger small">
+              <div *ngIf="clientForm.controls.phoneNumber.errors?.['required']">
+                Phone number is required
               </div>
+              <div *ngIf="clientForm.controls.phoneNumber.errors?.['pattern']">
+                Only digits are allowed and must start with 6, 7, 8, or 9
+              </div>
+              <div
+                *ngIf="clientForm.controls.phoneNumber.errors?.['minlength'] || clientForm.controls.phoneNumber.errors?.['maxlength']">
+                Phone number must be exactly 10 digits
+              </div>
+            </div>
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
-            <input
-              type="email"
-              class="form-control"
-              formControlName="email"
-              placeholder="client@company.com"
-            />
-             <!-- error for Email Address -->
-            <div *ngIf="clientForm.controls.email.touched && clientForm.controls.email.invalid" class="text-danger small">
+            <input type="email" class="form-control" formControlName="email" placeholder="client@company.com" />
+            <!-- error for Email Address -->
+            <div *ngIf="clientForm.controls.email.touched && clientForm.controls.email.invalid"
+              class="text-danger small">
               <div *ngIf="clientForm.controls.email.errors?.['required']">
                 Email is required
               </div>
@@ -99,14 +81,10 @@
         <div class="row g-3 mb-4">
           <div class="col-12">
             <label class="form-label fw-semibold">Street / Building <span class="text-danger">*</span></label>
-            <input
-              type="text"
-              class="form-control"
-              formControlName="street"
-              placeholder="123 IT Park, Tower A"
-            />
+            <input type="text" class="form-control" formControlName="street" placeholder="123 IT Park, Tower A" />
             <!-- error for street -->
-            <div *ngIf="clientForm.controls.street.touched && clientForm.controls.street.invalid" class="text-danger small">
+            <div *ngIf="clientForm.controls.street.touched && clientForm.controls.street.invalid"
+              class="text-danger small">
               <div *ngIf="clientForm.controls.street.errors?.['required']">
                 Street is required
               </div>
@@ -114,12 +92,7 @@
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">Area / Landmark</label>
-            <input
-              type="text"
-              class="form-control"
-              formControlName="area"
-              placeholder="Sector 62"
-            />
+            <input type="text" class="form-control" formControlName="area" placeholder="Sector 62" />
           </div>
           <div class="col-md-6">
             <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
@@ -135,7 +108,8 @@
             <label class="form-label fw-semibold">State<span class="text-danger">*</span></label>
             <input type="text" class="form-control" formControlName="state" placeholder="UP" />
             <!-- Error for state -->
-            <div *ngIf="clientForm.controls.state.touched && clientForm.controls.state.invalid" class="text-danger small">
+            <div *ngIf="clientForm.controls.state.touched && clientForm.controls.state.invalid"
+              class="text-danger small">
               <div *ngIf="clientForm.controls.state.errors?.['required']">
                 State is Required
               </div>
@@ -143,39 +117,102 @@
           </div>
           <div class="col-md-4">
             <label class="form-label fw-semibold">Pincode <span class="text-danger">*</span></label>
-            <input
-              type="text"
-              class="form-control"
-              formControlName="pincode"
-              placeholder="201301"
-            />
+            <input type="text" class="form-control" formControlName="pincode" placeholder="201301" />
             <!-- error for pincode -->
-             <div
-                *ngIf="clientForm.controls.pincode.touched && clientForm.controls.pincode.invalid"
-                class="text-danger small">
-                <div *ngIf="clientForm.controls.pincode.errors?.['required']">
-                  Pincode is required
-                </div>
-
-                <div *ngIf="clientForm.controls.pincode.errors?.['pattern']">
-                  Pincode must be exactly 6 digits
-                </div>
-
-                <div *ngIf="clientForm.controls.pincode.errors?.['invalidPincode']">
-                  Invalid pincode
-                </div>
+            <div *ngIf="clientForm.controls.pincode.touched && clientForm.controls.pincode.invalid"
+              class="text-danger small">
+              <div *ngIf="clientForm.controls.pincode.errors?.['required']">
+                Pincode is required
               </div>
+
+              <div *ngIf="clientForm.controls.pincode.errors?.['pattern']">
+                Pincode must be exactly 6 digits
+              </div>
+
+              <div *ngIf="clientForm.controls.pincode.errors?.['invalidPincode']">
+                Invalid pincode
+              </div>
+            </div>
 
           </div>
           <div class="col-md-4">
             <label class="form-label fw-semibold">Country <span class="text-danger">*</span></label>
             <input type="text" class="form-control" formControlName="country" placeholder="India" />
             <!-- error for country -->
-             <div *ngIf="clientForm.controls.country.touched && clientForm.controls.country.invalid" class="text-danger small">
+            <div *ngIf="clientForm.controls.country.touched && clientForm.controls.country.invalid"
+              class="text-danger small">
               <div *ngIf="clientForm.controls.country.errors?.['required']">
                 Country is required
               </div>
             </div>
+          </div>
+        </div>
+        <hr class="my-5 border-2 opacity-50">
+
+
+        <!-- SECTION 3: KYC Details -->
+        <h6 class="text-primary text-uppercase fw-bold mb-3 small tracking-wider">
+          <i class="bi bi-shield-check me-2"></i>KYC Details
+        </h6>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">CIN Number</label>
+            <input type="text" class="form-control" formControlName="cinNumber" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">PAN Number</label>
+            <input type="text" class="form-control" formControlName="panNumber" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">GST Number</label>
+            <input type="text" class="form-control" formControlName="gstNumber" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">Notes</label>
+            <textarea class="form-control" rows="2" formControlName="notes"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">KYC Status <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="kycStatus">
+              <option [ngValue]="1">Pending</option>
+              <option [ngValue]="2">Approved</option>
+              <option [ngValue]="3">Rejected</option>
+              <option [ngValue]="4">Re-upload Required</option>
+            </select>
+          </div>
+        </div>
+        <hr class="my-5 border-2 opacity-50">
+
+
+        <!-- SECTION 4: Bank Details -->
+        <h6 class="text-primary text-uppercase fw-bold mb-3 small tracking-wider">
+          <i class="bi bi-bank me-2"></i>Bank Details
+        </h6>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Bank Name</label>
+            <input type="text" class="form-control" formControlName="bankName" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Account Holder Name</label>
+            <input type="text" class="form-control" formControlName="accountHolderName" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Account Number</label>
+            <input type="text" class="form-control" formControlName="accountNumber" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">IFSC / Swift Code</label>
+            <input type="text" class="form-control" formControlName="ifscOrSwiftCode" />
           </div>
         </div>
 
@@ -185,12 +222,9 @@
             <button type="button" class="btn btn-light border px-4" (click)="close()">
               Cancel
             </button>
-            <button
-              type="submit"
-              class="btn btn-primary px-5 shadow-sm"
-              >
+            <button type="submit" class="btn btn-primary px-5 shadow-sm">
               <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
-              {{ isEdit ? 'Update Client' : 'Save & Register' }}
+              {{ isKyc ? 'Add KYC' : (isEdit ? 'Update Client' : 'Save & Register') }}
             </button>
           </div>
         </div>
